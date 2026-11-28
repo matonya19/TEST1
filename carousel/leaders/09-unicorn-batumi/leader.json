@@ -1,0 +1,11 @@
+{"n": 9, "city": "batumi", "leader": "Сергей Ермаков", "community": "Unicorn Embassy Batumi",
+ "cover_title": "30 ноября выступит\nсити-лидер сообщества",
+ "about_label": "О СООБЩЕСТВЕ", "comm_pill_size": 50,
+ "community_title": "Соединяют IT-предпринимателей с реальным бизнесом Батуми",
+ "community_text": "Митапы с реальным заказчиком: reverse pitch от девелоперов и бизнеса, кастдев, питчи стартапов и разбор от эдвайзеров.",
+ "cta": "30 ноября сити-лидер выступит у нас →",
+ "role": "Маркетолог и предприниматель",
+ "bio": "Инвестиционная курортная недвижимость. Основатель Estexa и клуба Arcturium, сити-лидер Unicorn Embassy Batumi.",
+ "speakers": "Выступят Сергей Ермаков и другие основатели сообществ Батуми, потом — нетворкинг",
+ "photos": {"cover": "cover.jpg", "community": "community.jpg", "leader": "leader.jpg"},
+ "variant": {"colors": ["blue", "lime", "white", "green"]}}
