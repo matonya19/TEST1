@@ -113,6 +113,19 @@ function slide2(L, v, rnd) {         // о сообществе
   const lg = L.photos.logo ? `<div class="abs" style="${m ? 'left:60px' : 'right:60px'};top:${wide ? 640 : 585}px;width:${wide ? 340 : 218}px;height:${wide ? 150 : 218}px;border:3px solid #000;border-radius:34px;background:#fff;transform:rotate(${m ? -3 : 3}deg);overflow:hidden;display:flex;align-items:center;justify-content:center">
       <img src="${b64(L.photos.logo)}" style="width:86%;height:86%;object-fit:contain"></div>` : '';
   const stars = v.comm.stars.map(([x, y, s, r]) => star(x, y, s, dark ? '#fff' : '#000', r)).join('');
+  if (!L.photos.community) {          // текстовый слайд без фото
+    const nb = s => esc(s).replace(/(^|\s)(о|в|и|на|с|к|у|по|для|из|от|об|не|а|но) /gi, '$1$2 ');
+    const paras = (L.community_long || [L.community_text]).map(p => `<div style="margin-top:30px;font-size:36px;line-height:1.38">${nb(p)}</div>`).join('');
+    return `<body style="background:${bg}">${css(ink)}
+  ${star(950, 230, 96, dark ? '#fff' : '#000', 0)}
+  ${star(980, 1090, 58, dark ? '#fff' : '#000', 10)}
+  ${logo(ink, 'left:65px;top:52px')}
+  ${pill(name, '', `left:65px;top:200px;height:104px;padding:0 40px;font-size:${L.comm_pill_size || 76}px;border-radius:32px;transform:rotate(-2deg)`)}
+  ${pill(L.about_label || 'О СЕБЕ', '', `left:${m ? 330 : 250}px;top:300px;height:72px;padding:0 30px;font-size:44px;border-radius:30px;background:${C[v.colors[2]]}`)}
+  <div class="abs" style="left:65px;right:80px;top:440px"><div style="font-size:58px;font-weight:700;line-height:1.1">${nb(L.community_title)}</div>${paras}</div>
+  ${pill(L.cta || '27 ноября их основатель выступит у нас →', '', `left:65px;top:1170px;height:68px;padding:0 30px;font-size:29px;font-weight:500;background:${dark ? '#fff' : '#111'};color:${dark ? '#000' : '#fff'};border-color:${dark ? '#fff' : '#111'};border-radius:22px`)}
+  ${footer(2, ink)}</body>`;
+  }
   return `<body style="background:${bg}">${css(ink)}
   ${stars}
   ${logo(ink, 'left:65px;top:52px')}
