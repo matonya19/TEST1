@@ -140,9 +140,10 @@ function slide2(L, v, rnd) {         // о сообществе
 function slide3(L, v, rnd, page = 3, ckey) {         // лидер
   const key = ckey || v.colors[2], bg = C[key], dark = DARK_BG.has(key), ink = dark ? '#fff' : '#000';
   const m = v.lead.mirror;
-  const [first, ...rest] = L.leader.toUpperCase().split(' ');
-  const last = rest.join(' ');
-  const nsz = Math.min(84, Math.floor(900 / (0.66 * Math.max(first.length, last.length) + 0.9)));
+  let [first, ...rest] = L.leader.toUpperCase().split(' ');
+  let last = rest.join(' ');
+  if (L.name_lines) [first, last] = L.name_lines.map(x => x.toUpperCase());
+  const nsz = L.name_size || Math.min(84, Math.floor(900 / (0.66 * Math.max(first.length, last.length) + 0.9)));
   const step = Math.max(0, Math.min(v.lead.step, W - 130 - Math.ceil(last.length * 0.7 * nsz + 80)));
   const sx = m ? 45 : 355;
   const nameL = m ? null : 65;
