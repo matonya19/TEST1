@@ -333,7 +333,7 @@ S += [("00-cover", cover(A)),
         "textura_stage.jpg", "T", "50% 50%", qr=("qr_textura_big.png", "TEXTURA"))),
       ("max-1", max_who(A)),
       ("max-2", what_co(A)),
-      ("max-3", power(A)),
+
       ("st-1", statement(A, "Люди для людей.", "Для всего остального есть технологии.")),
       ("st-2", statement(A, "Люди. Идеи.", "Возможности.")),
       ("lasha", speaker(A, "Лаша", "Чхенкели", "TBC Bank", "Банковские возможности для экспатов", "lasha.jpg", "50% 15%"))]
