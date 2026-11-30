@@ -117,7 +117,7 @@ function slide2(L, v, rnd) {         // о сообществе
     const nb = s => esc(s).replace(/(^|\s)(о|в|и|на|с|к|у|по|для|из|от|об|не|а|но) /gi, '$1$2 ');
     const paras = (L.community_long || [L.community_text]).map(p => `<div style="margin-top:30px;font-size:36px;line-height:1.38">${nb(p)}</div>`).join('');
     return `<body style="background:${bg}">${css(ink)}
-  ${star(950, 230, 96, dark ? '#fff' : '#000', 0)}
+  ${L.photos.logo ? `<div class="abs" style="right:60px;top:170px;width:360px;height:170px;border:3px solid #000;border-radius:34px;background:#fff;transform:rotate(3deg);overflow:hidden;display:flex;align-items:center;justify-content:center"><img src="${b64(L.photos.logo)}" style="width:86%;height:80%;object-fit:contain"></div>` : star(950, 230, 96, dark ? '#fff' : '#000', 0)}
   ${star(980, 1090, 58, dark ? '#fff' : '#000', 10)}
   ${logo(ink, 'left:65px;top:52px')}
   ${pill(name, '', `left:65px;top:200px;height:104px;padding:0 40px;font-size:${L.comm_pill_size || 76}px;border-radius:32px;transform:rotate(-2deg)`)}
