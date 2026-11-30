@@ -472,7 +472,12 @@ SPK = [
  ("fg-3", J("Финансовая грамотность", "Наведите камеру на QR — откроется страница сообщества на Co.Space. Участие бесплатное.",
    [("Co.Space", "cospace.world/ru/communities/batumi-investors-groza-babok"), ("Встречи", "Батуми, раз в месяц, обычно в четверг в 20:00")], "cs_fg.png")),
 ]
-S += SPK
+ORDER = ["fc", "kpb", "mm", "un", "dom", "pv", "vm", "ts", "ask", "br", "et", "rv", "fg"]
+_g = {}
+for k, h in SPK:
+    _g.setdefault(k.split("-")[0], []).append((k, h))
+assert set(_g) == set(ORDER), set(_g) ^ set(ORDER)
+S += [x for g in ORDER for x in _g[g]]
 S += [("em-1", em_founder(A)), ("em-2", em_product(A))]
 
 order = []
