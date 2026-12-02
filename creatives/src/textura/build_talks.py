@@ -55,7 +55,7 @@ body{{font-family:'Onest',sans-serif;color:#fff;background:{BG};position:relativ
  <div style="margin-top:18px;font-size:{50 if st else 44}px;font-weight:300;font-style:italic;color:{GOLD};text-transform:uppercase;letter-spacing:.01em;transform:skewX(-8deg)">{SUB}</div>
 </div>
 <div class="a" style="left:80px;right:80px;bottom:{(250 if st else 60)}px;z-index:6;display:flex;justify-content:space-between">
- <div><div class="nm">София<br>Моше</div><div class="rl">Психолог,<br>наставник для женщин</div></div>
+ <div><div class="nm">София<br>Моше</div><div class="rl">Эксперт по знакомствам<br>и отношениям · США</div></div>
  <div style="text-align:right"><div class="nm">Полина<br>Язвенко</div><div class="rl">Медиатренер,<br>основатель TEXTURA</div></div>
 </div>
 {grain}"""
