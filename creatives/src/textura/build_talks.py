@@ -10,9 +10,11 @@ GOLD, BG = "#D6AF5A", "#111114"
 SOF = dict(img="sofia_cut.png", cx=532, cy=388, fw=378, w=934)
 POL = dict(img="polina_cut.png", cx=483, cy=337, fw=255, w=920)
 
-DATE = "ДД/ММ"          # TODO: дата
-TITLE = "Как переписать<br>свою историю"
-SUB = "и встретить своего человека"
+DATE = "03/12"
+TIME = "16:00"
+PLACE = "Подкаст-студия<br>Kera Space"
+TITLE = "Живой подкаст"
+SUB = "с Софией Моше"
 
 
 def place(p, F, fx, fy, z, extra=""):
@@ -25,7 +27,8 @@ def poster(fmt):
     st = fmt == "9x16"
     H = 1920 if st else 1350
     o = 250 if st else 0                       # безопасная зона сторис сверху
-    F = 250 if st else 235                     # одинаковый размер лиц
+    F = 300 if st else 270                     # София — главная гостья, крупнее
+    FP = 205 if st else 185                    # Полина меньше
     fy = o + (430 if st else 450)
     fade = fy + (460 if st else 380)
     css = FF + f"""*{{margin:0;padding:0;box-sizing:border-box}}
@@ -43,20 +46,20 @@ body{{font-family:'Onest',sans-serif;color:#fff;background:{BG};position:relativ
 <div class="blob" style="left:-260px;top:{o + 60}px;width:760px;height:560px;background:rgba(40,70,80,.55)"></div>
 <div class="blob" style="left:330px;top:{o + 230}px;width:900px;height:420px;background:rgba(214,140,60,.55);transform:rotate(-12deg)"></div>
 <div class="blob" style="left:620px;top:{o + 470}px;width:620px;height:520px;background:rgba(200,70,40,.5)"></div>
-{place(SOF, F, 290, fy, 3)}
-{place(POL, F, 800, fy + 20, 4, "filter:drop-shadow(-18px 0 40px rgba(0,0,0,.45))")}
+{place(POL, FP, 270, fy + 70, 3)}
+{place(SOF, F, 770, fy, 4, "filter:drop-shadow(-18px 0 40px rgba(0,0,0,.45))")}
 <div class="a" style="left:0;right:0;top:{fade - 330}px;bottom:0;z-index:5;background:linear-gradient(180deg,rgba(17,17,20,0),rgba(17,17,20,.82) 210px,{BG} 330px)"></div>
 <img class="a" src="textura_talks.png" style="left:70px;top:{o + 60}px;width:{400 if st else 360}px;z-index:6">
-<div class="a" style="right:70px;top:{o + 48}px;z-index:6;font-size:{88 if st else 80}px;font-weight:800;color:{GOLD};letter-spacing:-.02em">{DATE}</div>
+<div class="a" style="right:70px;top:{o + 48}px;z-index:6;font-size:{88 if st else 80}px;font-weight:800;color:{GOLD};letter-spacing:-.02em;text-align:right;line-height:1">{DATE}<div style="font-size:{40 if st else 36}px;font-weight:700;color:#fff;margin-top:12px">{TIME}</div><div style="font-size:{22 if st else 19}px;font-weight:600;color:rgba(255,255,255,.8);letter-spacing:.14em;text-transform:uppercase;line-height:1.35;margin-top:10px">{PLACE}</div></div>
 <div class="a" style="left:0;right:0;top:{fade - (80 if st else 90)}px;z-index:6;text-align:center">
  <div style="display:inline-flex;align-items:center;gap:14px;border:2px solid {GOLD};border-radius:50px;padding:10px 26px;font-size:{22 if st else 20}px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">
-  <span style="width:14px;height:14px;border-radius:50%;background:#FF3B30;box-shadow:0 0 14px #FF3B30"></span>Живой подкаст · прямой эфир · зрители в зале</div>
- <div style="margin-top:{30 if st else 24}px;font-size:{104 if st else 92}px;font-weight:900;line-height:.95;letter-spacing:-.03em;text-transform:uppercase">{TITLE}</div>
- <div style="margin-top:18px;font-size:{50 if st else 44}px;font-weight:300;font-style:italic;color:{GOLD};text-transform:uppercase;letter-spacing:.01em;transform:skewX(-8deg)">{SUB}</div>
+  <span style="width:14px;height:14px;border-radius:50%;background:#FF3B30;box-shadow:0 0 14px #FF3B30"></span>Прямой эфир · зрители в зале</div>
+ <div style="margin-top:{30 if st else 24}px;font-size:{106 if st else 100}px;font-weight:900;line-height:.95;letter-spacing:-.03em;text-transform:uppercase">{TITLE}</div>
+ <div style="margin-top:18px;font-size:{66 if st else 58}px;font-weight:400;font-style:italic;color:{GOLD};text-transform:uppercase;letter-spacing:.01em;transform:skewX(-8deg)">{SUB}</div>
 </div>
 <div class="a" style="left:80px;right:80px;bottom:{(250 if st else 60)}px;z-index:6;display:flex;justify-content:space-between">
- <div><div class="nm">София<br>Моше</div><div class="rl">Эксперт по знакомствам<br>и отношениям · США</div></div>
- <div style="text-align:right"><div class="nm">Полина<br>Язвенко</div><div class="rl">Медиатренер,<br>основатель TEXTURA</div></div>
+ <div><div class="nm">Полина<br>Язвенко</div><div class="rl">Медиатренер,<br>основатель TEXTURA</div></div>
+ <div style="text-align:right"><div class="nm">София<br>Моше</div><div class="rl">Эксперт по знакомствам<br>и отношениям · США</div></div>
 </div>
 {grain}"""
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{body}</body></html>'
