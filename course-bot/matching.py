@@ -10,6 +10,7 @@ import base64
 import hashlib
 import html
 import json
+import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -17,6 +18,7 @@ import course_bot as cb
 
 CHAT_LOG = cb.HERE / "data" / "chat.enc"
 DRAFT = cb.HERE / "data" / "match_draft.enc"
+LAST = cb.HERE / "data" / "match_last.enc"  # последний опубликованный пост с парами
 MODEL = "claude-opus-5-5"
 PER_PERSON_CHARS = 6000  # сколько последних символов от каждого участника отдавать модели
 
@@ -199,7 +201,7 @@ def make_draft(tg: cb.Telegram, owner: str, cfg: dict, store: ChatStore | None =
         return
     result = ask_claude(people)
     text, warnings = render(result, people)
-    save_secret(DRAFT, {"text": text, "created": datetime.now().isoformat(timespec="minutes")})
+    save_secret(DRAFT, {"kind": "pairs", "text": text, "created": datetime.now().isoformat(timespec="minutes")})
     unmatched = [people[u]["name"] for u in result.get("unmatched", []) if u in people]
     note = ["📝 <b>Черновик пар для группы</b> — проверьте его. Ниже то, что увидят участники.",
             f"Учтено участников: {len(people)}, сообщений: {len(store.data['messages'])}."]
@@ -209,7 +211,7 @@ def make_draft(tg: cb.Telegram, owner: str, cfg: dict, store: ChatStore | None =
         note.append("💬 " + html.escape(result["note_for_host"]))
     if warnings:
         note.append("⚠️ " + html.escape("; ".join(warnings)))
-    note.append("/publish — опубликовать в группе\n/match — подобрать заново")
+    note.append("/publish — опубликовать в группе\n/match — подобрать заново\n/nudge — позвать тех, о ком мало информации")
     tg.send_text(owner, None, "\n\n".join(note), "HTML")
     tg.send_text(owner, None, text, "HTML")
 
@@ -217,14 +219,59 @@ def make_draft(tg: cb.Telegram, owner: str, cfg: dict, store: ChatStore | None =
 def publish(tg: cb.Telegram, owner: str, cfg: dict) -> None:
     draft = load_secret(DRAFT, None)
     if not draft:
-        tg.send_text(owner, None, "Черновика пока нет. Отправьте /match, чтобы подобрать пары.", None)
+        tg.send_text(owner, None, "Черновика пока нет. Отправьте /match или /nudge.", None)
         return
     chat = cb.env("COURSE_CHAT_ID")
     # Ветка для пар (например «Знакомства»); если не указана — ветка постов курса
     thread = str((cfg.get("matching") or {}).get("thread") or "") or cb.env("COURSE_THREAD_ID", required=False)
     tg.send_text(chat, thread, draft["text"], "HTML")
     DRAFT.unlink()
-    tg.send_text(owner, None, "✅ Пары опубликованы в группе.", None)
+    if draft.get("kind", "pairs") == "pairs":
+        save_secret(LAST, draft)
+        tg.send_text(owner, None, "✅ Пары опубликованы в группе.", None)
+    else:
+        tg.send_text(owner, None, "✅ Сообщение опубликовано в группе.", None)
+
+
+def short_mention(person: dict) -> str:
+    if person.get("username"):
+        return "@" + person["username"]
+    return mention(person)
+
+
+def nudge_draft(tg: cb.Telegram, owner: str, cfg: dict, store: ChatStore) -> None:
+    """Черновик сообщения для тех, кому не нашлось пары: попросить рассказать о себе."""
+    people = store.people()
+    last = load_secret(LAST, None)
+    if last:
+        matched = {int(u) for u in re.findall(r"tg://user\?id=(\d+)", last["text"])}
+        basis = "не попали в последний пост с парами"
+    else:  # пар ещё не публиковали — ориентируемся на объём написанного
+        matched = {u for u, p in people.items() if len(" ".join(p["texts"])) >= 400}
+        basis = "написали о себе меньше 400 символов"
+    rest = [p for u, p in people.items() if u not in matched]
+    if not rest:
+        tg.send_text(owner, None, "Все, кто писал в чате, уже есть в парах 🎉", None)
+        return
+    text = "\n".join([
+        "👋 <b>Хотим подобрать собеседника каждому!</b>", "",
+        "Но о некоторых из вас мы пока знаем совсем мало: " + ", ".join(short_mention(p) for p in rest), "",
+        "Расскажите о себе здесь, в «Знакомствах», хотя бы пару предложений:",
+        "— чем вы занимаетесь;",
+        "— о чём могли бы рассказать в интервью;",
+        "— с кем вам было бы интересно поговорить.", "",
+        "И мы подберём пару и вам 🤝",
+    ])
+    save_secret(DRAFT, {"kind": "nudge", "text": text, "created": datetime.now().isoformat(timespec="minutes")})
+    details = "\n".join(f"• {html.escape(p['name'])}" + (f" (@{p['username']})" if p.get("username") else " (нет ника — будет ссылка на профиль)")
+                        + f" — {len(' '.join(p['texts']))} симв." for p in rest)
+    tg.send_text(owner, None, "\n\n".join([
+        f"📝 <b>Черновик сообщения</b> для тех, кто {basis}: {len(rest)} чел.",
+        details,
+        "Бот знает только тех, кто хоть что-то писал в группе. Кто молчит совсем, в список не попадёт.",
+        "/publish — опубликовать в «Знакомствах»",
+    ]), "HTML")
+    tg.send_text(owner, None, text, "HTML")
 
 
 def handle_command(command: str, tg: cb.Telegram, owner: str, cfg: dict, store: ChatStore) -> None:
@@ -237,6 +284,8 @@ def handle_command(command: str, tg: cb.Telegram, owner: str, cfg: dict, store: 
         make_draft(tg, owner, cfg, store)
     elif command == "/publish":
         publish(tg, owner, cfg)
+    elif command == "/nudge":
+        nudge_draft(tg, owner, cfg, store)
 
 
 def run_scheduled(tg: cb.Telegram, owner: str | None, cfg: dict) -> None:
