@@ -170,7 +170,7 @@ def mention(person: dict) -> str:
     return f'<a href="tg://user?id={person["uid"]}">{html.escape(person["name"])}</a>'
 
 
-def render(result: dict, people: dict[int, dict]) -> tuple[str, list[str]]:
+def render(result: dict, people: dict[int, dict], when: str | None = None) -> tuple[str, list[str]]:
     """Текст поста для группы и список предупреждений для ведущей."""
     warnings, used, lines = [], set(), ["🤝 <b>Пары для совместных эфиров</b>", "",
                                         "Мы почитали, что вы пишете о себе, и подобрали собеседников, "
@@ -184,12 +184,18 @@ def render(result: dict, people: dict[int, dict]) -> tuple[str, list[str]]:
         lines += ["", " × ".join(mention(p) for p in members),
                   f"🎙 <b>Тема:</b> {html.escape(match['topic'])}",
                   f"💡 {html.escape(match['why'])}"]
-    lines += ["", "Напишите друг другу в личку и договоритесь о времени. "
-                  "Один берёт интервью, другой отвечает — а потом можно поменяться 🎤"]
+    if when:
+        lines += ["", f"🕖 <b>Сегодня в {when} — время интервью!</b>",
+                  "Напишите друг другу в личку, договоритесь, где созвонитесь, и кто начинает. "
+                  "Один берёт интервью, другой отвечает — а потом поменяйтесь местами 🎤"]
+    else:
+        lines += ["", "Напишите друг другу в личку и договоритесь о времени. "
+                      "Один берёт интервью, другой отвечает — а потом можно поменяться 🎤"]
     return "\n".join(lines), warnings
 
 
-def make_draft(tg: cb.Telegram, owner: str, cfg: dict, store: ChatStore | None = None) -> None:
+def make_draft(tg: cb.Telegram, owner: str, cfg: dict, store: ChatStore | None = None,
+               when: str | None = None) -> None:
     store = store or ChatStore()
     if not store.enabled:
         tg.send_text(owner, None, "⚠️ Не могу подобрать пары: в GitHub не задан секрет COURSE_DATA_KEY.", None)
@@ -200,7 +206,7 @@ def make_draft(tg: cb.Telegram, owner: str, cfg: dict, store: ChatStore | None =
                                   "Подбор пар имеет смысл, когда люди расскажут о себе.", None)
         return
     result = ask_claude(people)
-    text, warnings = render(result, people)
+    text, warnings = render(result, people, when)
     save_secret(DRAFT, {"kind": "pairs", "text": text, "created": datetime.now().isoformat(timespec="minutes")})
     unmatched = [people[u]["name"] for u in result.get("unmatched", []) if u in people]
     note = ["📝 <b>Черновик пар для группы</b> — проверьте его. Ниже то, что увидят участники.",
@@ -211,7 +217,7 @@ def make_draft(tg: cb.Telegram, owner: str, cfg: dict, store: ChatStore | None =
         note.append("💬 " + html.escape(result["note_for_host"]))
     if warnings:
         note.append("⚠️ " + html.escape("; ".join(warnings)))
-    note.append("/publish — опубликовать в группе\n/match — подобрать заново\n/nudge — позвать тех, о ком мало информации")
+    note.append("/publish — опубликовать в группе\n/match — подобрать заново (/match 19:00 — с временем интервью)\n/nudge — позвать тех, о ком мало информации")
     tg.send_text(owner, None, "\n\n".join(note), "HTML")
     tg.send_text(owner, None, text, "HTML")
 
@@ -275,16 +281,25 @@ def nudge_draft(tg: cb.Telegram, owner: str, cfg: dict, store: ChatStore) -> Non
 
 
 def handle_command(command: str, tg: cb.Telegram, owner: str, cfg: dict, store: ChatStore) -> None:
-    if command == "/stats":
+    name, *args = command.split()
+    name = name.split("@")[0]
+    if name == "/stats":
         people = store.people()
         tg.send_text(owner, None, f"Собрано сообщений: {len(store.data['messages'])}, "
                                   f"участников: {len(people)}.", None)
-    elif command == "/match":
+    elif name == "/match":
+        when = None
+        if args:
+            m = re.fullmatch(r"(\d{1,2})[:.](\d{2})", args[0])
+            if not m:
+                tg.send_text(owner, None, "Не поняла время. Пример: /match 19:00", None)
+                return
+            when = f"{int(m[1]):02d}:{m[2]}"
         tg.send_text(owner, None, "⏳ Подбираю пары, это займёт пару минут…", None)
-        make_draft(tg, owner, cfg, store)
-    elif command == "/publish":
+        make_draft(tg, owner, cfg, store, when)
+    elif name == "/publish":
         publish(tg, owner, cfg)
-    elif command == "/nudge":
+    elif name == "/nudge":
         nudge_draft(tg, owner, cfg, store)
 
 
