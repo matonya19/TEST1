@@ -332,7 +332,7 @@ HELP = ("Присылайте сюда видео курса <b>по одном�
         "Я отвечу «✅ сохранено» в течение 15–30 минут. Прислать видео с тем же кодом ещё раз = заменить.\n\n"
         "/list — какие видео уже сохранены\n"
         "/stats — сколько сообщений участников собрано\n"
-        "/match — подобрать пары для совместных эфиров (пришлю вам черновик)\n"
+        "/match — подобрать пары для совместных эфиров (пришлю вам черновик); /match 19:00 — с временем интервью\n"
         "/nudge — позвать тех, о ком мало информации (пришлю черновик)\n"
         "/publish — опубликовать последний черновик в группе")
 
@@ -395,7 +395,7 @@ def collect_updates(tg: Telegram, owner: str | None, cfg: dict) -> None:
             codes = sorted(lib["media"], key=natural_key)
             replies.append(f"Сохранено видео: {len(codes)}\n" + (", ".join(codes) or "пока нет"))
         elif text.startswith(("/stats", "/match", "/publish", "/nudge")):
-            commands.append(text.split()[0].split("@")[0])
+            commands.append(" ".join(text.split()))  # команда с аргументами, например «/match 19:00»
         elif text:
             replies.append(HELP)
     store.save()
