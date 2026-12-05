@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');const fs=require('fs');const SC=require('./scenes.js');
 const B='/tmp/claude-0/-home-user-TEST1/513f869e-9292-59bf-9428-803d9243f8db/scratchpad/build/node_modules/@fontsource/manrope/';
 const css=['cyrillic-700','cyrillic-800','latin-800'].map(s=>`@import url("${B}${s}.css");`).join('');
-const TOTAL=117.3;
+const TOTAL=88.51;
 const base=`${css}*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;background:#f1f0ec;font-family:Manrope;position:relative;overflow:hidden;color:#0d1b3d}
 .faint{position:absolute;inset:0;font:800 110px/1.4 Manrope;color:rgba(13,27,61,.045);padding:200px 60px;letter-spacing:6px;word-break:break-all}
 .logo{position:absolute;top:96px;left:0;right:0;text-align:center}.logo img{height:54px}
@@ -23,10 +23,10 @@ const logo=fs.readFileSync('logo.png').toString('base64');
 function page(sc,dur){
   const lens=sc.h.map(([txt])=>txt.replace(/<[^>]+>|&nbsp;/g,' ').length);
   const tot=lens.reduce((a,b)=>a+b,0);
-  const avail=Math.max(1.3,dur*0.72-0.3-0.15*sc.h.length);
+  const avail=Math.max(1.0,dur*(dur<4?0.86:0.72)-0.3-0.1*sc.h.length);
   let t=0.3,h='';
   sc.h.forEach(([txt,size],i)=>{const d=Math.max(.5,Math.min(lens[i]*.07,avail*lens[i]/tot));
-    h+=`<span class="ln ${size?'s':'m'}"><span class=in style="--d:${d}s;--s:${t}s">${txt}</span><span class=pen style="--d:${d}s;--s:${t}s"></span></span>`;t+=d+.15;});
+    h+=`<span class="ln ${size?'s':'m'}"><span class=in style="--d:${d}s;--s:${t}s">${txt}</span><span class=pen style="--d:${d}s;--s:${t}s"></span></span>`;t+=d+(dur<4?.08:.15);});
   const st=sc.st.map(([im,l,tp,w,r,dl])=>`<div class=st style="left:${l}px;top:${tp}px;width:${w}px;--r:${r}deg;--s:${dl}s"><img src="${im}_cut.png"></div>`).join('');
   return `<!doctype html><meta charset=utf-8><style>${base}</style><div class=faint>5 · 84:4 · ¾ · 7×8 · +3 · = · ÷ · 56 · 12 · x² · 6÷2 ·</div><div class=logo><img src="data:image/png;base64,${logo}"></div><div class=h>${h}</div>${st}<div class=cap>${sc.c}</div>`;
 }
