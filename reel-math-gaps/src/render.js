@@ -21,15 +21,19 @@ b.o{color:#e8591f;font-weight:800}b.b{color:#2457c4;font-weight:800}
 @keyframes fade{from{opacity:0}to{opacity:1}}`;
 const logo=fs.readFileSync('logo.png').toString('base64');
 function page(sc,dur){
+  const lens=sc.h.map(([txt])=>txt.replace(/<[^>]+>|&nbsp;/g,' ').length);
+  const tot=lens.reduce((a,b)=>a+b,0);
+  const avail=Math.max(1.3,dur*0.72-0.3-0.15*sc.h.length);
   let t=0.3,h='';
-  for(const [txt,size] of sc.h){const len=txt.replace(/<[^>]+>|&nbsp;/g,' ').length;const d=Math.max(.7,len*.07);
-    h+=`<span class="ln ${size?'s':'m'}"><span class=in style="--d:${d}s;--s:${t}s">${txt}</span><span class=pen style="--d:${d}s;--s:${t}s"></span></span>`;t+=d+.25;}
+  sc.h.forEach(([txt,size],i)=>{const d=Math.max(.5,Math.min(lens[i]*.07,avail*lens[i]/tot));
+    h+=`<span class="ln ${size?'s':'m'}"><span class=in style="--d:${d}s;--s:${t}s">${txt}</span><span class=pen style="--d:${d}s;--s:${t}s"></span></span>`;t+=d+.15;});
   const st=sc.st.map(([im,l,tp,w,r,dl])=>`<div class=st style="left:${l}px;top:${tp}px;width:${w}px;--r:${r}deg;--s:${dl}s"><img src="${im}_cut.png"></div>`).join('');
   return `<!doctype html><meta charset=utf-8><style>${base}</style><div class=faint>5 · 84:4 · ¾ · 7×8 · +3 · = · ÷ · 56 · 12 · x² · 6÷2 ·</div><div class=logo><img src="data:image/png;base64,${logo}"></div><div class=h>${h}</div>${st}<div class=cap>${sc.c}</div>`;
 }
 (async()=>{const k=+process.argv[2];const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:1920}});
 const sc=SC[k];const end=k+1<SC.length?SC[k+1].s:TOTAL;const dur=end-sc.s;const n=Math.round(dur*30);
 const p=process.cwd()+`/sc${k}.html`;fs.writeFileSync(p,page(sc,dur));await pg.goto('file://'+p);await pg.waitForTimeout(900);
+await pg.evaluate(()=>{document.querySelectorAll('.ln').forEach(l=>{const i=l.querySelector('.in');const w=i.scrollWidth;if(w>930){const fs=parseFloat(getComputedStyle(l).fontSize);l.style.fontSize=(fs*930/w*0.99)+'px';}});});
 fs.mkdirSync(`fr/${k}`,{recursive:true});await pg.evaluate(()=>document.getAnimations().forEach(a=>a.pause()));
 for(let f=0;f<n;f++){await pg.evaluate(t=>document.getAnimations().forEach(a=>{a.currentTime=t}),f/30*1000);await pg.screenshot({path:`fr/${k}/f${String(f).padStart(5,'0')}.jpg`,type:'jpeg',quality:90});}
 await b.close();console.log('scene',k,n);})();
