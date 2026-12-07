@@ -73,6 +73,9 @@ def wrap(text, f, maxw):
 class Ref(R.Renderer):
     def __init__(self, plan):
         CARD.update(plan.get('card', {}))
+        if plan.get('faces'):
+            for k, v in plan['faces'].items(): R.FACES[k] = tuple(v)
+            R.text_spr.cache_clear(); R.font.cache_clear()
         super().__init__(plan)
         self.sheets = [o for o in self.ov if o['type'] == 'sheet']
         self.photos = [o for o in self.ov if o['type'] == 'photo']
@@ -217,6 +220,14 @@ class Ref(R.Renderer):
         spr = photo_spr(o['src'], o.get('w', 340), o.get('h', 604), o.get('r', 30))
         paste(cv, spr, o.get('x', 220), o.get('y', 430) + 40 * (1 - ease_out(p)), 0.85 + 0.15 * back(p), a, rot=o.get('rot', -3))
 
+    def ov_accent(self, cv, t, o):
+        if t >= o['t1']: return
+        size = o.get('size', 250); y = FH * o.get('y', 0.17)
+        a = clamp(prog(t, o['t0'], 0.18) * 1.2) * (1 - ease_in(prog(t, o['t1'] - 0.15, 0.15)))
+        sc = 1.04 - 0.04 * ease_out(prog(t, o['t0'], 0.2))
+        spr = text_spr(o['text'], 'sans_semi', size, tuple(o.get('color', AMBER)), -0.01, 1.0)
+        paste(cv, spr, FW / 2, y + 14 * (1 - ease_out(prog(t, o['t0'], 0.25))), sc, a)
+
     def ov_pill(self, cv, t, o):
         p = prog(t, o['t0'], 0.3); a = clamp(p * 3) * (1 - ease_in(prog(t, o['t1'], 0.2)))
         if a <= 0: return
@@ -284,7 +295,7 @@ class Ref(R.Renderer):
         g = self.group_at(t)
         if not g: return
         txt = ' '.join(w['w'] for w in g).strip(' ,—')
-        f = font('InterTight.ttf', S.get('size', 56), 'Medium'); lines = wrap(txt, f, 820)[:2]
+        f = font(R.FACES['sans'][0], S.get('size', 56), R.FACES['sans'][1]); lines = wrap(txt, f, S.get('max_w', 820))[:2]
         y = FH * S.get('y', 0.76)
         for i, ln in enumerate(lines):
             spr = text_spr(ln, 'sans', S.get('size', 56), WHITE, -0.02, 0.9)
