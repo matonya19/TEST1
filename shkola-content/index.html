@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контент SHKOLA</title>
+<meta name="claude:search" content="Редакционная доска онлайн-школы: предложенные посты для Telegram и Instagram, которые можно согласовать, отклонить, поправить или отправить на доработку. Вкладки с контент-планом по датам, опубликованными постами и подборкой новостей образования, олимпиад и сроков. Похоже на классный журнал или канбан-доску контент-плана.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: деловой, тёплый, как учительская перед планёркой
+   IDEA: классный журнал — тетрадная клетка, синие чернила, красная ручка учителя
+   PICTURE: сама доска карточек постов, сверху счётчики по вкладкам
+   COLOUR and TYPE: чернильно-синий, бумага, красная ручка; Unbounded + Golos Text
+   LAYOUT: шапка-полоса с вкладками, ниже одна колонка карточек до 900px */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f6f1,#121726);--paper:light-dark(#ffffff,#1a2033);--ink:light-dark(#18203a,#e8ebf5);
+--mute:light-dark(#5b6380,#9aa3c0);--line:light-dark(#dfe2ec,#2a324b);--grid:light-dark(#e9ecf5,#1c2338);
+--blue:light-dark(#1f3a93,#2a4aa8);--blue2:light-dark(#e6ebfa,#22305a);--red:light-dark(#d93a2b,#ff6b5c);
+--green:light-dark(#1d7a4a,#4cc88a);--tg:light-dark(#1d8fd6,#4fb3f0);--ig:light-dark(#c2337a,#f06aa8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--blue);color:#fff;padding:clamp(22px,3.5vw,44px) max(5vw,16px) 0;
+background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px}
+.wrap{max-width:920px;margin:0 auto}
+h1{font:700 clamp(28px,5vw,44px)/1.05 Unbounded,sans-serif;margin:0 0 6px;text-wrap:balance}
+.sub{margin:0 0 22px;opacity:.85;max-width:60ch}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 16px 14px;border-radius:12px 12px 0 0;font-weight:600;opacity:.8;display:flex;gap:8px;align-items:center;min-height:44px}
+nav a b{font:600 13px/1 "Golos Text";background:rgba(255,255,255,.2);padding:3px 7px;border-radius:99px}
+nav a[aria-current]{background:var(--bg);color:var(--ink);opacity:1}
+nav a[aria-current] b{background:var(--red);color:#fff}
+nav a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+main{padding:24px max(5vw,16px) 64px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.bar .lead{flex:1 1 260px;color:var(--mute);margin:0}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:8px 14px;font:500 14px "Golos Text";min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px;position:relative}
+.card.hl{box-shadow:0 0 0 3px var(--red)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:8px}
+.ch{font-weight:600;padding:2px 9px;border-radius:99px;color:#fff;font-size:12px}
+.ch.telegram{background:var(--tg)}.ch.instagram{background:var(--ig)}
+.when{white-space:nowrap;font-weight:600;color:var(--ink)}
+.card h3{font:600 19px/1.3 "Golos Text";margin:0 0 8px}
+.txt{white-space:pre-wrap;margin:0;overflow:hidden;max-height:9.3em;position:relative}
+.card.open .txt{max-height:none}
+.more{background:none;border:0;color:var(--blue);font:600 14px "Golos Text";padding:6px 0;cursor:pointer;min-height:36px}
+:root[data-theme=dark] .more{color:var(--tg)}
+.extra{font-size:14px;color:var(--mute);margin-top:8px}.extra b{color:var(--ink);font-weight:600}
+.src{font-size:14px;margin-top:8px}.src a{color:var(--blue);margin-right:12px}
+:root[data-theme=dark] .src a{color:var(--tg)}
+.note{margin-top:10px;padding:10px 12px;border-left:3px solid var(--red);background:var(--blue2);border-radius:0 8px 8px 0;font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{border:0;border-radius:10px;padding:10px 16px;font:600 15px "Golos Text";min-height:44px;cursor:pointer;background:var(--blue2);color:var(--ink)}
+.btn.ok{background:var(--green);color:#fff}.btn.no{background:none;border:1px solid var(--line);color:var(--mute)}
+.btn:disabled{opacity:.5;cursor:wait}
+.ed{display:grid;gap:10px;margin-top:12px}
+.ed label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+.ed .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+input,textarea,select{font:16px/1.45 "Golos Text";color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea{min-height:200px;resize:vertical}
+.day{font:700 15px Unbounded,sans-serif;margin:26px 0 10px;display:flex;gap:10px;align-items:baseline}
+.day small{font:500 13px "Golos Text";color:var(--mute)}
+.empty{text-align:center;padding:48px 16px;color:var(--mute);border:2px dashed var(--line);border-radius:14px}
+.empty b{display:block;font:600 18px "Golos Text";color:var(--ink);margin-bottom:6px}
+.kind{font:700 17px Unbounded,sans-serif;margin:28px 0 12px}
+.status{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.status.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.status{transition:none}}
+@media(max-width:600px){.card{padding:16px}nav a{padding:10px 12px 12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Контент SHKOLA</h1>
+<p class="sub">Предложения от Claude приходят сюда каждую неделю. Согласованные посты публикуются в Telegram-канал в назначенное время.</p>
+<nav id="tabs">
+<a href="#proposed" data-t="proposed">Предложено <b id="n-proposed">0</b></a>
+<a href="#plan" data-t="plan">Контент-план <b id="n-plan">0</b></a>
+<a href="#published" data-t="published">Опубликовано <b id="n-published">0</b></a>
+<a href="#news" data-t="news">Новости и сроки <b id="n-news">0</b></a>
+</nav>
+</div></header>
+<main><div class="wrap" id="view"><div class="empty"><b>Загружаю…</b>Подключаюсь к базе контента.</div></div></main>
+<div class="status" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>typeof u==='string'&&u.startsWith('https://')?u:'';
+const TABS=['proposed','plan','published','news'];
+const CH={telegram:'Telegram',instagram:'Instagram'};
+const KIND={news:'Что изменилось',deadline:'Сроки и даты',olympiad:'Олимпиады и конкурсы из-за границы'};
+const WD=['вс','пн','вт','ср','чт','пт','сб'];
+const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+let posts=[],news=[],db=null,loaded=false,filter='all',editing=null,openIds=new Set();
+const fmtDate=d=>{if(!d)return 'без даты';const[y,m,dd]=d.split('-').map(Number);const dt=new Date(y,m-1,dd);return `${dd} ${MON[m-1]}, ${WD[dt.getDay()]}`};
+const todayStr=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400)};
+const tab=()=>{const h=location.hash.slice(1);return TABS.includes(h)?h:'proposed'};
+const byWhen=(a,b)=>((a.date||'9999')+(a.time||'')).localeCompare((b.date||'9999')+(b.time||''));
+
+function counts(){
+  const c={proposed:posts.filter(p=>p.status==='proposed'||p.status==='revise').length,
+    plan:posts.filter(p=>p.status==='approved').length,published:posts.filter(p=>p.status==='published').length,news:news.length};
+  for(const k in c)$('#n-'+k).textContent=c[k];
+}
+function filterBar(lead){
+  const f=[['all','Все'],['telegram','Telegram'],['instagram','Instagram']];
+  return `<div class="bar"><p class="lead">${lead}</p>${f.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${l}</button>`).join('')}</div>`;
+}
+function card(p,mode){
+  const open=openIds.has(p.id)||editing===p.id;
+  const src=(Array.isArray(p.sources)?p.sources:[]).map(s=>safeUrl(s&&s.url)?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||'Источник')}</a>`:'').join('');
+  const extra=[p.format&&`<b>Формат:</b> ${esc(p.format)}`,p.visual&&`<b>Визуал:</b> ${esc(p.visual)}`,p.why&&`<b>Почему сейчас:</b> ${esc(p.why)}`].filter(Boolean).map(x=>`<div>${x}</div>`).join('');
+  let acts='';
+  if(editing===p.id){
+    acts=`<div class="ed">
+<label>Заголовок<input id="e-title" value="${esc(p.title)}"></label>
+<label>Текст поста<textarea id="e-text">${esc(p.text)}</textarea></label>
+<div class="row"><label>Дата<input type="date" id="e-date" value="${esc(p.date)}"></label><label>Время<input type="time" id="e-time" value="${esc(p.time||'10:00')}"></label></div>
+<div class="acts"><button class="btn ok" data-a="save">Сохранить</button><button class="btn no" data-a="cancel">Отмена</button></div></div>`;
+  }else if(editing==='rev:'+p.id){
+    acts=`<div class="ed"><label>Что переделать? Claude учтёт это в следующем выпуске<textarea id="e-note" style="min-height:110px" placeholder="Например: короче, без призыва к записи, добавить пример для 5 класса">${esc(p.note||'')}</textarea></label>
+<div class="acts"><button class="btn ok" data-a="revsend">Отправить на доработку</button><button class="btn no" data-a="cancel">Отмена</button></div></div>`;
+  }else if(mode==='proposed'){
+    acts=`<div class="acts"><button class="btn ok" data-a="approve">Согласовать</button><button class="btn" data-a="edit">Править</button><button class="btn" data-a="revise">Переделать</button><button class="btn no" data-a="reject">Отклонить</button></div>`;
+  }else if(mode==='plan'){
+    acts=`<div class="acts"><button class="btn" data-a="edit">Изменить</button><button class="btn no" data-a="unapprove">Вернуть в предложения</button></div>`;
+  }else if(mode==='published'&&safeUrl(p.publishedUrl)){
+    acts=`<div class="acts"><a class="btn" href="${esc(p.publishedUrl)}" target="_blank" rel="noopener" style="text-decoration:none">Открыть пост</a></div>`;
+  }
+  return `<article class="card${open?' open':''}${p.status==='revise'?' hl':''}" data-id="${esc(p.id)}">
+<div class="meta"><span class="ch ${p.channel==='instagram'?'instagram':'telegram'}">${esc(CH[p.channel]||'Telegram')}</span>${p.rubric?`<span>${esc(p.rubric)}</span>`:''}<span class="when">${esc(fmtDate(p.date))}${p.time?' · '+esc(p.time):''}</span></div>
+<h3>${esc(p.title)}</h3>
+<p class="txt">${esc(p.text)}</p>${String(p.text||'').length>380&&editing!==p.id?`<button class="more" data-a="more">${open?'Свернуть':'Показать полностью'}</button>`:''}
+${extra?`<div class="extra">${extra}</div>`:''}${src?`<div class="src">${src}</div>`:''}
+${p.status==='revise'&&p.note?`<div class="note">На доработке: ${esc(p.note)}</div>`:''}
+${acts}</article>`;
+}
+function empty(t,m){return `<div class="empty"><b>${t}</b>${m}</div>`}
+function render(){
+  const t=tab();
+  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.t===t));
+  if(!loaded)return;
+  counts();
+  const pick=p=>filter==='all'||p.channel===filter;
+  let h='';
+  if(t==='proposed'){
+    const l=posts.filter(p=>(p.status==='proposed'||p.status==='revise')&&pick(p)).sort(byWhen);
+    h=filterBar('Согласуйте, поправьте или отправьте на доработку. Согласованное уходит в контент-план.')+
+      (l.length?l.map(p=>card(p,'proposed')).join(''):empty('Новых предложений нет','Следующая подборка придёт по расписанию. Красная рамка — посты, которые вы отправили на доработку.'));
+  }else if(t==='plan'){
+    const l=posts.filter(p=>p.status==='approved'&&pick(p)).sort(byWhen);
+    let last=null;
+    h=filterBar('Посты для Telegram публикуются автоматически в указанное время. Instagram выкладывается вручную.')+
+      (l.length?l.map(p=>{const d=p.date!==last?`<div class="day">${esc(fmtDate(p.date))}${p.date&&p.date<todayStr()?' <small>время прошло, опубликуется при ближайшей проверке</small>':''}</div>`:'';last=p.date;return d+card(p,'plan')}).join(''):empty('Контент-план пуст','Согласуйте посты во вкладке «Предложено», и они появятся здесь по датам.'));
+  }else if(t==='published'){
+    const l=posts.filter(p=>p.status==='published'&&pick(p)).sort((a,b)=>byWhen(b,a));
+    h=filterBar('Что уже вышло.')+(l.length?l.map(p=>card(p,'published')).join(''):empty('Пока ничего не опубликовано','Здесь появятся посты после выхода в канале.'));
+  }else{
+    h=`<div class="bar"><p class="lead">Новости образования, сроки и олимпиады, которые можно пройти из-за границы. Обновляется каждую неделю, у каждого пункта есть ссылка на источник.</p></div>`;
+    if(!news.length)h+=empty('Подборки пока нет','Первая появится вместе с недельными предложениями.');
+    for(const k of Object.keys(KIND)){
+      const l=news.filter(n=>(n.kind||'news')===k).sort((a,b)=>String(a.deadline||a.date||'9999').localeCompare(String(b.deadline||b.date||'9999')));
+      if(!l.length)continue;
+      h+=`<h2 class="kind">${KIND[k]}</h2>`+l.map(n=>`<article class="card"><div class="meta">${n.deadline?`<span class="when">до ${esc(fmtDate(n.deadline))}</span>`:n.date?`<span class="when">${esc(fmtDate(n.date))}</span>`:''}${n.who?`<span>${esc(n.who)}</span>`:''}</div>
+<h3>${esc(n.title)}</h3><p class="txt" style="max-height:none">${esc(n.summary)}</p>${n.action?`<div class="note">Что делать: ${esc(n.action)}</div>`:''}
+${safeUrl(n.url)?`<div class="src"><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.source||'Источник')}</a></div>`:''}</article>`).join('');
+    }
+  }
+  $('#view').innerHTML=h;
+}
+async function upd(id,patch,msg){
+  if(!db){toast('Нет связи с базой');return}
+  document.querySelectorAll(`[data-id="${CSS.escape(id)}"] .btn`).forEach(b=>b.disabled=true);
+  try{await db.doc('posts/'+id).update({...patch,updatedAt:new Date().toISOString()});editing=null;toast(msg)}
+  catch(e){toast('Не сохранилось, попробуйте ещё раз');render()}
+}
+$('#view').addEventListener('click',e=>{
+  const f=e.target.closest('[data-f]');if(f){filter=f.dataset.f;render();return}
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const id=b.closest('[data-id]')?.dataset.id;const p=posts.find(x=>x.id===id);if(!p)return;
+  const a=b.dataset.a;
+  if(a==='more'){openIds.has(id)?openIds.delete(id):openIds.add(id);render()}
+  else if(a==='edit'){editing=id;render();$('#e-text')?.focus()}
+  else if(a==='revise'){editing='rev:'+id;render();$('#e-note')?.focus()}
+  else if(a==='cancel'){editing=null;render()}
+  else if(a==='approve'){if(!p.date){editing=id;render();toast('Укажите дату публикации');return}upd(id,{status:'approved',approvedAt:new Date().toISOString()},'Согласовано, пост в контент-плане')}
+  else if(a==='reject')upd(id,{status:'rejected'},'Отклонено');
+  else if(a==='unapprove')upd(id,{status:'proposed'},'Вернули в предложения');
+  else if(a==='revsend'){const n=$('#e-note').value.trim();if(!n){toast('Напишите, что поменять');return}upd(id,{status:'revise',note:n},'Отправлено на доработку')}
+  else if(a==='save'){const patch={title:$('#e-title').value.trim(),text:$('#e-text').value,date:$('#e-date').value,time:$('#e-time').value||'10:00'};
+    if(!patch.text.trim()){toast('Текст пустой');return}upd(id,patch,'Сохранено')}
+});
+addEventListener('hashchange',()=>{editing=null;render()});
+render();
+(async()=>{
+  const timer=setTimeout(()=>{if(!loaded)$('#view').innerHTML=empty('База не отвечает','Обновите страницу через минуту. Если не помогает, напишите Claude.')},10000);
+  try{db=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){db=null}
+  if(!db){clearTimeout(timer);$('#view').innerHTML=empty('Нужно войти в Claude','Страница работает только для авторизованных пользователей.');return}
+  let gotP=false,gotN=false;const done=()=>{if(gotP&&gotN){loaded=true;clearTimeout(timer);render()}};
+  const fail=()=>{clearTimeout(timer);$('#view').innerHTML=empty('Не удалось загрузить','Обновите страницу.')};
+  db.collection('posts').onSnapshot(s=>{posts=s.docs.map(d=>({id:d.id,...d.data()}));gotP=true;if(loaded&&editing)counts();else done(),loaded&&render()},fail);
+  db.collection('news').onSnapshot(s=>{news=s.docs.map(d=>({id:d.id,...d.data()}));gotN=true;if(loaded&&editing)counts();else done(),loaded&&render()},fail);
+})();
+}
+</script>
+</body>
+</html>
