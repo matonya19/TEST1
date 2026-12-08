@@ -120,7 +120,7 @@ if tabs:
                                    help="Точнее определяет «залёт», но стоит дополнительных запусков Apify.")
                 token = secret("APIFY_TOKEN")
                 if not token:
-                    st.info("Чтобы собирать реальные данные, впишите APIFY_TOKEN в файл .env (см. README).")
+                    st.info("Чтобы собирать реальные данные, добавьте APIFY_TOKEN: «Manage app» → ⋮ → Settings → Secrets.")
                 est = len(niche.get("hashtags", [])) * per_tag + len(niche.get("accounts", [])) * per_acc
                 st.caption(f"Ориентировочно до {est} рилсов. Apify берёт плату за каждый результат, "
                            "стоимость смотрите в тарифе скрапера.")
@@ -309,7 +309,7 @@ if tabs:
         saved = storage.load_ai("trends", niche["id"])
         has_key = bool(os.getenv("ANTHROPIC_API_KEY"))
         if not has_key:
-            st.info("Чтобы включить разбор, впишите ANTHROPIC_API_KEY в файл .env (см. README).")
+            st.info("Чтобы включить разбор, добавьте ANTHROPIC_API_KEY: «Manage app» → ⋮ → Settings → Secrets.")
         top_n = st.slider("Сколько лучших рилсов отдать на разбор", 10, 50, 25, 5)
         if st.button("Разобрать тренды", type="primary", disabled=df.empty or not has_key):
             with st.spinner("Claude анализирует рилсы… обычно 1–3 минуты"):
