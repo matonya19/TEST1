@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'LB';src:url(fonts/lobster-cyrillic-400-normal.woff2)}
+@font-face{font-family:'LB';src:url(fonts/lobster-latin-400-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:'ON';font-weight:500;src:url(fonts/onest-cyrillic-500-normal.woff2)}
+@font-face{font-family:'ON';font-weight:700;src:url(fonts/onest-cyrillic-700-normal.woff2)}
+@font-face{font-family:'ON';font-weight:900;src:url(fonts/onest-cyrillic-900-normal.woff2)}
+@font-face{font-family:'ON';font-weight:500;src:url(fonts/onest-latin-500-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:'ON';font-weight:700;src:url(fonts/onest-latin-700-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:'ON';font-weight:900;src:url(fonts/onest-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;background:#0B0D0C;overflow:hidden;position:relative;font-family:'ON';color:#F1E6D2}
+.a{position:absolute}
+.scene{position:absolute;left:0;top:0;width:1024px;height:1024px;transform-origin:0 0;
+  transform:translate(-253.6px,303.9px) scale(1.55)}
+.scene img.l{position:absolute;left:0;top:0;width:1024px;height:1024px}
+.lb{font-family:'LB';font-weight:400;line-height:.92;letter-spacing:-.005em}
+.rule{height:3px;background:#E0402E}
+.cap{font-weight:900;text-transform:uppercase;letter-spacing:.01em}
+</style></head><body>
+<div class="scene">
+ <img class="l" src="bg_big.jpg">
+ <img src="polina_x.png" style="position:absolute;left:288.8px;top:314.4px;width:201.8px;filter:brightness(.93) saturate(.95) sepia(.08)"><img src="ulyana_x.png" style="position:absolute;left:572.8px;top:326.0px;width:162.4px;filter:brightness(.93) saturate(.95) sepia(.08)">
+ <img class="l" src="fg_big.png">
+</div>
+<!-- верхняя растяжка в тёмный, чтобы заголовок читался -->
+<div class="a" style="left:0;right:0;top:0;height:815px;
+  background:linear-gradient(180deg,#0B0D0C 0%,#0B0D0C 37%,rgba(11,13,12,.55) 78%,rgba(11,13,12,0) 100%)"></div>
+<!-- низ: пол уходит в темноту -->
+<div class="a" style="left:0;right:0;top:1422px;bottom:0;
+  background:linear-gradient(180deg,rgba(11,13,12,0) 0%,rgba(11,13,12,.55) 35%,rgba(11,13,12,.85) 100%)"></div>
+
+<div class="a" style="left:0;right:0;top:110px;text-align:center">
+ <img src="textura_word.png" style="height:30px;vertical-align:middle">
+ <span style="font-size:19px;font-weight:700;letter-spacing:.5em;color:#E0402E;margin-left:14px;vertical-align:middle">CONNECT</span>
+ <div style="font-size:17px;font-weight:700;letter-spacing:.3em;opacity:.7;margin-top:8px">ПРЕДСТАВЛЯЕТ</div>
+</div>
+
+<div class="a lb" style="left:0;right:0;top:236px;text-align:center;color:#E0402E;font-size:140px;
+  text-shadow:0 6px 24px rgba(0,0,0,.55);transform:rotate(-3deg)">
+ Кого берём<br>с собой<br>в&nbsp;Новый год?</div>
+
+<div class="a" style="left:70px;right:70px;top:1482px;text-align:center">
+ <div class="lb" style="font-size:86px;text-shadow:0 4px 18px rgba(0,0,0,.7)">
+  <span style="color:#E0402E">10 декабря</span> · Тбилиси</div>
+ <div class="rule" style="margin-top:22px"></div>
+ <div class="cap" style="font-size:64px;line-height:1.05;margin-top:20px">Большой нетворкинг</div>
+ <div style="font-size:30px;font-weight:700;margin-top:12px">
+  <span style="color:#E0402E">+ бонус вечера:</span> «Как не ошибиться в&nbsp;людях»<br>спикер Ульяна Павлова</div>
+ <div class="rule" style="margin-top:20px"></div>
+ <div style="display:flex;justify-content:space-between;margin-top:20px;font-size:25px;font-weight:700;text-align:left">
+  <div>Начало: 19:00<div style="font-size:.7em;font-weight:500;opacity:.7">четверг</div></div>
+  <div>Вход свободный<div style="font-size:.7em;font-weight:500;opacity:.7">по&nbsp;регистрации, ссылка в&nbsp;профиле</div></div>
+  <div style="text-align:right">Ginger Hotel<div style="font-size:.7em;font-weight:500;opacity:.7">Тбилиси</div></div>
+ </div>
+</div>
+</body></html>
