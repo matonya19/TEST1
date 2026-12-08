@@ -55,7 +55,7 @@ body{{font-family:'Onest',sans-serif;background:{BG};color:#fff;position:relativ
  <div style="font-size:{34 if st else 29}px;font-weight:700;line-height:1.15">Свои люди, новые контакты и живые знакомства</div>
  <div class="small" style="margin-top:12px">Вечер, где знакомятся по-настоящему: приходи один — уйдёшь с кругом</div></div>
 <div class="a" style="left:{745}px;top:{o + (58 if st else 59)}px;width:{265}px;z-index:5">
- <div class="small">Тбилиси, Ginger Hotel. Сбор гостей в 19:00, вход свободный по регистрации</div>
+ <div class="small">Тбилиси, Ginger Hotel. Начало в 19:00, вход свободный по регистрации</div>
  <div class="acc" style="margin-top:14px;font-size:{17 if st else 15}px;font-weight:800;letter-spacing:.08em">_ССЫЛКА В ПРОФИЛЕ</div></div>
 {ovals(ov_top, sc, area_h)}
 {circ}
