@@ -9,7 +9,7 @@ RED, CREAM, BG = "#E0402E", "#F1E6D2", "#0B0D0C"
 
 # людей ставим в координатах исходного фона (1024×1024)
 PEOPLE = [  # img, ширина картинки, центр лица по x внутри картинки, подбородок по y, лицо в px картинки
-    dict(img="polina_x.png", w=640, fx=432, chin=392, face=245, cx=494),
+    dict(img="polina_x.png", w=640, fx=432, chin=392, face=270, cx=462),
     dict(img="ulyana2_cut.png", w=753, fx=345, chin=225, face=156, cx=594),
 ]
 FACE = 70        # ширина лица в координатах фона
