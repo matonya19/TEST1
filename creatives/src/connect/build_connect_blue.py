@@ -56,7 +56,7 @@ body{{font-family:'Onest',sans-serif;color:#fff;position:relative}}
 <div class="title" style="top:{title_y}px"><div class="kick">БОЛЬШОЙ НЕТВОРКИНГ</div><div class="dash"></div>
 <div class="big">Найди<br>своих</div>
 <div class="city">в Тбилиси</div>
-<div class="card"><span class="lbl">+ лекция</span>
+<div class="card"><span class="lbl">+ живой разбор</span>
 <div class="ct">Как читать людей</div>
 <div class="cd"><b>Без эзотерики</b> — реальные инструменты, которые работают в найме, в дружбе и в поиске партнёра</div>
 <div class="cn">Полина Язвенко · Ульяна Павлова</div></div></div>
