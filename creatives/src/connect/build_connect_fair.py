@@ -61,8 +61,9 @@ body{{font-family:'Onest',sans-serif;background:{BG};color:#fff;position:relativ
 {circ}
 <div class="big" style="top:{t1}px;font-size:{166 if st else 148}px">Большой</div>
 <div class="big acc" style="top:{t2}px;font-size:{180 if st else 172}px;left:{50 if st else 56}px">нетворкинг</div>
-<div class="a" style="left:70px;right:70px;top:{t3}px;z-index:6;display:flex;justify-content:space-between;align-items:baseline">
- <div class="acc" style="font-size:{62 if st else 50}px;font-weight:900;letter-spacing:-.03em;line-height:1">10 декабря</div>
+<div class="a" style="left:70px;right:70px;top:{t3}px;z-index:6;display:flex;justify-content:space-between;align-items:flex-start">
+ <div style="margin-top:{14 if st else 10}px"><div class="acc" style="font-size:{62 if st else 50}px;font-weight:900;letter-spacing:-.03em;line-height:1">10 декабря</div>
+  <div style="font-size:{34 if st else 27}px;font-weight:700;margin-top:{10 if st else 8}px">начало в 19:00</div></div>
  <div style="font-family:'PF',serif;font-style:italic;font-weight:400;font-size:{120 if st else 96}px;line-height:1;letter-spacing:-.01em">в Тбилиси</div></div>
 <div class="a" style="left:70px;right:70px;top:{bot}px;z-index:6;border-top:1.5px solid rgba(255,255,255,.25);padding-top:{26 if st else 18}px;display:flex;gap:{40 if st else 34}px;align-items:flex-start">
  <div style="flex:1.45">
