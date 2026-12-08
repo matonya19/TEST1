@@ -51,15 +51,14 @@ body{{font-family:'Onest',sans-serif;background:{BG};color:#fff;position:relativ
 <div class="a" style="left:70px;top:{o + 64}px;z-index:5"><img src="textura_word.png" style="width:{220 if st else 190}px;display:block">
  <div style="margin-top:8px;font-size:{17 if st else 15}px;font-weight:600;letter-spacing:.6em" class="acc">CONNECT</div>
 </div>
-<div class="a" style="left:{330}px;top:{o + 62}px;width:{370}px;z-index:5">
+<div class="a" style="left:{330}px;top:{o + (57 if st else 59)}px;width:{370}px;z-index:5">
  <div style="font-size:{34 if st else 29}px;font-weight:700;line-height:1.15">Свои люди, новые контакты и живые знакомства</div>
  <div class="small" style="margin-top:12px">Вечер, где знакомятся по-настоящему: приходи один — уйдёшь с кругом</div></div>
-<div class="a" style="left:{745}px;top:{o + 70}px;width:{265}px;z-index:5">
+<div class="a" style="left:{745}px;top:{o + (58 if st else 59)}px;width:{265}px;z-index:5">
  <div class="small">Тбилиси, Ginger Hotel. Сбор гостей в 19:00, вход свободный по регистрации</div>
  <div class="acc" style="margin-top:14px;font-size:{17 if st else 15}px;font-weight:800;letter-spacing:.08em">_ССЫЛКА В ПРОФИЛЕ</div></div>
 {ovals(ov_top, sc, area_h)}
 {circ}
-<div class="a acc" style="left:70px;top:{t1 - (62 if st else 54)}px;z-index:6;font-family:monospace;font-size:{28 if st else 24}px;font-weight:700;letter-spacing:.06em;border-bottom:3px solid {ACC};padding-bottom:4px">СБОР — 19:00</div>
 <div class="big" style="top:{t1}px;font-size:{166 if st else 148}px">Большой</div>
 <div class="big acc" style="top:{t2}px;font-size:{180 if st else 172}px;left:{50 if st else 56}px">нетворкинг</div>
 <div class="a" style="left:70px;right:70px;top:{t3}px;z-index:6;display:flex;justify-content:space-between;align-items:baseline">
