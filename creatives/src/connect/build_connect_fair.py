@@ -5,6 +5,8 @@ import pathlib
 HERE = pathlib.Path(__file__).parent
 FF = ''.join(f"@font-face{{font-family:'Onest';src:url(../poster/fonts/onest-{sub}-{w}-normal.woff2) format('woff2');font-weight:{w};unicode-range:{rng}}}"
              for w in (400, 500, 600, 700, 800, 900) for sub, rng in (('latin', 'U+0000-00FF,U+2000-206F'), ('cyrillic', 'U+0400-04FF')))
+FF += ''.join(f"@font-face{{font-family:'PF';font-style:italic;src:url(../poster/fonts/playfair-display-{sub}-{w}-italic.woff2) format('woff2');font-weight:{w};unicode-range:{rng}}}"
+              for w in (400,) for sub, rng in (('latin', 'U+0000-00FF,U+2000-206F'), ('cyrillic', 'U+0400-04FF')))
 BG, ACC = "#16110F", "#FF7A2E"
 DESC = "Как с первого разговора понять, твой это человек или нет — в работе, в дружбе и в любви"
 
@@ -23,13 +25,14 @@ def ovals(top, sc, area_h):
 def build(fmt):
     st = fmt == "9x16"
     H = 1920 if st else 1350
-    o = 160 if st else 0                 # смещение вниз для сторис
-    sc = 1.2 if st else 1.0
+    o = 130 if st else 0                 # смещение вниз для сторис
+    sc = 1.0 if st else .8
     ov_top = o + (250 if st else 235)
     area_h = int(720 * sc)
     t1 = ov_top + int(650 * sc)          # «Большой»
-    t2 = t1 + (150 if st else 132)       # «нетворкинг»
-    bot = t2 + (400 if st else 205)
+    t2 = t1 + (150 if st else 130)       # «нетворкинг»
+    t3 = t2 + (150 if st else 132)               # «в Тбилиси»
+    bot = t3 + (160 if st else 122)
     css = FF + f"""*{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{width:1080px;height:{H}px;overflow:hidden}}
 body{{font-family:'Onest',sans-serif;background:{BG};color:#fff;position:relative}}
@@ -60,20 +63,16 @@ body{{font-family:'Onest',sans-serif;background:{BG};color:#fff;position:relativ
 <div class="a acc" style="left:70px;top:{t1 - (62 if st else 54)}px;z-index:6;font-family:monospace;font-size:{28 if st else 24}px;font-weight:700;letter-spacing:.06em;border-bottom:3px solid {ACC};padding-bottom:4px">СБОР — 19:00</div>
 <div class="big" style="top:{t1}px;font-size:{166 if st else 148}px">Большой</div>
 <div class="big acc" style="top:{t2}px;font-size:{180 if st else 172}px;left:{50 if st else 56}px">нетворкинг</div>
-<div class="a" style="left:{70 if st else 735}px;top:{t2 + 200 if st else t1 - 22}px;width:{940 if st else 285}px;z-index:6">
- <div style="font-size:{22 if st else 16}px;font-weight:800;letter-spacing:.14em" class="acc">+ БОНУС ВЕЧЕРА</div>
- <div style="font-size:{52 if st else 28}px;font-weight:800;line-height:1.05;margin-top:8px">Как не ошибиться в людях</div>
- <div class="small" style="margin-top:{12 if st else 8}px;font-size:{26 if st else 16}px">{DESC}</div></div>
-<div class="a" style="left:70px;right:70px;top:{bot}px;display:flex;justify-content:space-between;align-items:flex-start;z-index:6">
- <div><div style="font-size:{64 if st else 56}px;font-weight:900;line-height:.88;letter-spacing:-.03em">10<span class="acc">*</span><br>ДЕК</div>
-  <div class="acc" style="font-size:{17 if st else 15}px;margin-top:8px;font-weight:600">Тбилиси · четверг</div></div>
- <div style="margin-left:40px;flex:1">
-  <div style="font-size:{21 if st else 18}px;font-weight:700">Спикер</div>
-  <div style="font-size:{34 if st else 30}px;font-weight:800;line-height:1.05;margin-top:4px">Ульяна Павлова</div>
-  <div class="small" style="margin-top:6px">эксперт по подбору команд<br>25 лет практики · 300+ сотрудников</div></div>
- <div style="text-align:right">
-  <div class="acc" style="font-size:{26 if st else 23}px;font-weight:800">Вход свободный</div>
-  <div class="small" style="margin-top:6px">Ginger Hotel, Тбилиси<br>регистрация — ссылка в профиле</div></div>
+<div class="a" style="right:70px;top:{t3}px;z-index:6;font-family:'PF',serif;font-style:italic;font-weight:400;font-size:{120 if st else 96}px;line-height:1;letter-spacing:-.01em">в Тбилиси</div>
+<div class="a" style="left:70px;right:70px;top:{bot}px;z-index:6;border-top:1.5px solid rgba(255,255,255,.25);padding-top:{26 if st else 18}px;display:flex;gap:{40 if st else 34}px;align-items:flex-start">
+ <div style="flex:1.45">
+  <div class="acc" style="font-size:{22 if st else 17}px;font-weight:800;letter-spacing:.16em">+ БОНУС ВЕЧЕРА</div>
+  <div style="font-size:{54 if st else 40}px;font-weight:800;line-height:1.02;letter-spacing:-.015em;margin-top:{10 if st else 6}px">Как не ошибиться в людях</div>
+  <div class="small" style="margin-top:{12 if st else 8}px;font-size:{24 if st else 17}px">{DESC}</div></div>
+ <div style="flex:1;padding-top:{4 if st else 2}px">
+  <div style="font-size:{20 if st else 16}px;font-weight:700;color:rgba(255,255,255,.6);letter-spacing:.1em">СПИКЕР</div>
+  <div style="font-size:{40 if st else 31}px;font-weight:800;line-height:1.05;margin-top:{8 if st else 6}px">Ульяна Павлова</div>
+  <div class="small" style="margin-top:8px;font-size:{22 if st else 16}px">эксперт по подбору команд<br>25 лет практики · 300+ сотрудников</div></div>
 </div>"""
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{body}</body></html>'
 
