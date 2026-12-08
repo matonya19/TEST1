@@ -77,6 +77,11 @@ body{{font-family:'Onest',sans-serif;background:{BG};color:#fff;position:relativ
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{body}</body></html>'
 
 
+BLUE = ("#4F8BFF", "79,139,255", "#0E1016")
 for fmt in ("4x5", "9x16"):
-    (HERE / f"connect-fair-{fmt}.html").write_text(build(fmt))
+    html = build(fmt)
+    (HERE / f"connect-fair-{fmt}.html").write_text(html)
+    # синяя версия: тот же макет, другой акцент, свечение и фон
+    (HERE / f"connect-fair-blue-{fmt}.html").write_text(
+        html.replace(ACC, BLUE[0]).replace("255,122,46", BLUE[1]).replace(BG, BLUE[2]))
 print("ok")
