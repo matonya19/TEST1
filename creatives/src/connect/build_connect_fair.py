@@ -60,7 +60,7 @@ body{{font-family:'Onest',sans-serif;background:{BG};color:#fff;position:relativ
 <div class="a acc" style="left:70px;top:{t1 - (62 if st else 54)}px;z-index:6;font-family:monospace;font-size:{28 if st else 24}px;font-weight:700;letter-spacing:.06em;border-bottom:3px solid {ACC};padding-bottom:4px">СБОР — 19:00</div>
 <div class="big" style="top:{t1}px;font-size:{166 if st else 148}px">Большой</div>
 <div class="big acc" style="top:{t2}px;font-size:{180 if st else 172}px;left:{50 if st else 56}px">нетворкинг</div>
-<div class="a" style="left:{70 if st else 735}px;top:{t2 + 200 if st else t1 + 4}px;width:{940 if st else 285}px;z-index:6">
+<div class="a" style="left:{70 if st else 735}px;top:{t2 + 200 if st else t1 - 22}px;width:{940 if st else 285}px;z-index:6">
  <div style="font-size:{22 if st else 16}px;font-weight:800;letter-spacing:.14em" class="acc">+ БОНУС ВЕЧЕРА</div>
  <div style="font-size:{52 if st else 28}px;font-weight:800;line-height:1.05;margin-top:8px">Как не ошибиться в людях</div>
  <div class="small" style="margin-top:{12 if st else 8}px;font-size:{26 if st else 16}px">{DESC}</div></div>
