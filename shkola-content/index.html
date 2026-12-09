@@ -107,7 +107,7 @@ const byWhen=(a,b)=>((a.date||'9999')+(a.time||'')).localeCompare((b.date||'9999
 
 function counts(){
   const c={proposed:posts.filter(p=>p.status==='proposed'||p.status==='revise').length,
-    plan:posts.filter(p=>p.status==='approved').length,published:posts.filter(p=>p.status==='published').length,news:news.length};
+    plan:posts.filter(p=>p.status==='approved'||p.status==='publishing').length,published:posts.filter(p=>p.status==='published').length,news:news.length};
   for(const k in c)$('#n-'+k).textContent=c[k];
 }
 function filterBar(lead){
@@ -141,6 +141,7 @@ ${safeImg(p.image)?`<img class="pic" src="${esc(p.image)}" alt="${esc(p.imageAlt
 <h3>${esc(p.title)}</h3>
 <p class="txt">${esc(p.text)}</p>${String(p.text||'').length>380&&editing!==p.id?`<button class="more" data-a="more">${open?'Свернуть':'Показать полностью'}</button>`:''}
 ${extra?`<div class="extra">${extra}</div>`:''}${src?`<div class="src">${src}</div>`:''}
+${p.error?`<div class="note">Не опубликовано: ${esc(p.error)}</div>`:''}${p.status==='publishing'?'<div class="note">Публикуется прямо сейчас…</div>':''}
 ${p.status==='revise'&&p.note?`<div class="note">На доработке: ${esc(p.note)}</div>`:''}
 ${editing===p.id||editing==='rev:'+p.id?'':`<div class="tools">${safeImg(p.image)?'<button class="tl" data-a="dl">Скачать картинку</button>':''}<button class="tl" data-a="copy">Копировать текст</button></div>`}
 ${acts}</article>`;
@@ -158,9 +159,9 @@ function render(){
     h=filterBar('Согласуйте, поправьте или отправьте на доработку. Согласованное уходит в контент-план.')+
       (l.length?l.map(p=>card(p,'proposed')).join(''):empty('Новых предложений нет','Следующая подборка придёт по расписанию. Красная рамка — посты, которые вы отправили на доработку.'));
   }else if(t==='plan'){
-    const l=posts.filter(p=>p.status==='approved'&&pick(p)).sort(byWhen);
+    const l=posts.filter(p=>(p.status==='approved'||p.status==='publishing')&&pick(p)).sort(byWhen);
     let last=null;
-    h=filterBar('Пока бот не подключён к каналу, публикуйте вручную: скачайте картинку и скопируйте текст поста.')+
+    h=filterBar('Посты для Telegram выходят в канал автоматически в указанное время по Москве. Instagram — вручную: скачайте картинку и скопируйте текст.')+
       (l.length?l.map(p=>{const d=p.date!==last?`<div class="day">${esc(fmtDate(p.date))}${p.date&&p.date<todayStr()?' <small>время прошло, опубликуется при ближайшей проверке</small>':''}</div>`:'';last=p.date;return d+card(p,'plan')}).join(''):empty('Контент-план пуст','Согласуйте посты во вкладке «Предложено», и они появятся здесь по датам.'));
   }else if(t==='published'){
     const l=posts.filter(p=>p.status==='published'&&pick(p)).sort((a,b)=>byWhen(b,a));
