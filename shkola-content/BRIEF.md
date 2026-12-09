@@ -12,7 +12,7 @@
 ## Где всё хранится
 - Страница согласования (artifact): slug `8dfd5603-fcc4-4793-b3d0-70fef1973fa9`, https://claude.ai/artifact/JXwdRUAspYsu3hZduNdaxY
 - База страницы (tools db_list / db_write / db_get, artifacts MCP):
-  - `posts/{id}` — channel (telegram|instagram), rubric, title, text, format, visual, why, date (YYYY-MM-DD, по Москве), time (HH:MM МСК), status (proposed|revise|approved|rejected|publishing|published), note (что переделать), sources [{title,url}], image (/_blob/… для страницы), imageAlt, imageSrc (публичный https-URL картинки для Telegram), publishedUrl, messageIds, error, createdAt, updatedAt.
+  - `posts/{id}` — channel (telegram|instagram), rubric, title, text, format, visual, why, date (YYYY-MM-DD, по Москве), time (HH:MM МСК), status (proposed|revise|approved|rejected|publishing|published), threads (короткая версия для Threads), note (что переделать), sources [{title,url}], image (/_blob/… для страницы), imageAlt, imageSrc (публичный https-URL картинки для Telegram), publishedUrl, messageIds, error, createdAt, updatedAt.
   - `news/{id}` — kind (news|deadline|olympiad), title, summary, who, action, date, deadline, url, source.
 - Id постов: `w{номер недели ISO}-{tg|ig}-{слаг}`.
 - Каждая запись в существующий документ требует ifVersion (сначала читать).
@@ -35,6 +35,9 @@
 5. «На этой неделе в SHKOLA» — события школы (только известные; не выдумывать).
 6. «Попробуйте с ребёнком · предмет, классы» — задача в духе канала «Математик Андрей»: класс в начале, задача сразу, опрос, ответ под спойлером `||…||`, вопрос со звёздочкой, просьба написать решение в комментариях. Чередовать математику, русский, литературу, английский. Серии постов, связанные между собой.
 Рубрику «Слово ученикам» НЕ использовать.
+
+### Threads — публикует владелец вручную
+К КАЖДОМУ посту Telegram — поле `threads`: отдельный текст до 500 символов (считать символы, не превышать). Главная мысль или задача целиком, ответ под спойлером `||…||`, вопрос к читателям, в конце (если помещается) ссылка t.me/shkola_world. Без хэштегов-простыней, живой разговорный тон. Не пересказ всего поста — отдельный короткий пост.
 
 ### Instagram (@rep.shkola) — развлекательный
 4–5 идей в неделю, публикует владелец вручную (бот НЕ публикует Instagram).
