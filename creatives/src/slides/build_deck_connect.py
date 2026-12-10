@@ -39,12 +39,31 @@ OUT = HERE / "deck_connect"
 shutil.rmtree(OUT, ignore_errors=True); OUT.mkdir()
 by_key = {f.split("-", 1)[1][:-5]: f for f in json.loads((ALL / "order.json").read_text())}
 
+# спикер вечера — Ульяна Павлова (тексты с афиши «Как читать людей»)
+def ulyana(A):
+    page, CO = ns["page"], ns["CO"]
+    return page(A, f"""
+<div class="ph" style="left:96px;top:176px;width:760px;height:800px"><img src="../img/ulyana.jpg" style="object-position:50% 22%;transform:scale(1.45);transform-origin:52% 38%"></div>
+<div class="col" style="left:920px;right:96px;top:176px;height:800px;justify-content:space-between">
+<div><div class="kick">Спикер</div>
+<div class="h" style="font-size:124px;margin-top:22px">Ульяна<br><span style="color:{A}">Павлова</span></div>
+<div style="margin-top:28px"><span class="pill f" style="font-size:28px;padding:14px 30px">Эксперт по подбору команд</span></div>
+<div style="display:flex;gap:56px;margin-top:30px">
+ <div><div style="font-size:84px;font-weight:900;letter-spacing:-.03em;color:{A};line-height:1">25 лет</div><div class="txt" style="font-size:24px;margin-top:8px;color:rgba(255,255,255,.7)">практики</div></div>
+ <div><div style="font-size:84px;font-weight:900;letter-spacing:-.03em;color:{A};line-height:1">300+</div><div class="txt" style="font-size:24px;margin-top:8px;color:rgba(255,255,255,.7)">сотрудников</div></div></div></div>
+<div><div class="lbl" style="font-size:20px">Тема выступления</div>
+<div class="h" style="font-size:72px;line-height:1">Как читать людей</div>
+<div class="txt" style="font-size:30px;margin-top:16px">Кого впускать в&nbsp;команду, бизнес и&nbsp;жизнь</div></div></div>""", CO)
+
+(ALL / "90-ulyana.html").write_text(ulyana(TBC))
+by_key["ulyana"] = "90-ulyana.html"
+
 # порядок как в присланной Google-презентации
 plan = (["@cover"] + ["00b-net", "pol-1", "pol-2", "tex-1", "00c-follow", "st-2", "lasha"]
-        + ["@tbc"] + ["fg-3", "em-1", "em-2"])
+        + ["@tbc", "@tbc-lasha", "ulyana"] + ["fg-3", "em-1", "em-2"])
 order = []
 for k in plan:
-    if k == "@cover" or k == "@tbc":
+    if k.startswith("@"):
         order.append(k)
         continue
     order.append(by_key[k])
