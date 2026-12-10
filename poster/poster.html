@@ -9,7 +9,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#0b0806;font-family:'
 .cut{background:url(cut.png) center 150px/auto 1920px no-repeat}
 .shade{background:linear-gradient(to bottom,#0b0806 0%,#0b0806 8%,rgba(11,8,6,.55) 18%,rgba(0,0,0,0) 32%,rgba(0,0,0,0) 56%,rgba(0,0,0,.7) 72%,rgba(0,0,0,.94) 86%)}
 /* logo */
-.logo{position:absolute;top:66px;left:0;right:0;display:flex;flex-direction:column;align-items:center;font-family:'Montserrat',sans-serif;color:#fff}
+.logo{position:absolute;top:72px;left:0;right:0;display:flex;flex-direction:column;align-items:center;font-family:'Montserrat',sans-serif;color:#fff}
 .logo .row{display:flex;align-items:baseline;gap:22px}
 .tx{display:flex;align-items:center;font-weight:700;font-size:44px;letter-spacing:.11em;line-height:1}
 .e3{display:inline-flex;flex-direction:column;justify-content:space-between;width:.62em;height:.72em;margin-right:.11em}
@@ -21,6 +21,8 @@ body{width:1080px;height:1920px;overflow:hidden;background:#0b0806;font-family:'
 .title span{white-space:nowrap}
 .sub{font-weight:300;font-size:44px;letter-spacing:-.01em;text-transform:uppercase}
 .rule{position:absolute;left:60px;right:60px;height:2px;background:var(--a)}
+.side{position:absolute;text-transform:uppercase;line-height:1}.side.r{right:60px;text-align:right}.side.l{left:60px}
+.big{font-weight:800;font-size:84px;letter-spacing:-.03em;color:var(--a)}.small{font-weight:300;font-size:40px;margin-top:10px}
 .when{bottom:390px;font-size:50px;letter-spacing:-.01em;text-transform:uppercase}
 .when b{font-weight:800}.when i{font-style:normal;font-weight:300}.when .d{color:var(--a)}
 .name{bottom:258px;font-weight:800;font-size:54px;letter-spacing:-.02em;text-transform:uppercase;color:var(--a)}
@@ -31,11 +33,12 @@ body{width:1080px;height:1920px;overflow:hidden;background:#0b0806;font-family:'
 <div class="layer bg"></div>
 <div class="layer cut"></div>
 <div class="layer shade"></div>
-<div class="logo"><div class="row"><div class="tx">T<span class="e3"><i></i><i></i><i></i></span>XTURA</div><div class="cn">CONNECT</div></div><div class="pr">ПРЕДСТАВЛЯЕТ</div></div>
+<div class="logo"><div class="row"><div class="tx">T<span class="e3"><i></i><i></i><i></i></span>XTURA</div><div class="cn">CONNECT</div></div></div>
 <div class="c title" id="t"><span>Как найти</span><br><span>свою идею</span><br><span>в&nbsp;блоге</span></div>
 <div class="c sub" id="s">и&nbsp;не&nbsp;сдаться по&nbsp;пути?</div>
-<div class="rule" style="bottom:468px"></div>
-<div class="c when"><b class="d">16.12</b> <i>·</i> <b>15:00</b> <i>·</i> <i>Тбилиси</i></div>
+<div class="side r" id="dt"><div class="big">16.12</div><div class="small">15:00</div></div>
+<div class="side l" id="ct"><div class="small">Тбилиси</div></div>
+<div class="rule" style="bottom:340px;width:120px;left:480px"></div>
 <div class="c name">Эдгар Геворгян</div>
 <div class="c role">YouTube-блогер</div>
 <div class="rule" style="bottom:180px;height:1px;opacity:.6"></div>
@@ -43,5 +46,5 @@ body{width:1080px;height:1920px;overflow:hidden;background:#0b0806;font-family:'
 <div class="layer grain"></div>
 <script>document.fonts.ready.then(()=>{const t=document.getElementById('t');t.style.fontSize='100px';
 const w=Math.max(...[...t.querySelectorAll('span')].map(s=>s.offsetWidth));t.style.fontSize=(100*960/w)+'px';
-document.getElementById('s').style.top=(t.offsetTop+t.offsetHeight+16)+'px'})</script>
+const sb=document.getElementById('s');sb.style.top=(t.offsetTop+t.offsetHeight+16)+'px';const y=sb.offsetTop+sb.offsetHeight+110;document.getElementById('dt').style.top=y+'px';document.getElementById('ct').style.top=(y+84-40)+'px'})</script>
 </body></html>
