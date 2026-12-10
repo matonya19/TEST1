@@ -1,33 +1,47 @@
 <!DOCTYPE html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;800;900&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;800;900&family=Montserrat:wght@500;600;700&display=block" rel="stylesheet">
 <style>
-:root{--a:#D7FF3A}
+:root{--a:#D7FF3A;--w:#F4F1EA}
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1080px;height:1920px;overflow:hidden;background:#0b0806;font-family:'Unbounded',sans-serif;color:var(--a)}
+body{width:1080px;height:1920px;overflow:hidden;background:#0b0806;font-family:'Unbounded',sans-serif;color:var(--w)}
 .layer{position:absolute;inset:0}
-.bg{background:url(photo.jpg) center 110px/auto 1920px no-repeat;filter:brightness(.72) contrast(1.05)}
-.cut{background:url(cut.png) center 110px/auto 1920px no-repeat}
-.shade{background:linear-gradient(to bottom,#0b0806 0%,#0b0806 6%,rgba(11,8,6,.55) 16%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 60%,rgba(0,0,0,.65) 76%,rgba(0,0,0,.92) 100%)}
-.logo{position:absolute;top:62px;left:0;right:0;text-align:center;font-weight:800;font-size:34px;letter-spacing:.02em}
-.title{position:absolute;left:56px;top:150px;font-weight:800;line-height:.96;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap}
-.sub{position:absolute;left:60px;font-weight:300;font-size:44px;letter-spacing:-.01em;text-transform:uppercase}
-.when{position:absolute;left:56px;bottom:250px;line-height:1;letter-spacing:-.03em;white-space:nowrap}
-.when b{font-weight:900}.when i{font-style:normal;font-weight:300}
-.who{position:absolute;left:60px;right:60px;bottom:66px;text-transform:uppercase}
-.who .n{font-weight:600;font-size:30px;margin-bottom:12px}
-.who .b{font-weight:400;font-size:21px;line-height:1.35;opacity:.9}
+.bg{background:url(photo.jpg) center 150px/auto 1920px no-repeat;filter:brightness(.72) contrast(1.05)}
+.cut{background:url(cut.png) center 150px/auto 1920px no-repeat}
+.shade{background:linear-gradient(to bottom,#0b0806 0%,#0b0806 8%,rgba(11,8,6,.55) 18%,rgba(0,0,0,0) 32%,rgba(0,0,0,0) 56%,rgba(0,0,0,.7) 72%,rgba(0,0,0,.94) 86%)}
+/* logo */
+.logo{position:absolute;top:66px;left:0;right:0;display:flex;flex-direction:column;align-items:center;font-family:'Montserrat',sans-serif;color:#fff}
+.logo .row{display:flex;align-items:baseline;gap:22px}
+.tx{display:flex;align-items:center;font-weight:700;font-size:44px;letter-spacing:.11em;line-height:1}
+.e3{display:inline-flex;flex-direction:column;justify-content:space-between;width:.62em;height:.72em;margin-right:.11em}
+.e3 i{display:block;height:.12em;background:#fff}
+.cn{font-weight:600;font-size:19px;letter-spacing:.42em}
+.pr{margin-top:12px;font-weight:600;font-size:15px;letter-spacing:.38em;opacity:.7}
+.c{position:absolute;left:0;right:0;text-align:center}
+.title{top:205px;font-weight:800;line-height:.96;letter-spacing:-.03em;text-transform:uppercase;color:var(--a)}
+.title span{white-space:nowrap}
+.sub{font-weight:300;font-size:44px;letter-spacing:-.01em;text-transform:uppercase}
+.rule{position:absolute;left:60px;right:60px;height:2px;background:var(--a)}
+.when{bottom:390px;font-size:50px;letter-spacing:-.01em;text-transform:uppercase}
+.when b{font-weight:800}.when i{font-style:normal;font-weight:300}.when .d{color:var(--a)}
+.name{bottom:258px;font-weight:800;font-size:54px;letter-spacing:-.02em;text-transform:uppercase;color:var(--a)}
+.role{bottom:212px;font-weight:600;font-size:24px;text-transform:uppercase}
+.bio{bottom:80px;font-weight:400;font-size:21px;line-height:1.4;text-transform:uppercase;opacity:.85}
 .grain{opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 </style></head><body>
 <div class="layer bg"></div>
 <div class="layer cut"></div>
 <div class="layer shade"></div>
-<div class="logo">ТЕКСТУРА CONNECT</div>
-<div class="title fit" id="t">Как найти<br>свою идею<br>в&nbsp;блоге</div>
-<div class="sub" id="s">и&nbsp;не&nbsp;сдаться по&nbsp;пути?</div>
-<div class="when fit"><b>16.12</b> <i>15:00</i></div>
-<div class="who"><div class="n">Эдгар Геворгян · YouTube-блогер</div>
-<div class="b">Предприниматель, основатель студии растяжки<br>Limber&nbsp;Life · 940K подписчиков на YouTube</div></div>
+<div class="logo"><div class="row"><div class="tx">T<span class="e3"><i></i><i></i><i></i></span>XTURA</div><div class="cn">CONNECT</div></div><div class="pr">ПРЕДСТАВЛЯЕТ</div></div>
+<div class="c title" id="t"><span>Как найти</span><br><span>свою идею</span><br><span>в&nbsp;блоге</span></div>
+<div class="c sub" id="s">и&nbsp;не&nbsp;сдаться по&nbsp;пути?</div>
+<div class="rule" style="bottom:468px"></div>
+<div class="c when"><b class="d">16.12</b> <i>·</i> <b>15:00</b> <i>·</i> <i>Тбилиси</i></div>
+<div class="c name">Эдгар Геворгян</div>
+<div class="c role">YouTube-блогер</div>
+<div class="rule" style="bottom:180px;height:1px;opacity:.6"></div>
+<div class="c bio">Предприниматель, основатель студии растяжки<br>Limber&nbsp;Life · 940K подписчиков на YouTube</div>
 <div class="layer grain"></div>
-<script>document.fonts.ready.then(()=>{for(const el of document.querySelectorAll('.fit')){el.style.fontSize='100px';el.style.fontSize=(100*968/el.scrollWidth)+'px'}
-const t=document.getElementById('t');document.getElementById('s').style.top=(t.offsetTop+t.offsetHeight+14)+'px'})</script>
+<script>document.fonts.ready.then(()=>{const t=document.getElementById('t');t.style.fontSize='100px';
+const w=Math.max(...[...t.querySelectorAll('span')].map(s=>s.offsetWidth));t.style.fontSize=(100*960/w)+'px';
+document.getElementById('s').style.top=(t.offsetTop+t.offsetHeight+16)+'px'})</script>
 </body></html>
