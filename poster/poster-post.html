@@ -1,0 +1,47 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;800;900&family=Montserrat:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+:root{--a:#D7FF3A;--w:#F4F1EA}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;background:#0b0806;font-family:'Unbounded',sans-serif;color:var(--w);position:relative}
+.layer{position:absolute;inset:0}
+.bg{background:url(photo.jpg) center 82px/auto 1500px no-repeat;filter:brightness(.72) contrast(1.05)}
+.cut{background:url(cut.png) center 82px/auto 1500px no-repeat;filter:brightness(.97)}
+.shadeTop{background:linear-gradient(to bottom,#0b0806 0%,#0b0806 5%,rgba(11,8,6,.55) 16%,rgba(0,0,0,0) 32%)}
+.shadeBot{background:linear-gradient(to bottom,rgba(0,0,0,0) 62%,rgba(0,0,0,.7) 80%,rgba(0,0,0,.94) 94%)}
+.logo{position:absolute;top:52px;left:0;right:0;display:flex;justify-content:center;font-family:'Montserrat',sans-serif;color:#fff}
+.logo .row{display:flex;align-items:baseline;gap:22px}
+.tx{display:flex;align-items:center;font-weight:700;font-size:36px;letter-spacing:.11em;line-height:1}
+.e3{display:inline-flex;flex-direction:column;justify-content:space-between;width:.62em;height:.72em;margin-right:.11em}
+.e3 i{display:block;height:.12em;background:#fff}
+.cn{font-weight:600;font-size:16px;letter-spacing:.42em}
+.c{position:absolute;left:0;right:0;text-align:center}
+.title{top:120px;font-weight:800;line-height:.96;letter-spacing:-.03em;text-transform:uppercase;color:var(--a)}
+.title span{white-space:nowrap}
+.sub{font-weight:300;font-size:34px;letter-spacing:-.01em;text-transform:uppercase}
+.side{position:absolute;text-transform:uppercase;line-height:1}.side.r{right:60px;text-align:right}.side.l{left:60px}
+.big{font-weight:800;font-size:70px;letter-spacing:-.03em;color:var(--a)}.small{font-weight:300;font-size:32px;margin-top:10px}
+.rule{position:absolute;height:2px;width:120px;left:480px;background:var(--a)}
+.name{font-weight:800;font-size:46px;letter-spacing:-.02em;text-transform:uppercase;color:var(--a)}
+.bio{font-weight:400;font-size:18px;line-height:1.4;text-transform:uppercase;opacity:.88}
+.grain{opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style></head><body>
+<div class="layer bg"></div>
+<div class="layer shadeTop"></div>
+<div class="logo"><div class="row"><div class="tx">T<span class="e3"><i></i><i></i><i></i></span>XTURA</div><div class="cn">CONNECT</div></div></div>
+<div class="c title" id="t"><span>Как найти</span><br><span>свою идею</span><br><span>в&nbsp;блоге</span></div>
+<div class="c sub" id="s">и&nbsp;не&nbsp;сдаться по&nbsp;пути?</div>
+<div class="side r" id="dt"><div class="big">16.12</div><div class="small">15:00</div></div>
+<div class="side l" id="ct"><div class="small">Тбилиси</div></div>
+<div class="layer cut"></div>
+<div class="layer shadeBot"></div>
+<div class="rule" style="bottom:190px"></div>
+<div class="c name" style="bottom:106px">Эдгар Геворгян</div>
+<div class="c bio" style="bottom:44px">Предприниматель, основатель студии растяжки<br>Limber&nbsp;Life · 940K подписчиков на YouTube</div>
+<div class="layer grain"></div>
+<script>document.fonts.ready.then(()=>{const t=document.getElementById('t');t.style.fontSize='100px';
+const w=Math.max(...[...t.querySelectorAll('span')].map(s=>s.offsetWidth));t.style.fontSize=(100*780/w)+'px';
+const sb=document.getElementById('s');sb.style.top=(t.offsetTop+t.offsetHeight+14)+'px';
+const y=sb.offsetTop+sb.offsetHeight+90;document.getElementById('dt').style.top=y+'px';
+document.getElementById('ct').style.top=(y+70-32)+'px'})</script>
+</body></html>
