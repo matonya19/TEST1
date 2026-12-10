@@ -52,15 +52,14 @@ def v_b():
     return page(f"""<div class="a" style="inset:0;background:url(stage.jpg) 50% 40%/cover"></div>
 <div class="a" style="inset:0;background:linear-gradient(0deg,rgba(11,8,18,.95) 0%,rgba(11,8,18,.7) 30%,rgba(11,8,18,0) 58%)"></div>
 <div class="a" style="left:0;right:0;top:0;height:200px;background:linear-gradient(180deg,rgba(11,8,18,.7),rgba(11,8,18,0))"></div>
-<div class="a" style="left:96px;top:60px" ><div class="meta">Нетворкинг · выступления</div></div>
-<div class="a" style="right:96px;top:60px"><div class="meta">Найди своих</div></div>
-<div class="a" style="left:96px;right:96px;top:585px">
- <div style="display:flex;align-items:flex-end;gap:36px">
-  <img src="textura_word.png" style="width:700px;display:block">
-  <div style="font-size:42px;font-weight:700;letter-spacing:.32em;color:{TBC};margin-bottom:-3px">CONNECT</div></div>
- <div class="h" style="font-size:128px;margin-top:50px">Люди&nbsp; Идеи</div>
- <div class="h" style="font-size:128px;margin-top:20px;color:{TBC};display:flex;align-items:flex-start;gap:24px">Возможности
-  <span class="mk" style="width:62px;height:55px;display:inline-block;margin-top:4px">{MARK}</span></div>
+<div class="a" style="left:96px;top:64px;display:flex;align-items:center;gap:22px">
+ <img src="textura_word.png" style="height:34px;display:block">
+ <span style="font-size:20px;font-weight:700;letter-spacing:.5em;color:{TBC}">CONNECT</span></div>
+<div class="a" style="right:96px;top:72px"><div class="meta">Найди своих</div></div>
+<div class="a" style="left:96px;right:96px;top:640px">
+ <div class="h" style="font-size:150px">Люди&nbsp; Идеи</div>
+ <div class="h" style="font-size:150px;margin-top:22px;color:{TBC};display:flex;align-items:flex-start;gap:24px">Возможности
+  <span class="mk" style="width:72px;height:64px;display:inline-block;margin-top:6px">{MARK}</span></div>
 </div>""")
 
 
