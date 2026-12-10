@@ -23,6 +23,8 @@ rep = [
     ("Анонсы встреч и сообществ Батуми — в Instagram Co.Batumi. Обучение публичным выступлениям — в TEXTURA.",
      "Анонсы всех встреч и сообществ — в&nbsp;Instagram Co.Tbilisi. Обучение публичным выступлениям — в&nbsp;TEXTURA."),
     ("bat_s3_0.png", "qr_co_tbilisi.png"),
+    ("qr_eventmates_batumi.png", "qr_eventmates_tbilisi.png"),
+    ("\"cs_fg.png\"", "\"qr_eventmates_tbilisi.png\""),
 ]
 for a, b in rep:
     assert a in src, a
