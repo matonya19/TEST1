@@ -15,28 +15,27 @@ body{{width:1920px;height:1080px;overflow:hidden;background:{BG};font-family:'On
 .glow{{position:absolute;border-radius:50%;filter:blur(140px);background:{ACC};opacity:.20}}
 .meta{{font-size:18px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45)}}
 .h{{font-weight:900;letter-spacing:-.035em;line-height:.86;text-transform:uppercase}}
+.w{{font-size:150px;height:160px;margin-bottom:40px;text-shadow:0 8px 40px rgba(0,0,0,.5)}}
+.mk{{display:inline-block;margin-left:22px;vertical-align:top;position:relative;top:-6px}}
+.mk svg{{width:74px;height:66px;display:block}}
 </style></head><body>
-<div class="glow" style="left:1200px;top:-300px;width:1000px;height:760px"></div>
-<div class="glow" style="left:-360px;top:700px;width:900px;height:700px;opacity:.12"></div>
+<div class="a" style="inset:0;background:url(stage.jpg) 50% 45%/cover"></div>
+<div class="a" style="inset:0;background:radial-gradient(ellipse 34% 48% at 50% 52%,rgba(11,8,18,.78) 0%,rgba(11,8,18,.45) 60%,rgba(11,8,18,0) 100%)"></div>
+<div class="a" style="left:0;right:0;top:0;height:220px;background:linear-gradient(180deg,rgba(11,8,18,.85),rgba(11,8,18,0))"></div>
+<div class="a" style="left:0;right:0;bottom:0;height:240px;background:linear-gradient(0deg,rgba(11,8,18,.85),rgba(11,8,18,0))"></div>
 
 <div class="a" style="left:96px;top:64px;display:flex;align-items:center;gap:22px">
  <img src="textura_word.png" style="height:34px;display:block">
  <span style="font-size:20px;font-weight:700;letter-spacing:.5em;color:{ACC}">CONNECT</span></div>
 
-<div class="a" style="left:900px;top:150px;width:924px;height:616px;border-radius:40px;overflow:hidden">
- <img src="stage.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block"></div>
-
-<div class="a" style="left:96px;top:250px">
- <div style="font-size:20px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:{ACC}">Нетворкинг · выступления · партнёры</div>
- <div class="h" style="font-size:190px;margin-top:34px">Люди</div>
- <div class="h" style="font-size:190px;margin-top:14px">Идеи</div>
+<div class="a" style="left:0;right:0;top:300px;text-align:center">
+ <div class="h w">Люди</div>
+ <div class="h w">Идеи</div>
+ <div class="h w" style="color:{TBC}">Возможности<span class="mk">{MARK}</span></div>
 </div>
-<div class="a h" style="left:90px;top:792px;font-size:196px;color:{TBC}">Возможности</div>
 
-<div class="a" style="left:96px;right:96px;bottom:48px;display:flex;justify-content:space-between;align-items:center">
- <div class="meta">Найди своих</div>
- <div style="display:flex;align-items:center;gap:16px"><span class="meta">Партнёр</span>{MARK}
-  <span style="font-size:30px;font-weight:700;letter-spacing:-.01em">TBC Bank</span></div></div>
+<div class="a" style="left:96px;right:96px;bottom:48px;display:flex;justify-content:space-between">
+ <div class="meta">Найди своих</div><div class="meta">Нетворкинг · выступления</div></div>
 </body></html>"""
 
 (HERE / "cover.html").write_text(html)
