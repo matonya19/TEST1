@@ -27,14 +27,14 @@ body{width:1080px;height:1920px;overflow:hidden;background:#0b0907;font-family:'
 .bio{margin-top:12px;font-weight:400;font-size:19px;line-height:1.4;opacity:.88}
 .row2{position:absolute;left:60px;right:60px;bottom:{DB}px;display:flex;justify-content:space-between;align-items:flex-end;text-transform:uppercase;line-height:1}
 .when{position:absolute;left:0;right:0;text-align:center;text-transform:uppercase;line-height:1}
-.pill{display:inline-flex;align-items:center;gap:18px;background:var(--a);color:#0b0907;border-radius:999px;padding:16px 34px;font-size:34px}
-.city{margin-top:18px;font-weight:600;font-size:26px;letter-spacing:.16em;color:var(--w)}
-.pill b{font-weight:800;letter-spacing:-.02em}.pill i{font-style:normal;font-weight:500;display:flex;align-items:center;gap:18px}.pill i::before{content:"";width:8px;height:8px;border-radius:50%;background:#0b0907}
+.pill{display:inline-flex;align-items:center;gap:16px;background:var(--a);color:#0b0907;border-radius:999px;padding:14px 32px;font-size:34px}
+.city{margin-top:16px;font-weight:600;font-size:26px;letter-spacing:.16em;color:var(--w)}
+.pill b{font-weight:800;letter-spacing:-.02em;font-size:44px}.pill i{font-size:26px}.pill i{font-style:normal;font-weight:500;display:flex;align-items:center;gap:16px}.pill i::before{content:"";width:7px;height:7px;border-radius:50%;background:#0b0907}
 .date{display:flex;align-items:baseline;gap:22px}
 .big{font-weight:800;font-size:{DF}px;letter-spacing:-.03em;color:var(--a)}.small{font-weight:300;font-size:{TF}px}
 .grain{opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.tl{position:absolute;left:60px;top:70px;text-transform:uppercase}.tl .city{margin-top:18px;padding-left:4px}
-.logo2{position:absolute;right:60px;top:70px;display:flex;flex-direction:column;align-items:flex-end;font-family:Montserrat,sans-serif;color:#fff}.logo2 .cn{margin-top:10px;margin-right:-.42em}.tr{position:absolute;right:60px;top:70px;display:flex;align-items:center;text-transform:uppercase}
+.tl{position:absolute;right:60px;top:120px;text-transform:uppercase;display:flex;flex-direction:column;align-items:center}.tl .city{margin-top:16px;margin-right:-.16em}
+.logo2{position:absolute;left:60px;top:120px;display:flex;flex-direction:column;align-items:center;font-family:Montserrat,sans-serif;color:#fff}.logo2 .cn{margin-top:10px;margin-right:-.42em}.logo2 .tx{margin-right:-.11em}.tr{position:absolute;right:60px;top:120px;display:flex;align-items:center;text-transform:uppercase}
 .tr .city{margin:0}
 </style></head><body>
 <div class="layer bd"></div><div class="layer dim"></div>
@@ -52,8 +52,8 @@ const t=document.getElementById('t');t.style.fontSize='100px';
 const w=Math.max(...[...t.querySelectorAll('span')].map(s=>s.offsetWidth));t.style.fontSize=(100*960/w)+'px';
 const sb=document.getElementById('s');sb.style.top=(L.offsetTop-50-sb.offsetHeight)+'px';
 t.style.top=(sb.offsetTop-10-t.offsetHeight)+'px';
-const E=190, eye=Math.max(tl.offsetTop+tl.offsetHeight,document.getElementById('lg').offsetTop+document.getElementById('lg').offsetHeight)+20+1.36*E;
-const P=[['edg',1080/1616,275/1616,190/1616,.509,275,0],['pol',1333/2000,940/2000,186/2000,.482,810,.3]];
+const E=180, eye=Math.max(tl.offsetTop+tl.offsetHeight,document.getElementById('lg').offsetTop+document.getElementById('lg').offsetHeight)+60+1.36*E;
+const P=[['edg',1080/1616,275/1616,190/1616,.509,280,0],['pol',1333/2000,940/2000,186/2000,.482,805,.3]];
 const g=`linear-gradient(to bottom,#000 ${eye+2.1*E}px,rgba(0,0,0,.8) ${eye+2.6*E}px,rgba(0,0,0,.45) ${eye+3.0*E}px,rgba(0,0,0,.15) ${eye+3.4*E}px,transparent ${eye+3.85*E}px)`;const wr=document.getElementById('wp');wr.style.webkitMaskImage=g;wr.style.maskImage=g;
 for(const [id,ar,ey,ec,ex,cx,dy] of P){const im=document.getElementById(id);const h=E/ec, y=eye+dy*E;
 im.style.height=h+'px';im.style.width=(h*ar)+'px';im.style.top=(y-ey*h)+'px';im.style.left=(cx-ex*h*ar)+'px'}})</script>
