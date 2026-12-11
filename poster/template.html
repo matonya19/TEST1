@@ -33,26 +33,26 @@ body{width:1080px;height:{H}px;overflow:hidden;background:#0b0907;font-family:'U
 .date{display:flex;align-items:baseline;gap:22px}
 .big{font-weight:800;font-size:{DF}px;letter-spacing:-.03em;color:var(--a)}.small{font-weight:300;font-size:{TF}px}
 .grain{opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.tl{position:absolute;left:60px;top:{RT}px}.tr{position:absolute;right:60px;top:{RT}px;display:flex;align-items:center;text-transform:uppercase}
+.tl{position:absolute;left:60px;top:{RT}px;text-transform:uppercase}.tl .city{margin-top:{CG}px;padding-left:4px}
+.logo2{position:absolute;right:60px;top:{RT}px;display:flex;flex-direction:column;align-items:flex-end;font-family:Montserrat,sans-serif;color:#fff}.logo2 .cn{margin-top:{LG}px;margin-right:-.42em}.tr{position:absolute;right:60px;top:{RT}px;display:flex;align-items:center;text-transform:uppercase}
 .tr .city{margin:0}
 </style></head><body>
 <div class="layer bd"></div><div class="layer dim"></div>
 <div class="people" id="wp"><img id="pol" src="polina-cut-graded.png"><img id="edg" src="edgar-cut-graded.png"></div>
-<div class="logo"><div class="row"><div class="tx">T<span class="e3"><i></i><i></i><i></i></span>XTURA</div><div class="cn">CONNECT</div></div></div>
-<div class="tl" id="tl"><span class="pill"><b>16.12</b><i>15:00</i></span></div>
-<div class="tr" id="tr"><div class="city">Тбилиси</div></div>
+<div class="logo2" id="lg"><div class="tx">T<span class="e3"><i></i><i></i><i></i></span>XTURA</div><div class="cn">CONNECT</div></div>
+<div class="tl" id="tl"><span class="pill"><b>16.12</b><i>15:00</i></span><div class="city">Тбилиси</div></div>
 <div class="c title" id="t"><span>Как найти</span><br><span>свою идею</span><br><span>в&nbsp;блоге</span></div>
 <div class="c sub" id="s">и&nbsp;не&nbsp;сдаться по&nbsp;пути?</div>
 <div class="col l"><div class="nm">Эдгар<br>Геворгян</div><div class="bio">Предприниматель, основатель студии растяжки Limber&nbsp;Life · 940K подписчиков на YouTube</div></div>
 <div class="col r"><div class="nm">Полина<br>Язвенко</div><div class="bio">Ведущая, основатель международного сообщества «Текстура»</div></div>
 <div class="layer grain"></div>
 <script>document.fonts.ready.then(()=>{const L=document.querySelector('.col.l'),R=document.querySelector('.col.r');R.style.bottom='auto';R.style.top=L.offsetTop+'px';
-const tl=document.getElementById('tl'),tr=document.getElementById('tr');tr.style.height=tl.offsetHeight+'px';
+const tl=document.getElementById('tl');
 const t=document.getElementById('t');t.style.fontSize='100px';
 const w=Math.max(...[...t.querySelectorAll('span')].map(s=>s.offsetWidth));t.style.fontSize=(100*{TW}/w)+'px';
 const sb=document.getElementById('s');sb.style.top=(L.offsetTop-{G1}-sb.offsetHeight)+'px';
 t.style.top=(sb.offsetTop-10-t.offsetHeight)+'px';
-const E={E}, eye=tl.offsetTop+tl.offsetHeight+{PGAP}+1.36*E;
+const E={E}, eye=Math.max(tl.offsetTop+tl.offsetHeight,document.getElementById('lg').offsetTop+document.getElementById('lg').offsetHeight)+{PGAP}+1.36*E;
 const P=[['edg',1080/1616,275/1616,190/1616,.509,{EX},0],['pol',1333/2000,940/2000,186/2000,.482,{PX},.3]];
 const g=`linear-gradient(to bottom,#000 ${eye+2.1*E}px,rgba(0,0,0,.8) ${eye+2.6*E}px,rgba(0,0,0,.45) ${eye+3.0*E}px,rgba(0,0,0,.15) ${eye+3.4*E}px,transparent ${eye+3.85*E}px)`;const wr=document.getElementById('wp');wr.style.webkitMaskImage=g;wr.style.maskImage=g;
 for(const [id,ar,ey,ec,ex,cx,dy] of P){const im=document.getElementById(id);const h=E/ec, y=eye+dy*E;
