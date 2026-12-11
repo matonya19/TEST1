@@ -3,45 +3,50 @@
 <style>
 :root{--a:#D7FF3A;--w:#F4F1EA}
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1080px;height:1350px;overflow:hidden;background:#0b0806;font-family:'Unbounded',sans-serif;color:var(--w);position:relative}
+body{width:1080px;height:1350px;overflow:hidden;background:#0b0907;font-family:'Unbounded',sans-serif;color:var(--w);position:relative}
 .layer{position:absolute;inset:0}
-.bg{background:url(photo.jpg) center 82px/auto 1500px no-repeat;filter:brightness(.72) contrast(1.05)}
-.cut{background:url(cut.png) center 82px/auto 1500px no-repeat;filter:brightness(.97)}
-.shadeTop{background:linear-gradient(to bottom,#0b0806 0%,#0b0806 5%,rgba(11,8,6,.55) 16%,rgba(0,0,0,0) 32%)}
-.shadeBot{background:linear-gradient(to bottom,rgba(0,0,0,0) 62%,rgba(0,0,0,.7) 80%,rgba(0,0,0,.94) 94%)}
-.logo{position:absolute;top:52px;left:0;right:0;display:flex;justify-content:center;font-family:'Montserrat',sans-serif;color:#fff}
+.glow{background:radial-gradient(ellipse 70% 38% at 50% 40%,rgba(215,255,58,.10),rgba(0,0,0,0) 70%),radial-gradient(ellipse 90% 60% at 50% 45%,#1c1712,#0b0907 75%)}
+.people{position:absolute;inset:0;-webkit-mask-image:linear-gradient(to bottom,#000 790px,transparent 985px);mask-image:linear-gradient(to bottom,#000 790px,transparent 985px)}
+.people img{position:absolute;display:block}
+#pol{filter:brightness(.95) contrast(1.05)}
+#edg{filter:brightness(1.02) contrast(1.06) saturate(.95)}
+.logo{position:absolute;top:50px;left:0;right:0;display:flex;justify-content:center;font-family:'Montserrat',sans-serif;color:#fff}
 .logo .row{display:flex;align-items:baseline;gap:22px}
-.tx{display:flex;align-items:center;font-weight:700;font-size:36px;letter-spacing:.11em;line-height:1}
+.tx{display:flex;align-items:center;font-weight:700;font-size:34px;letter-spacing:.11em;line-height:1}
 .e3{display:inline-flex;flex-direction:column;justify-content:space-between;width:.62em;height:.72em;margin-right:.11em}
 .e3 i{display:block;height:.12em;background:#fff}
-.cn{font-weight:600;font-size:16px;letter-spacing:.42em}
+.cn{font-weight:600;font-size:15px;letter-spacing:.42em}
 .c{position:absolute;left:0;right:0;text-align:center}
-.title{top:120px;font-weight:800;line-height:.96;letter-spacing:-.03em;text-transform:uppercase;color:var(--a)}
+.title{top:112px;font-weight:800;line-height:.96;letter-spacing:-.03em;text-transform:uppercase;color:var(--a)}
 .title span{white-space:nowrap}
-.sub{font-weight:300;font-size:34px;letter-spacing:-.01em;text-transform:uppercase}
-.side{position:absolute;text-transform:uppercase;line-height:1}.side.r{right:60px;text-align:right}.side.l{left:60px}
-.big{font-weight:800;font-size:70px;letter-spacing:-.03em;color:var(--a)}.small{font-weight:300;font-size:32px;margin-top:10px}
-.rule{position:absolute;height:2px;width:120px;left:480px;background:var(--a)}
-.name{font-weight:800;font-size:46px;letter-spacing:-.02em;text-transform:uppercase;color:var(--a)}
-.bio{font-weight:400;font-size:18px;line-height:1.4;text-transform:uppercase;opacity:.88}
+.sub{font-weight:300;font-size:32px;letter-spacing:-.01em;text-transform:uppercase}
+.col{position:absolute;bottom:200px;width:440px;text-transform:uppercase}
+.col.l{left:60px}.col.r{right:60px;text-align:right}
+.nm{font-weight:800;font-size:34px;line-height:1.05;letter-spacing:-.02em;color:var(--a)}
+.bio{margin-top:12px;font-weight:400;font-size:15px;line-height:1.4;opacity:.88}
+.rule{position:absolute;left:60px;right:60px;bottom:158px;height:2px;background:var(--a)}
+.row2{position:absolute;left:60px;right:60px;bottom:52px;display:flex;justify-content:space-between;align-items:flex-end;text-transform:uppercase;line-height:1}
+.city{font-weight:300;font-size:30px}
+.date{display:flex;align-items:baseline;gap:22px}
+.big{font-weight:800;font-size:62px;letter-spacing:-.03em;color:var(--a)}.small{font-weight:300;font-size:30px}
 .grain{opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 </style></head><body>
-<div class="layer bg"></div>
-<div class="layer shadeTop"></div>
+<div class="layer glow"></div>
 <div class="logo"><div class="row"><div class="tx">T<span class="e3"><i></i><i></i><i></i></span>XTURA</div><div class="cn">CONNECT</div></div></div>
 <div class="c title" id="t"><span>Как найти</span><br><span>свою идею</span><br><span>в&nbsp;блоге</span></div>
 <div class="c sub" id="s">и&nbsp;не&nbsp;сдаться по&nbsp;пути?</div>
-<div class="side r" id="dt"><div class="big">16.12</div><div class="small">15:00</div></div>
-<div class="side l" id="ct"><div class="small">Тбилиси</div></div>
-<div class="layer cut"></div>
-<div class="layer shadeBot"></div>
-<div class="rule" style="bottom:190px"></div>
-<div class="c name" style="bottom:106px">Эдгар Геворгян</div>
-<div class="c bio" style="bottom:44px">Предприниматель, основатель студии растяжки<br>Limber&nbsp;Life · 940K подписчиков на YouTube</div>
+<div class="people"><img id="pol" src="polina-cut.png"><img id="edg" src="edgar-cut.png"></div>
+<div class="col l"><div class="nm">Эдгар<br>Геворгян</div><div class="bio">Предприниматель, основатель студии растяжки Limber&nbsp;Life · 940K подписчиков на YouTube</div></div>
+<div class="col r"><div class="nm">Полина</div></div>
+<div class="rule"></div>
+<div class="row2"><div class="city">Тбилиси</div><div class="date"><span class="big">16.12</span><span class="small">15:00</span></div></div>
 <div class="layer grain"></div>
-<script>document.fonts.ready.then(()=>{const t=document.getElementById('t');t.style.fontSize='100px';
-const w=Math.max(...[...t.querySelectorAll('span')].map(s=>s.offsetWidth));t.style.fontSize=(100*780/w)+'px';
+<script>document.fonts.ready.then(()=>{const L=document.querySelector('.col.l'),R=document.querySelector('.col.r');R.style.bottom='auto';R.style.top=L.offsetTop+'px';const t=document.getElementById('t');t.style.fontSize='100px';
+const w=Math.max(...[...t.querySelectorAll('span')].map(s=>s.offsetWidth));t.style.fontSize=(100*760/w)+'px';
 const sb=document.getElementById('s');sb.style.top=(t.offsetTop+t.offsetHeight+14)+'px';
-const y=sb.offsetTop+sb.offsetHeight+90;document.getElementById('dt').style.top=y+'px';
-document.getElementById('ct').style.top=(y+70-32)+'px'})</script>
+const top=sb.offsetTop+sb.offsetHeight-12, HS=155;
+// source ratios: head height / image height, hair top / image height, head centre x / image width
+const P=[['edg',1080/1616,.24,.05,.515,335],['pol',1333/2000,.178,.36,.47,750]];
+for(const [id,ar,hh,ht,hx,cx] of P){const im=document.getElementById(id);const h=HS/hh;im.style.height=h+'px';im.style.width=(h*ar)+'px';
+im.style.top=(top-ht*h)+'px';im.style.left=(cx-hx*h*ar)+'px'}})</script>
 </body></html>
