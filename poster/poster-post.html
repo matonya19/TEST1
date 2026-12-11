@@ -6,7 +6,7 @@
 body{width:1080px;height:1350px;overflow:hidden;background:#0b0907;font-family:'Unbounded',sans-serif;color:var(--w);position:relative}
 .layer{position:absolute;inset:0}
 .glow{background:radial-gradient(ellipse 70% 38% at 50% 40%,rgba(215,255,58,.10),rgba(0,0,0,0) 70%),radial-gradient(ellipse 90% 60% at 50% 45%,#1c1712,#0b0907 75%)}
-.people{position:absolute;inset:0;-webkit-mask-image:linear-gradient(to bottom,#000 790px,transparent 985px);mask-image:linear-gradient(to bottom,#000 790px,transparent 985px)}
+.people{position:absolute;inset:0}
 .people img{position:absolute;display:block}
 #pol{filter:brightness(.95) contrast(1.05)}
 #edg{filter:brightness(1.02) contrast(1.06) saturate(.95)}
@@ -35,7 +35,7 @@ body{width:1080px;height:1350px;overflow:hidden;background:#0b0907;font-family:'
 <div class="logo"><div class="row"><div class="tx">T<span class="e3"><i></i><i></i><i></i></span>XTURA</div><div class="cn">CONNECT</div></div></div>
 <div class="c title" id="t"><span>Как найти</span><br><span>свою идею</span><br><span>в&nbsp;блоге</span></div>
 <div class="c sub" id="s">и&nbsp;не&nbsp;сдаться по&nbsp;пути?</div>
-<div class="people"><img id="pol" src="polina-cut.png"><img id="edg" src="edgar-cut.png"></div>
+<div class="people" id="wp"><img id="pol" src="polina-cut.png"></div><div class="people" id="we"><img id="edg" src="edgar-cut.png"></div>
 <div class="col l"><div class="nm">Эдгар<br>Геворгян</div><div class="bio">Предприниматель, основатель студии растяжки Limber&nbsp;Life · 940K подписчиков на YouTube</div></div>
 <div class="col r"><div class="nm">Полина</div></div>
 <div class="rule"></div>
@@ -44,9 +44,9 @@ body{width:1080px;height:1350px;overflow:hidden;background:#0b0907;font-family:'
 <script>document.fonts.ready.then(()=>{const L=document.querySelector('.col.l'),R=document.querySelector('.col.r');R.style.bottom='auto';R.style.top=L.offsetTop+'px';const t=document.getElementById('t');t.style.fontSize='100px';
 const w=Math.max(...[...t.querySelectorAll('span')].map(s=>s.offsetWidth));t.style.fontSize=(100*760/w)+'px';
 const sb=document.getElementById('s');sb.style.top=(t.offsetTop+t.offsetHeight+14)+'px';
-const top=sb.offsetTop+sb.offsetHeight-12, HS=155;
+const top=sb.offsetTop+sb.offsetHeight-14, HS=200;
 // source ratios: head height / image height, hair top / image height, head centre x / image width
-const P=[['edg',1080/1616,.24,.05,.515,335],['pol',1333/2000,.178,.36,.47,750]];
-for(const [id,ar,hh,ht,hx,cx] of P){const im=document.getElementById(id);const h=HS/hh;im.style.height=h+'px';im.style.width=(h*ar)+'px';
-im.style.top=(top-ht*h)+'px';im.style.left=(cx-hx*h*ar)+'px'}})</script>
+const P=[['edg',1080/1616,.24,.05,.515,310,0,2.25,2.85,'we'],['pol',1333/2000,.178,.36,.47,780,.15,1.95,2.6,'wp']];
+for(const [id,ar,hh,ht,hx,cx,dy,f0,f1,wid] of P){const g=`linear-gradient(to bottom,#000 ${top+f0*HS}px,transparent ${top+f1*HS}px)`;const wr=document.getElementById(wid);wr.style.webkitMaskImage=g;wr.style.maskImage=g;const im=document.getElementById(id);const h=HS/hh;im.style.height=h+'px';im.style.width=(h*ar)+'px';
+im.style.top=(top+dy*HS-ht*h)+'px';im.style.left=(cx-hx*h*ar)+'px'}})</script>
 </body></html>
