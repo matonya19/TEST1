@@ -28,6 +28,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#0b0907;font-family:'
 .row2{position:absolute;left:60px;right:60px;bottom:{DB}px;display:flex;justify-content:space-between;align-items:flex-end;text-transform:uppercase;line-height:1}
 .when{position:absolute;left:0;right:0;text-align:center;text-transform:uppercase;line-height:1}
 .pill{display:inline-flex;align-items:center;gap:18px;background:var(--a);color:#0b0907;border-radius:999px;padding:16px 34px;font-size:36px}
+.city{margin-top:16px;font-weight:600;font-size:24px;letter-spacing:.16em;color:var(--w)}
 .pill b{font-weight:800;letter-spacing:-.02em}.pill i{font-style:normal;font-weight:500;display:flex;align-items:center;gap:18px}.pill i::before{content:"";width:8px;height:8px;border-radius:50%;background:#0b0907}
 .date{display:flex;align-items:baseline;gap:22px}
 .big{font-weight:800;font-size:{DF}px;letter-spacing:-.03em;color:var(--a)}.small{font-weight:300;font-size:{TF}px}
@@ -40,13 +41,13 @@ body{width:1080px;height:1920px;overflow:hidden;background:#0b0907;font-family:'
 <div class="people" id="wp"><img id="pol" src="polina-cut-graded.png"><img id="edg" src="edgar-cut-graded.png"></div>
 <div class="col l"><div class="nm">Эдгар<br>Геворгян</div><div class="bio">Предприниматель, основатель студии растяжки Limber&nbsp;Life · 940K подписчиков на YouTube</div></div>
 <div class="col r"><div class="nm">Полина<br>Язвенко</div><div class="bio">Ведущая, основатель международного сообщества «Текстура»</div></div>
-<div class="when" id="wh"><span class="pill"><b>16.12</b><i>15:00</i><i>Тбилиси</i></span></div>
+<div class="when" id="wh"><span class="pill"><b>16.12</b><i>15:00</i></span><div class="city">Тбилиси</div></div>
 <div class="layer grain"></div>
 <script>document.fonts.ready.then(()=>{const L=document.querySelector('.col.l'),R=document.querySelector('.col.r');R.style.bottom='auto';R.style.top=L.offsetTop+'px';const t=document.getElementById('t');t.style.fontSize='100px';
 const w=Math.max(...[...t.querySelectorAll('span')].map(s=>s.offsetWidth));t.style.fontSize=(100*960/w)+'px';
 const sb=document.getElementById('s');sb.style.top=(t.offsetTop+t.offsetHeight+14)+'px';
 const wh=document.getElementById('wh');wh.style.top=(sb.offsetTop+sb.offsetHeight+30)+'px';
-const top=wh.offsetTop+wh.offsetHeight-10, E=172, eye=top+1.36*E;
+const top=wh.offsetTop+wh.offsetHeight-10, E=168, eye=top+1.36*E;
 // [id, aspect, eyeY/imgH, (chin-eye)/imgH, eyeX/imgW, eye x on poster, eye y offset (E), fade start, fade end (E below eyes), wrapper]
 const P=[['edg',1080/1616,275/1616,190/1616,.509,275,0,2.8,3.5,'wp'],['pol',1333/2000,940/2000,186/2000,.482,810,.3,2.5,3.2,'wp']];
 for(const [id,ar,ey,ec,ex,cx,dy,f0,f1,wid] of P){const im=document.getElementById(id);const h=E/ec, y=eye+dy*E;

@@ -28,6 +28,7 @@ body{width:1080px;height:{H}px;overflow:hidden;background:#0b0907;font-family:'U
 .row2{position:absolute;left:60px;right:60px;bottom:{DB}px;display:flex;justify-content:space-between;align-items:flex-end;text-transform:uppercase;line-height:1}
 .when{position:absolute;left:0;right:0;text-align:center;text-transform:uppercase;line-height:1}
 .pill{display:inline-flex;align-items:center;gap:{PG}px;background:var(--a);color:#0b0907;border-radius:999px;padding:{PP}px {PX2}px;font-size:{PF}px}
+.city{margin-top:{CG}px;font-weight:600;font-size:{CTF}px;letter-spacing:.16em;color:var(--w)}
 .pill b{font-weight:800;letter-spacing:-.02em}.pill i{font-style:normal;font-weight:500;display:flex;align-items:center;gap:{PG}px}.pill i::before{content:"";width:{DOT}px;height:{DOT}px;border-radius:50%;background:#0b0907}
 .date{display:flex;align-items:baseline;gap:22px}
 .big{font-weight:800;font-size:{DF}px;letter-spacing:-.03em;color:var(--a)}.small{font-weight:300;font-size:{TF}px}
@@ -40,7 +41,7 @@ body{width:1080px;height:{H}px;overflow:hidden;background:#0b0907;font-family:'U
 <div class="people" id="wp"><img id="pol" src="polina-cut-graded.png"><img id="edg" src="edgar-cut-graded.png"></div>
 <div class="col l"><div class="nm">Эдгар<br>Геворгян</div><div class="bio">Предприниматель, основатель студии растяжки Limber&nbsp;Life · 940K подписчиков на YouTube</div></div>
 <div class="col r"><div class="nm">Полина<br>Язвенко</div><div class="bio">Ведущая, основатель международного сообщества «Текстура»</div></div>
-<div class="when" id="wh"><span class="pill"><b>16.12</b><i>15:00</i><i>Тбилиси</i></span></div>
+<div class="when" id="wh"><span class="pill"><b>16.12</b><i>15:00</i></span><div class="city">Тбилиси</div></div>
 <div class="layer grain"></div>
 <script>document.fonts.ready.then(()=>{const L=document.querySelector('.col.l'),R=document.querySelector('.col.r');R.style.bottom='auto';R.style.top=L.offsetTop+'px';const t=document.getElementById('t');t.style.fontSize='100px';
 const w=Math.max(...[...t.querySelectorAll('span')].map(s=>s.offsetWidth));t.style.fontSize=(100*{TW}/w)+'px';
