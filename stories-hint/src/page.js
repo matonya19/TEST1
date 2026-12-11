@@ -42,7 +42,7 @@ const S={
 <div class="abs p" style="right:40px;top:560px;width:380px;${d(2.4)}"><div class="sh fl"><img src="draw_cut.png"></div></div>`,
 4:`${bgs('#9b7bff','#4b32c9')}<div class="logo u"><img src="logo_w.png"></div>
 <div class="abs u" style="left:70px;right:70px;top:240px;color:#fff;${d(.3)}"><div class=big style="font-size:82px;line-height:1.1">Попросил подсказку? Спросите: <span class=hl>«С чего бы ты начал?»</span></div></div>
-<div class="abs p" style="left:120px;top:620px;width:640px;${d(1.4)}"><div class="sh fl"><img src="ask_cut.png"></div></div>
-<div class="abs u" style="left:70px;right:70px;top:1290px;color:#fff;font:800 50px/1.28 Manrope;${d(2.6)}">По ответу легче понять, где он застрял</div>
-<div class="card u" style="top:1520px;${d(4)};padding:30px 40px"><div style="font:800 40px/1.25 Manrope">А если класс уже ушёл вперёд? <span style="color:#4b32c9">В рилсе:</span> как в SHKOLA выясняют, что повторить, чтобы догнать класс</div></div>`};
+<div class="abs p" style="left:70px;top:640px;width:820px;${d(1.4)}"><div class="sh fl"><img src="ask_cut.png"></div></div>
+<div class="abs u" style="left:70px;right:70px;top:1390px;color:#fff;font:800 62px/1.22 Manrope;${d(2.6)}">По ответу легче понять, где он&nbsp;застрял</div>
+`};
 module.exports={base,S};
