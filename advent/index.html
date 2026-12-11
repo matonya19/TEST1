@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Адвент-календарь</title>
+<meta name="claude:search" content="Детский новогодний адвент-календарь: окошки с 1 по 31 декабря, за каждым — мини-игра или задание дня. Загадки, примеры, мемори, шифры, анаграммы и весёлые задания; за выполненное задание ребёнок получает шоколадку из коробки. Яркая красная коробка с разноцветными дверцами, раздел для родителей и напоминание в календарь телефона.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a child's game, bright and warm
+   IDEA a red cardboard advent box with 31 little paper doors, each wrapped differently
+   PICTURE the box of doors itself; today's door glows and wiggles, opened doors show a chocolate
+   COLOUR berry red ground, deep box red, snow white, pine, gold accent, candy pink
+   TYPE Rubik 800 for numbers and titles + Nunito for text
+   LAYOUT title and today line on top, the door box fills the width; game opens as a big card over it */
+:root{color-scheme:dark;--bg:#c41431;--box:#7d0b21;--snow:#fff8f0;--ink:#2a0710;--pine:#13704f;--gold:#ffc23d;--pink:#ff8fb1;--sky:#5bb8ff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--snow);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100%}
+h1,h2,.num,button{font-family:Rubik,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,16px) 40px}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance;font-weight:800}
+.today{font-size:18px;font-weight:700;margin:6px 0 0}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:var(--box);border-radius:14px;padding:8px 14px;line-height:1.2}
+.chip b{display:block;font:800 24px Rubik,sans-serif;color:var(--gold)}
+.box{background:var(--box);border-radius:22px;padding:clamp(10px,2vw,20px);box-shadow:inset 0 -8px 0 rgba(0,0,0,.25),0 6px 0 #5a0717}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:clamp(8px,1.4vw,14px)}
+.door{position:relative;aspect-ratio:1;border:0;border-radius:14px;cursor:pointer;color:var(--ink);font:800 clamp(28px,4vw,40px) Rubik,sans-serif;display:grid;place-items:center;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18);transition:transform .15s}
+.door:hover{transform:translateY(-3px)}
+.door:focus-visible,button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.door .num{background:var(--snow);border-radius:50%;width:1.6em;height:1.6em;display:grid;place-items:center;font-size:.8em;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.p0{background:var(--snow) repeating-linear-gradient(45deg,transparent 0 10px,#ffd0dd 10px 20px)}
+.p1{background:var(--pine) radial-gradient(circle,#ffffff55 3px,transparent 4px) 0 0/18px 18px}
+.p2{background:var(--gold) repeating-linear-gradient(90deg,transparent 0 12px,#ffffff55 12px 18px)}
+.p3{background:var(--sky) radial-gradient(circle,#fff 2px,transparent 3px) 0 0/14px 14px}
+.p4{background:var(--pink) repeating-linear-gradient(-45deg,transparent 0 8px,#ffffff66 8px 14px)}
+.door.lock{opacity:.55;cursor:default;filter:saturate(.6)}
+.door.lock:hover{transform:none}
+.door.lock::after{content:"";position:absolute;right:8px;bottom:8px;width:14px;height:11px;border-radius:3px;background:var(--ink)}
+.door.miss::before{content:"догони!";position:absolute;top:5px;left:0;right:0;font:700 12px Nunito,sans-serif;color:var(--ink);text-align:center}
+.door.now{box-shadow:0 0 0 4px var(--gold),0 0 26px 6px #ffd76aaa;animation:wig 2.4s ease-in-out infinite}
+@keyframes wig{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-4deg)}90%{transform:rotate(4deg)}95%{transform:rotate(-2deg)}}
+.door.done{background:#4a2414;cursor:pointer}
+.door.done svg{width:70%;height:70%}
+.door.done .small{position:absolute;top:4px;left:8px;font-size:14px;color:var(--gold)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:18px}
+.btn{border:0;border-radius:14px;min-height:48px;padding:10px 20px;font-weight:700;font-size:17px;cursor:pointer;background:var(--snow);color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn.gold{background:var(--gold)}
+.btn.ghost{background:transparent;color:var(--snow);box-shadow:inset 0 0 0 2px #ffffff88}
+.note{font-size:14px;opacity:.85;margin:0}
+.ov{position:fixed;inset:0;background:#3a0510cc;display:none;align-items:flex-start;justify-content:center;padding:max(3vh,12px) 12px;overflow-y:auto;z-index:5}
+.ov.on{display:flex}
+.card{background:var(--snow);color:var(--ink);border-radius:24px;width:min(640px,100%);padding:clamp(18px,4vw,32px);box-shadow:0 10px 0 #5a0717;position:relative}
+.card h2{font-size:clamp(28px,5vw,38px);line-height:1.05;margin:0 0 6px;letter-spacing:-.02em}
+.card .kind{color:var(--bg);font-weight:800;margin:0}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#f1e2da;font-size:22px;cursor:pointer;color:var(--ink)}
+.q{font-size:clamp(20px,3.6vw,26px);font-weight:700;margin:14px 0;line-height:1.3}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{border:0;border-radius:16px;min-height:60px;padding:10px;font:700 clamp(18px,3.4vw,22px) Rubik,sans-serif;background:#ffe9c2;color:var(--ink);cursor:pointer;box-shadow:inset 0 -4px 0 #e8bf7a}
+.opt.no{background:#ffd0d6;animation:shake .35s}
+.opt.yes{background:#bff0d5}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.msg{min-height:28px;font-weight:800;margin:12px 0 0;color:var(--bg)}
+.steps{display:flex;gap:6px;margin:6px 0}
+.steps i{width:28px;height:8px;border-radius:4px;background:#ecd6cb}
+.steps i.f{background:var(--pine)}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{aspect-ratio:1;border:0;border-radius:14px;background:var(--bg) radial-gradient(circle,#ffffff44 2px,transparent 3px) 0 0/14px 14px;cursor:pointer;padding:12%}
+.tile.up,.tile.ok{background:#fff;box-shadow:inset 0 0 0 3px #ecd6cb}
+.tile.ok{box-shadow:inset 0 0 0 3px var(--pine)}
+.tile svg{width:100%;height:100%;display:none}
+.tile.up svg,.tile.ok svg{display:block}
+.scene{background:#16324f;border-radius:16px;position:relative;aspect-ratio:16/10;overflow:hidden}
+.scene svg{position:absolute;width:12%;height:auto}
+.seq{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.seq svg,.seq .qm{width:clamp(38px,9vw,56px);height:clamp(38px,9vw,56px)}
+.qm{display:grid;place-items:center;border:3px dashed var(--bg);border-radius:12px;font:800 28px Rubik,sans-serif;color:var(--bg)}
+.opt svg{width:44px;height:44px}
+.slots{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0;min-height:56px}
+.slot,.let{width:clamp(42px,10vw,54px);height:clamp(48px,11vw,60px);border-radius:12px;display:grid;place-items:center;font:800 26px Rubik,sans-serif}
+.slot{background:#f1e2da;color:var(--ink)}
+.let{border:0;background:var(--gold);color:var(--ink);cursor:pointer;box-shadow:inset 0 -4px 0 #d79a12}
+.let:disabled{visibility:hidden}
+.key{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.key span{background:#f1e2da;border-radius:10px;padding:4px 10px;font:700 17px Rubik,sans-serif;white-space:nowrap}
+.code{font:800 clamp(24px,5vw,34px) Rubik,sans-serif;letter-spacing:.06em;color:var(--pine);margin:8px 0}
+.win{text-align:center}
+.win svg{width:150px;height:150px}
+.win .big{font:800 clamp(36px,8vw,56px) Rubik,sans-serif;color:var(--bg);line-height:1}
+.say{border:0;background:#ffe9c2;border-radius:12px;min-height:44px;padding:6px 14px;font:700 15px Nunito,sans-serif;cursor:pointer;color:var(--ink)}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,select{font:16px Nunito,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid #d9c3b8;width:100%;background:#fff;color:var(--ink);min-height:46px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.conf{position:fixed;top:-20px;width:10px;height:16px;z-index:9;pointer-events:none;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(max-width:600px){header{align-items:start}.grid{grid-template-columns:repeat(auto-fill,minmax(62px,1fr))}.door .num{font-size:.7em}.door.miss::before{font-size:10px;top:2px}}
+@media(prefers-reduced-motion:reduce){.door.now{animation:none}.conf{display:none}.opt.no{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-star" viewBox="0 0 48 48"><path d="M24 3l6.2 13.4 14.6 1.6-10.9 9.9 3 14.4L24 35l-12.9 7.3 3-14.4L3.2 18l14.6-1.6z" fill="#ffc23d" stroke="#d79a12" stroke-width="2" stroke-linejoin="round"/><path d="M24 9l4 9 9 1" fill="none" stroke="#fff6" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="i-flake" viewBox="0 0 48 48"><g stroke="#5bb8ff" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20"/><path d="M18 8l6 5 6-5M18 40l6-5 6 5M7 21l8-1-3-7M41 27l-8 1 3 7M7 27l8 1-3 7M41 21l-8-1 3-7"/></g></symbol>
+<symbol id="i-tree" viewBox="0 0 48 48"><rect x="21" y="38" width="6" height="8" rx="1" fill="#7a4521"/><path d="M24 3L9 22h7L6 36h36L32 22h7z" fill="#13704f"/><path d="M24 3L9 22h7L6 36h18z" fill="#1d8c63"/><circle cx="19" cy="28" r="2.5" fill="#ff8fb1"/><circle cx="29" cy="20" r="2.5" fill="#ffc23d"/><circle cx="31" cy="31" r="2.5" fill="#5bb8ff"/></symbol>
+<symbol id="i-gift" viewBox="0 0 48 48"><rect x="6" y="18" width="36" height="26" rx="3" fill="#e0243f"/><rect x="6" y="18" width="18" height="26" rx="3" fill="#f0405a"/><rect x="4" y="13" width="40" height="9" rx="2" fill="#c41431"/><rect x="21" y="13" width="6" height="31" fill="#ffc23d"/><path d="M24 13c-4-8-13-8-11-2 1 3 7 2 11 2zM24 13c4-8 13-8 11-2-1 3-7 2-11 2z" fill="#ffc23d"/></symbol>
+<symbol id="i-ball" viewBox="0 0 48 48"><rect x="19" y="4" width="10" height="7" rx="2" fill="#ffc23d"/><circle cx="24" cy="28" r="17" fill="#ff8fb1"/><path d="M8 26c8 4 24 4 32 0" stroke="#fff" stroke-width="3" fill="none"/><circle cx="17" cy="21" r="4" fill="#fff8"/></symbol>
+<symbol id="i-bell" viewBox="0 0 48 48"><path d="M24 6c-9 0-13 8-13 16v8l-5 7h36l-5-7v-8c0-8-4-16-13-16z" fill="#ffc23d" stroke="#d79a12" stroke-width="2"/><circle cx="24" cy="41" r="4" fill="#d79a12"/><path d="M16 20c1-5 4-8 8-8" stroke="#fff8" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-mitt" viewBox="0 0 48 48"><path d="M14 36V18c0-8 4-13 11-13s10 6 10 12v6l4-3c3-2 6 1 4 4l-8 9v3z" fill="#5bb8ff"/><rect x="12" y="34" width="25" height="10" rx="3" fill="#fff"/><path d="M19 15h10M19 21h10" stroke="#fff9" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-candy" viewBox="0 0 48 48"><path d="M18 44V16a8 8 0 0116 0v4" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M18 44V16a8 8 0 0116 0v4" fill="none" stroke="#e0243f" stroke-width="8" stroke-linecap="round" stroke-dasharray="5 5"/></symbol>
+<symbol id="i-choc" viewBox="0 0 48 48"><ellipse cx="24" cy="40" rx="16" ry="4" fill="#0003"/><path d="M8 20c0-9 7-14 16-14s16 5 16 14v12c0 5-7 8-16 8S8 37 8 32z" fill="#6b3518"/><path d="M8 20c0 5 7 8 16 8s16-3 16-8" fill="#8a4a24"/><path d="M14 16c3-4 8-5 12-4" stroke="#fff5" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 33l3 3 6-7" stroke="#ffc23d" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs>
+</svg>
+
+<div class="wrap">
+<header>
+<div>
+<h1 id="ttl">Адвент-календарь</h1>
+<p class="today" id="todayLine">Загружаю календарь…</p>
+</div>
+<div class="stats">
+<div class="chip"><b id="sGot">0</b>шоколадок</div>
+<div class="chip"><b id="sLeft">–</b>дней до Нового года</div>
+</div>
+</header>
+
+<div class="box"><div class="grid" id="grid"></div></div>
+
+<div class="foot">
+<p class="note">Каждый день открывается новое окошко. Выполни задание — и бери шоколадку с этим номером!</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn gold" id="openToday">Открыть сегодняшнее</button>
+<button class="btn ghost" id="parentBtn">Для родителей</button>
+</div>
+</div>
+</div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
+
+<script>
+{
+const ICONS=['star','flake','tree','gift','ball','bell','mitt','candy'];
+const ic=n=>`<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+const RIDDLES=[
+['Растёт она вниз головою, не летом растёт, а зимою. Чуть солнце её припечёт — заплачет она и умрёт.','сосулька'],
+['Без рук, без ног, а рисовать умеет — узоры на окнах рисует.','мороз'],
+['Зимой и летом одним цветом.','ёлка'],
+['Меня не растили — из снега слепили. Вместо носа ловко вставили морковку.','снеговик'],
+['Белый, а не сахар, ног нет, а идёт.','снег'],
+['Две сестрички, две косички из овечьей шерсти тонкой. Как гулять — так надевать, чтоб не мёрзли пять да пять.','варежки'],
+['Два коня у меня, по снегу везут меня. Деревянные они, длинные-предлинные.','лыжи'],
+['Кто приходит к нам с мешком, с белой длинной бородой, приносит подарки под Новый год?','Дед Мороз'],
+['Летом стоят, зимой летят — с горки мчат ребят.','санки'],
+['Шесть лучей, сама прозрачна, на ладошке тает.','снежинка'],
+['Красногрудый, чернокрылый, любит зёрнышки клевать. С первым снегом на рябине он появится опять.','снегирь'],
+['Какой месяц год заканчивает, а зиму начинает?','декабрь'],
+['Стеклянный, круглый и блестящий, на ёлке висит, огоньками горит.','шарик'],
+['Гладкий, скользкий, как стекло. Кто на нём — тому смешно, кто упал — тому смешно вдвойне.','лёд'],
+['В небе вспыхнули цветы, ярко-разноцветные, бахают и хлопают в новогоднюю ночь.','салют'],
+['Внучка Деда Мороза, в голубой шубке, с длинной косой.','Снегурочка']];
+const ODD=[
+[['ёлка','сосна','ель','ромашка'],'Ромашка — цветок, а остальные — хвойные деревья.'],
+[['снег','лёд','сосулька','песок'],'Песок не тает, а остальное — замёрзшая вода.'],
+[['варежки','шапка','шарф','панамка'],'Панамку носят летом.'],
+[['санки','лыжи','коньки','самокат'],'На самокате не катаются по снегу и льду.'],
+[['декабрь','январь','февраль','июль'],'Июль — летний месяц.'],
+[['снегирь','синица','воробей','кошка'],'Кошка — не птица.'],
+[['мандарин','апельсин','лимон','огурец'],'Огурец — овощ, а не цитрус.'],
+[['гирлянда','шарик','звезда','кастрюля'],'Кастрюлю не вешают на ёлку.']];
+const WORDS_E=['ЁЛКА','СНЕГ','ЗИМА','ШАРФ','ЛЫЖИ','САНКИ','ШАПКА','ЗВЕЗДА'];
+const WORDS_H=['ПОДАРОК','СНЕЖИНКА','ГИРЛЯНДА','ХЛОПУШКА','СОСУЛЬКА','МАНДАРИН','СНЕГОВИК','КАНИКУЛЫ'];
+const QUESTS=['Нарисуй снеговика и подари рисунок кому-нибудь из домашних.','Сделай 10 приседаний и 10 прыжков на месте.','Вырежи снежинку из бумаги и приклей на окно.','Расскажи стишок про зиму или Новый год.','Помоги накрыть на стол к ужину.','Убери все игрушки на свои места.','Спой новогоднюю песенку — хотя бы один куплет.','Сделай открытку для бабушки или дедушки.','Придумай имя для снеговика и расскажи, где он живёт.','Обними всех, кто сейчас дома.'];
+const AB='АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ';
+const KINDS=['riddle','math','memory','scramble','count','odd','cipher','seq','quest'];
+const KNAME={riddle:'Загадка дня',math:'Волшебная математика',memory:'Найди пары',scramble:'Собери слово',count:'Посчитай-ка',odd:'Что лишнее?',cipher:'Секретный шифр',seq:'Что дальше?',quest:'Задание-приключение'};
+
+/* state */
+const KEY='advent-v1';
+let S={name:'',diff:'e',start:1,end:31,time:'08:00',opened:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+let db=null,dl=null,tts=null;
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(db)db.doc('advent/state').set(JSON.parse(JSON.stringify(S))).catch(()=>{})};
+window.claude?.hot?.snapshot?.(()=>S);
+
+/* dates */
+const now=new Date();
+const yr=now.getMonth()===11?now.getFullYear():now.getFullYear()-1;
+const todayN=now.getMonth()===11?now.getDate():(now.getMonth()===0?99:0);
+const ny=new Date(yr+1,0,1);
+const daysLeft=Math.max(0,Math.ceil((ny-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5));
+
+/* random */
+const rng=seed=>{let s=seed%2147483647||7;return()=>(s=s*16807%2147483647)/2147483647};
+const shuf=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,r)=>a[Math.floor(r()*a.length)];
+
+function render(){
+  $('ttl').textContent=S.name?`Календарь для ${S.name}`:'Адвент-календарь';
+  const got=Object.keys(S.opened).length,total=S.end-S.start+1;
+  $('sGot').textContent=`${got} из ${total}`;
+  $('sLeft').textContent=daysLeft;
+  let line;
+  if(todayN<S.start)line=`Первое окошко откроется ${S.start} декабря. Ждём!`;
+  else if(todayN>S.end)line='Все окошки открыты — с Новым годом!';
+  else line=S.opened[todayN]?`Сегодня ${todayN} декабря. Задание выполнено — молодец!`:`Сегодня ${todayN} декабря — окошко ${todayN} ждёт тебя!`;
+  $('todayLine').textContent=line;
+  let h='';
+  for(let d=S.start;d<=S.end;d++){
+    const done=S.opened[d],lock=d>todayN,miss=!done&&!lock&&d<todayN;
+    const cls=done?'done':`p${d%5}${lock?' lock':''}${d===todayN?' now':''}${miss?' miss':''}`;
+    const lbl=done?`Окошко ${d}, выполнено`:lock?`Окошко ${d}, откроется ${d} декабря`:`Окошко ${d}, открыть`;
+    h+=`<button class="door ${cls}" data-d="${d}" aria-label="${lbl}">${done?`<span class="small">${d}</span>${ic('choc')}`:`<span class="num">${d}</span>`}</button>`;
+  }
+  $('grid').innerHTML=h;
+  $('openToday').style.display=(todayN>=S.start&&todayN<=S.end)?'':'none';
+}
+
+/* overlay */
+const ov=$('ov'),card=$('card');
+let lastFocus=null;
+function show(html){lastFocus=document.activeElement;card.innerHTML=`<button class="x" id="xBtn" aria-label="Закрыть">×</button>`+html;ov.classList.add('on');$('xBtn').onclick=hide;setTimeout(()=>card.querySelector('button:not(.x),input')?.focus(),30)}
+function hide(){ov.classList.remove('on');tts?.stop?.();lastFocus?.focus?.()}
+ov.addEventListener('click',e=>{if(e.target===ov)hide()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))hide()});
+
+function head(d,kind,text){
+  return `<p class="kind">Окошко ${d} · ${KNAME[kind]}</p><h2>${esc(text)}</h2>`;
+}
+function sayBtn(text){return tts?`<button class="say" data-say="${esc(text)}">Прочитать вслух</button>`:''}
+card.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b&&tts)tts.speak(b.dataset.say).catch(()=>{})});
+
+function openDay(d){
+  if(d>todayN){show(`<h2>Ещё рано!</h2><p class="q">Окошко ${d} откроется ${d} декабря. Осталось подождать ${d-todayN} ${plural(d-todayN,'день','дня','дней')}.</p><button class="btn gold" id="okB">Хорошо</button>`);$('okB').onclick=hide;return}
+  if(S.opened[d]){win(d,true);return}
+  const kind=KINDS[(d-1)%KINDS.length];
+  const r=rng(d*977+(S.diff==='h'?131:0)+yr);
+  GAMES[kind](d,r,()=>{S.opened[d]=Date.now();persist();render();win(d,false)});
+}
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<10||h>=20)?b:c};
+
+function win(d,again){
+  show(`<div class="win">${ic('choc')}<p class="big">Ура!</p><p class="q">${again?'Это окошко уже открыто.':'Задание выполнено!'} Бери шоколадку <b>№${d}</b> из коробки.</p><button class="btn gold" id="okB">Спасибо!</button></div>`);
+  $('okB').onclick=hide;if(!again)confetti();
+}
+function confetti(){
+  const cols=['#ffc23d','#ff8fb1','#5bb8ff','#fff','#13704f'];
+  for(let i=0;i<50;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=cols[i%5];c.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}
+}
+
+/* generic multiple choice: list of {q,html,opts:[{v,h}],a} */
+function quiz(d,kind,title,items,done,extra){
+  let i=0;
+  const step=()=>{
+    const it=items[i];
+    show(head(d,kind,title)+(items.length>1?`<div class="steps">${items.map((_,k)=>`<i class="${k<i?'f':''}"></i>`).join('')}</div>`:'')+
+      (it.html||'')+(it.q?`<p class="q">${esc(it.q)}</p>`:'')+(it.say?sayBtn(it.say):'')+
+      `<div class="opts" style="margin-top:12px">${it.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o.h??esc(o.v)}</button>`).join('')}</div><p class="msg" id="msg" aria-live="polite"></p>`);
+    card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const o=it.opts[+b.dataset.k];
+      if(o.v===it.a){b.classList.add('yes');$('msg').textContent=it.why||'Верно!';
+        setTimeout(()=>{i++;i<items.length?step():done()},it.why?1600:700)}
+      else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('msg').textContent='Почти! Попробуй ещё раз.'}
+    });
+  };step();
+}
+
+const GAMES={
+riddle(d,r,done){
+  const [q,a]=RIDDLES[(d*7+(S.diff==='h'?3:0))%RIDDLES.length];
+  const others=shuf(RIDDLES.filter(x=>x[1]!==a),r).slice(0,3).map(x=>x[1]);
+  quiz(d,'riddle','Отгадай загадку',[{q,say:q,a,opts:shuf([a,...others],r).map(v=>({v}))}],done);
+},
+math(d,r,done){
+  const h=S.diff==='h',items=[];
+  for(let k=0;k<3;k++){
+    let q,a;const t=Math.floor(r()*(h?3:2));
+    if(t===0){const x=1+Math.floor(r()*(h?50:9)),y=1+Math.floor(r()*(h?40:10-x||1));q=`${x} + ${y} = ?`;a=x+y}
+    else if(t===1){const x=(h?20:5)+Math.floor(r()*(h?70:6)),y=1+Math.floor(r()*(h?19:x-1));q=`${x} − ${y} = ?`;a=x-y}
+    else{const x=2+Math.floor(r()*8),y=2+Math.floor(r()*4);q=`${x} × ${y} = ?`;a=x*y}
+    const set=new Set([a]);let g=1;while(set.size<4){const v=a+(r()<.5?-g:g);if(v>=0)set.add(v);g++}
+    items.push({q,a:String(a),opts:shuf([...set],r).map(v=>({v:String(v)}))});
+  }
+  quiz(d,'math','Реши три примера',items,done);
+},
+odd(d,r,done){
+  const [w,why]=ODD[(d+(S.diff==='h'?4:0))%ODD.length];
+  quiz(d,'odd','Найди лишнее слово',[{q:'Какое слово здесь лишнее?',a:w[3],why,opts:shuf(w,r).map(v=>({v}))}],done);
+},
+count(d,r,done){
+  const h=S.diff==='h';let n=(h?7:3)+Math.floor(r()*(h?8:5)),m=(h?6:2)+Math.floor(r()*4);
+  const k=shuf(['star','gift','ball','tree','bell'],r)[0],decoy=shuf(['flake','mitt','candy'],r)[0];
+  const pts=[];let tries=0;
+  while(pts.length<n+m&&tries++<3000){const x=2+r()*84,y=3+r()*78;if(pts.every(p=>Math.hypot(p.x-x,(p.y-y)*.62)>11))pts.push({x,y})}
+  n=Math.min(n,pts.length);
+  const html=`<div class="scene">${pts.map((p,i)=>`<svg style="left:${p.x}%;top:${p.y}%;transform:rotate(${Math.round(r()*40-20)}deg)"><use href="#i-${i<n?k:decoy}"/></svg>`).join('')}</div>`;
+  const names={star:'звёздочек',gift:'подарков',ball:'шариков',tree:'ёлочек',bell:'колокольчиков'};
+  const set=new Set([n]);let g=1;while(set.size<4){set.add(n+(r()<.5?-g:g));g++}
+  quiz(d,'count',`Сколько здесь ${names[k]}?`,[{html,q:'Посчитай внимательно и выбери ответ:',a:String(n),opts:shuf([...set].filter(v=>v>0),r).map(v=>({v:String(v)}))}],done);
+},
+seq(d,r,done){
+  const h=S.diff==='h',ic3=shuf(ICONS,r).slice(0,3);
+  const pat=h?pick([[0,1,2],[0,0,1],[0,1,1,2]],r):pick([[0,1],[0,0,1]],r);
+  const len=pat.length*(h?2:3)+Math.floor(r()*pat.length);
+  const row=Array.from({length:len},(_,i)=>ic3[pat[i%pat.length]]),a=ic3[pat[len%pat.length]];
+  const html=`<div class="seq">${row.map(ic).join('')}<span class="qm">?</span></div>`;
+  const opts=shuf([...new Set([...ic3,pick(ICONS.filter(x=>!ic3.includes(x)),r)])].slice(0,h?4:3),r);
+  if(!opts.includes(a))opts[0]=a;
+  quiz(d,'seq','Какая картинка будет следующей?',[{html,a,opts:shuf(opts,r).map(v=>({v,h:ic(v)}))}],done);
+},
+cipher(d,r,done){
+  const pool=S.diff==='h'?WORDS_H:WORDS_E,w=pool[(d*3)%pool.length];
+  const letters=[...new Set(w.split(''))];
+  const others=[...new Set(shuf(pool.filter(x=>x!==w&&x.length===w.length),r).concat(shuf(pool.filter(x=>x!==w),r)))].slice(0,3);
+  const extra=shuf(AB.split('').filter(c=>!letters.includes(c)),r).slice(0,4);
+  const key=shuf([...letters,...extra],r).sort((x,y)=>AB.indexOf(x)-AB.indexOf(y));
+  const html=`<p class="q" style="margin-bottom:4px">Каждая буква спрятана под своим номером. Вот подсказка:</p><div class="key">${key.map(c=>`<span>${AB.indexOf(c)+1} = ${c}</span>`).join('')}</div><p class="code">${w.split('').map(c=>AB.indexOf(c)+1).join(' · ')}</p>`;
+  quiz(d,'cipher','Разгадай секретное слово',[{html,q:'Какое слово зашифровано?',a:w,opts:shuf([w,...others],r).map(v=>({v}))}],done);
+},
+scramble(d,r,done){
+  const pool=S.diff==='h'?WORDS_H:WORDS_E,w=pool[(d*5)%pool.length];
+  let lets=shuf(w.split('').map((c,i)=>({c,i})),r);
+  if(lets.map(x=>x.c).join('')===w)lets=lets.reverse();
+  let got=[];
+  const draw=()=>{
+    show(head(d,'scramble','Собери слово из букв')+`<p class="q">Нажимай на буквы по порядку. Это новогоднее слово из ${w.length} букв.</p>
+    <div class="slots">${w.split('').map((_,i)=>`<span class="slot">${got[i]?esc(got[i].c):''}</span>`).join('')}</div>
+    <div class="slots">${lets.map((l,k)=>`<button class="let" data-k="${k}" ${got.includes(l)?'disabled':''}>${esc(l.c)}</button>`).join('')}</div>
+    <button class="btn" id="undo">Стереть букву</button><p class="msg" id="msg" aria-live="polite"></p>`);
+    card.querySelectorAll('.let').forEach(b=>b.onclick=()=>{got.push(lets[+b.dataset.k]);
+      if(got.length===w.length){const s=got.map(x=>x.c).join('');if(s===w){draw();$('msg').textContent='Верно! Это '+w+'!';setTimeout(done,1200);return}draw();$('msg').textContent='Не то слово. Сотри буквы и попробуй ещё!';return}draw();card.querySelector('.let:not(:disabled)')?.focus()});
+    $('undo').onclick=()=>{got.pop();draw()};
+  };draw();
+},
+memory(d,r,done){
+  const n=S.diff==='h'?8:6,set=shuf(ICONS,r).slice(0,n/2*1+(n===8?0:0));
+  const use=set.slice(0,n/2),deck=shuf([...use,...use],r);let up=[],ok=new Set(),busy=false,moves=0;
+  show(head(d,'memory','Найди все пары')+`<p class="q">Открывай по две карточки. Если картинки одинаковые — пара найдена!</p><div class="mem" id="mem" style="grid-template-columns:repeat(${n===6?3:4},minmax(0,1fr))">${deck.map((k,i)=>`<button class="tile" data-i="${i}" aria-label="Карточка ${i+1}">${ic(k)}</button>`).join('')}</div><p class="msg" id="msg" aria-live="polite"></p>`);
+  const tiles=[...card.querySelectorAll('.tile')];
+  tiles.forEach(t=>t.onclick=()=>{
+    const i=+t.dataset.i;if(busy||ok.has(i)||up.includes(i))return;
+    t.classList.add('up');up.push(i);
+    if(up.length===2){moves++;const[a,b]=up;
+      if(deck[a]===deck[b]){ok.add(a);ok.add(b);tiles[a].classList.add('ok');tiles[b].classList.add('ok');up=[];
+        if(ok.size===deck.length){$('msg').textContent=`Все пары найдены за ${moves} ${plural(moves,'ход','хода','ходов')}!`;setTimeout(done,1300)}}
+      else{busy=true;setTimeout(()=>{tiles[a].classList.remove('up');tiles[b].classList.remove('up');up=[];busy=false},900)}}
+  });
+},
+quest(d,r,done){
+  const q=QUESTS[(d*3)%QUESTS.length];
+  show(head(d,'quest','Задание-приключение')+`<p class="q">${esc(q)}</p>${sayBtn(q)}<p class="note" style="margin:14px 0">Когда всё сделаешь, позови взрослого — пусть он нажмёт кнопку.</p><button class="btn gold" id="conf">Взрослый: задание выполнено</button>`);
+  $('conf').onclick=()=>parentGate(done);
+}};
+
+function parentGate(ok){
+  const a=3+Math.floor(Math.random()*6),b=4+Math.floor(Math.random()*5);
+  show(`<h2>Только для взрослых</h2><p class="q">Сколько будет ${a} × ${b}?</p><form id="gf"><input id="gIn" inputmode="numeric" autocomplete="off" aria-label="Ответ"><p class="msg" id="msg"></p><button class="btn gold" type="submit">Подтвердить</button></form>`);
+  $('gf').onsubmit=e=>{e.preventDefault();if(+$('gIn').value===a*b)ok();else $('msg').textContent='Неверно.'};
+}
+
+function settings(){
+  show(`<h2>Для родителей</h2>
+  <form id="sf">
+  <label for="fName">Имя ребёнка</label><input id="fName" value="${esc(S.name)}" placeholder="Например, Миша" maxlength="20">
+  <label for="fDiff">Сложность заданий</label><select id="fDiff"><option value="e" ${S.diff==='e'?'selected':''}>Полегче, 5–7 лет</option><option value="h" ${S.diff==='h'?'selected':''}>Посложнее, 8–11 лет</option></select>
+  <div class="row2"><div><label for="fS">Первое окошко</label><input id="fS" type="number" min="1" max="31" value="${S.start}"></div><div><label for="fE">Последнее окошко</label><input id="fE" type="number" min="1" max="31" value="${S.end}"></div></div>
+  <p class="note" style="color:var(--ink)">Поставьте столько окошек, сколько шоколадок в коробке: например, 1–24 или 1–31.</p>
+  <label for="fT">Время напоминания</label><input id="fT" type="time" value="${esc(S.time)}">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn gold" type="submit">Сохранить</button>${dl?'<button class="btn" type="button" id="ics">Скачать напоминание в календарь</button>':''}<button class="btn" type="button" id="reset">Сбросить прогресс</button></div>
+  <p class="msg" id="msg" aria-live="polite"></p>
+  <p class="note" style="color:var(--ink)">${dl?'Напоминание — файл для календаря телефона (iPhone, Android, Google). Откройте его, и каждый день в выбранное время придёт уведомление «Новое окошко ждёт!».':'Чтобы ребёнок не забывал, поставьте на телефоне ежедневный будильник на выбранное время.'}</p>
+  </form>`);
+  const read=()=>{S.name=$('fName').value.trim();S.diff=$('fDiff').value;let s=Math.max(1,Math.min(31,+$('fS').value||1)),e=Math.max(s,Math.min(31,+$('fE').value||31));S.start=s;S.end=e;S.time=$('fT').value||'08:00'};
+  $('sf').onsubmit=e=>{e.preventDefault();read();persist();render();hide()};
+  $('reset').onclick=()=>{if($('reset').dataset.sure){S.opened={};persist();render();$('msg').textContent='Прогресс сброшен.'}else{$('reset').dataset.sure=1;$('reset').textContent='Точно сбросить? Нажмите ещё раз'}};
+  if(dl)$('ics').onclick=async()=>{read();persist();
+    try{await dl.save({filename:'advent-napominanie.ics',data:ics()});$('msg').textContent='Файл сохранён — откройте его на телефоне.'}catch(e){$('msg').textContent='Не получилось сохранить файл.'}};
+}
+function ics(){
+  const p=n=>String(n).padStart(2,'0'),first=Math.max(S.start,Math.min(todayN,31)),[hh,mm]=S.time.split(':');
+  const nm=S.name?` для ${S.name}`:'';
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//advent//RU','BEGIN:VEVENT',
+  `UID:advent-${yr}-${Date.now()}@calendar`,`DTSTAMP:${yr}1201T000000Z`,
+  `DTSTART:${yr}12${p(first)}T${hh}${mm}00`,`DURATION:PT15M`,
+  `RRULE:FREQ=DAILY;UNTIL=${yr}12${p(S.end)}T235959`,
+  `SUMMARY:Адвент-календарь${nm}: новое окошко ждёт!`,
+  'DESCRIPTION:Открой сегодняшнее окошко\\, выполни задание и получи шоколадку.',
+  'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Новое окошко ждёт!','TRIGGER:PT0M','END:VALARM',
+  'END:VEVENT','END:VCALENDAR'].join('\r\n');
+}
+
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.door');if(b)openDay(+b.dataset.d)});
+$('openToday').onclick=()=>openDay(todayN);
+$('parentBtn').onclick=()=>parentGate(settings);
+
+function start(data){if(data&&data.opened)Object.assign(S,data);render()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+
+/* capabilities, lit up when available */
+(async()=>{
+  if(!window.claude?.use)return;
+  claude.use('downloads').then(x=>{dl=x}).catch(()=>{});
+  claude.use('tts').then(x=>{tts=x}).catch(()=>{});
+  try{
+    const d=await claude.use('db');if(!d)return;
+    const snap=await d.doc('advent/state').get();
+    if(snap.exists){const v=snap.data();const merged=Object.assign({},S,v,{opened:Object.assign({},v.opened||{},S.opened)});S=merged;db=d;render();if(Object.keys(merged.opened).length!==Object.keys(v.opened||{}).length)persist()}
+    else if(!snap.metadata?.fromCache){db=d;persist()}
+  }catch(e){}
+})();
+}
+</script>
+</body>
+</html>
