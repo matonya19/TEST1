@@ -36,7 +36,7 @@ body{width:1080px;height:{H}px;overflow:hidden;background:#0b0907;font-family:'U
 <div class="logo"><div class="row"><div class="tx">T<span class="e3"><i></i><i></i><i></i></span>XTURA</div><div class="cn">CONNECT</div></div></div>
 <div class="c title" id="t"><span>Как найти</span><br><span>свою идею</span><br><span>в&nbsp;блоге</span></div>
 <div class="c sub" id="s">и&nbsp;не&nbsp;сдаться по&nbsp;пути?</div>
-<div class="people" id="wp"><img id="pol" src="polina-cut-graded.png"></div><div class="people" id="we"><img id="edg" src="edgar-cut-graded.png"></div>
+<div class="people" id="wp"><img id="pol" src="polina-cut-graded.png"><img id="edg" src="edgar-cut-graded.png"></div>
 <div class="col l"><div class="nm">Эдгар<br>Геворгян</div><div class="bio">Предприниматель, основатель студии растяжки Limber&nbsp;Life · 940K подписчиков на YouTube</div></div>
 <div class="col r"><div class="nm">Полина<br>Язвенко</div><div class="bio">Ведущая, основатель международного сообщества «Текстура»</div></div>
 <div class="rule"></div>
@@ -47,8 +47,8 @@ const w=Math.max(...[...t.querySelectorAll('span')].map(s=>s.offsetWidth));t.sty
 const sb=document.getElementById('s');sb.style.top=(t.offsetTop+t.offsetHeight+14)+'px';
 const top=sb.offsetTop+sb.offsetHeight, E={E}, eye=top+1.36*E;
 // [id, aspect, eyeY/imgH, (chin-eye)/imgH, eyeX/imgW, eye x on poster, eye y offset (E), fade start, fade end (E below eyes), wrapper]
-const P=[['edg',1080/1616,275/1616,190/1616,.509,{EX},0,2.8,3.5,'we'],['pol',1333/2000,940/2000,186/2000,.482,{PX},.3,2.5,3.2,'wp']];
+const P=[['edg',1080/1616,275/1616,190/1616,.509,{EX},0,2.8,3.5,'wp'],['pol',1333/2000,940/2000,186/2000,.482,{PX},.3,2.5,3.2,'wp']];
 for(const [id,ar,ey,ec,ex,cx,dy,f0,f1,wid] of P){const im=document.getElementById(id);const h=E/ec, y=eye+dy*E;
-const g=`linear-gradient(to bottom,#000 ${eye+2.8*E}px,transparent ${eye+3.5*E}px)`;const wr=document.getElementById(wid);wr.style.webkitMaskImage=g;wr.style.maskImage=g;
+const g=`linear-gradient(to bottom,#000 ${eye+2.1*E}px,rgba(0,0,0,.8) ${eye+2.6*E}px,rgba(0,0,0,.45) ${eye+3.0*E}px,rgba(0,0,0,.15) ${eye+3.4*E}px,transparent ${eye+3.85*E}px)`;const wr=document.getElementById(wid);wr.style.webkitMaskImage=g;wr.style.maskImage=g;
 im.style.height=h+'px';im.style.width=(h*ar)+'px';im.style.top=(y-ey*h)+'px';im.style.left=(cx-ex*h*ar)+'px'}})</script>
 </body></html>
