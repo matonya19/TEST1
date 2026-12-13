@@ -1,0 +1,69 @@
+<!doctype html><meta charset=utf-8>
+<style>
+@import url("node_modules/@fontsource/manrope/cyrillic-800.css");
+@import url("node_modules/@fontsource/manrope/cyrillic-600.css");
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Manrope;font-weight:800;background:linear-gradient(180deg,#eef3ff,#dfe9ff)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#c3d3f7 3px,transparent 3px);background-size:54px 54px;opacity:.7}
+#head{position:absolute;left:60px;right:60px;top:250px;height:170px;border-radius:40px;background:#2457c4;color:#fff;display:flex;align-items:center;padding:0 44px;box-shadow:0 14px 0 #183d8f}
+#head span{font-size:44px;line-height:1.2;width:640px}
+#head b{color:#ffd23c}
+#head img.l{position:absolute;right:40px;top:34px;width:190px}
+#head img.c{position:absolute;right:30px;bottom:-60px;width:110px}
+.row{position:absolute;left:60px;right:60px;height:100px;gap:14px;border-radius:30px;background:#fff;display:flex;align-items:center;padding:0 34px;font-size:40px;color:#1b2a4e;white-space:nowrap;box-shadow:0 8px 0 #c9d6f5}
+.row .n{width:48px;height:48px;border-radius:50%;background:#e3ebff;color:#2457c4;font-size:26px;display:flex;align-items:center;justify-content:center;margin-right:22px;flex:none}
+.row .t{position:relative;flex:1;min-width:0;overflow:hidden;padding:6px 0}
+.w{position:relative;display:inline-block}
+.w i{position:absolute;left:-4px;top:54%;height:6px;border-radius:3px;background:#e5484d;width:0}
+.r{display:inline-block;padding:0 10px;border-radius:14px;margin:0 -6px}
+.tick{width:58px;height:58px;border-radius:50%;background:#1fb26b;flex:none;position:relative}
+.tick svg{position:absolute;inset:0}
+#cap{position:absolute;left:60px;right:60px;top:1470px;height:120px;border-radius:36px;background:#1f4fb8;color:#fff;font-size:40px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 0 #183d8f}
+#cap b{color:#ffd23c;margin-left:12px}
+</style>
+<div class=dots></div>
+<div id=head><span>Сложные слова, которые будут на <b>ОГЭ</b> в этом году</span><img class=l src=logo_w.png></div>
+<div id=rows></div>
+<div id=cap>Запомни эти правила, чтобы <b>не ошибиться</b></div>
+<script>
+const T=[[0.5, 3.58], [4.38, 6.43], [7.23, 9.96], [10.76, 14.18], [14.98, 19.58], [20.38, 23.84], [24.64, 27.7], [28.5, 31.9], [32.7, 37.24], [38.04, 40.27], [41.07, 44.14]];
+const P=[["ляжьте","лягте",""],["ездию","я езжу","я "],["меряет","мерит"," платье"],["мучает","мучит"," котёнка"],["лазает","лазит"," по скалам"],["метается","мечется",""],["полоскает","полощет",""],["жгёт","жжёт",""],["выздоровлю","выздоровею",""]];
+const rows=document.getElementById('rows');
+P.forEach((p,i)=>{const d=document.createElement('div');d.className='row';d.style.top=(450+i*112)+'px';
+ const pre=(i==1)?'':'' ;
+ let txt;
+ if(i==1) txt=`Не <span class=w>ездию<i></i></span>, а <span class=r>я езжу</span>`;
+ else if(i==2) txt=`Не <span class=w>меряет<i></i></span> платье, а <span class=r>мерит</span> платье`;
+ else if(i==3) txt=`Не <span class=w>мучает<i></i></span> котёнка, а <span class=r>мучит</span> котёнка`;
+ else if(i==4) txt=`Не <span class=w>лазает<i></i></span>, а <span class=r>лазит</span> по скалам`;
+ else txt=`Не <span class=w>${p[0]}<i></i></span>, а <span class=r>${p[1]}</span>`;
+ d.innerHTML=`<div class=n>${i+1}</div><div class=t>${txt}</div><div class=tick><svg viewBox="0 0 58 58"><path d="M15 30 L25 40 L43 18" fill=none stroke=#fff stroke-width=7 stroke-linecap=round stroke-linejoin=round pathLength=1 stroke-dasharray=1 stroke-dashoffset=1 /></svg></div>`;
+ rows.appendChild(d)});
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+function setT(t){
+ // header intro
+ const h=document.getElementById('head');h.style.transform=`translateY(${(1-ease(t/0.6))*-60}px)`;h.style.opacity=ease(t/0.6);
+ const c=document.getElementById('cap');const ce=ease((t-0.2)/0.6);c.style.opacity=ce;c.style.transform=`translateY(${(1-ce)*60}px)`;
+ [...rows.children].forEach((d,i)=>{
+  const [a,b]=T[i+1];const len=b-a;
+  const act=t>=a-0.15&&t<=b+0.7;
+  const appear=ease((t-(a-0.5))/0.4);
+  d.style.opacity=.38+.62*appear*0+(t>=a-0.15?0.62:0);
+  const k=ease((t-(a-0.15))/0.3);
+  d.style.transform=`scale(${1+0.035*(act?k:0)})`;
+  d.style.background=act&&t<b+0.5?'#fff':'#f3f6ff';
+  d.style.boxShadow=act&&t<b+0.5?'0 8px 0 #2457c4':'0 8px 0 #c9d6f5';
+  const w=d.querySelector('.w i');const ww=d.querySelector('.w').offsetWidth+8;
+  w.style.width=ww*ease((t-(a+len*0.30))/0.25)+'px';
+  const r=d.querySelector('.r');const rk=ease((t-(a+len*0.62))/0.2);
+  r.style.background=`rgba(255,210,60,${rk})`;r.style.color=rk>.5?'#10285c':'#1b2a4e';
+  const tk=d.querySelector('.tick');const tt=ease((t-(b-0.1))/0.25);
+  tk.style.transform=`scale(${tt})`;tk.style.opacity=tt?1:0;
+  d.querySelector('path').style.strokeDashoffset=1-ease((t-(b+0.05))/0.3);
+ });
+ // fit text
+}
+// fit rows
+window.fit=()=>{[...rows.children].forEach(d=>{const t=d.querySelector('.t');let s=40;while(t.scrollWidth>t.clientWidth+1&&s>30){s--;d.style.fontSize=s+'px'}})};
+document.fonts.ready.then(()=>{fit();window.ready=true});
+</script>
