@@ -1,0 +1,73 @@
+<!doctype html><meta charset=utf-8><style>
+@import url("node_modules/@fontsource/manrope/cyrillic-800.css");@import url("node_modules/@fontsource/manrope/latin-800.css");@import url("node_modules/@fontsource/manrope/cyrillic-600.css");
+*{box-sizing:border-box;margin:0}html,body{background:transparent}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Manrope;font-weight:800;color:#fff}
+#win{position:absolute;left:60px;top:610px;width:960px;height:800px;border-radius:56px;border:10px solid #fff;box-shadow:0 0 0 2400px #2a62d0}
+#bgd{position:absolute;inset:0;pointer-events:none}
+#logo{position:absolute;top:96px;left:0;right:0;text-align:center}#logo img{height:62px}
+#chip{position:absolute;top:196px;left:60px;right:60px;height:84px;border-radius:42px;background:#fff;color:#1b2a4e;font-size:42px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 0 #bcd0f6}
+#chip b{color:#2457c4;margin-left:12px}
+.tile{position:absolute;top:300px;height:270px;width:466px;border-radius:44px;background:#fff;color:#1b2a4e;box-shadow:0 12px 0 #bcd0f6;display:flex;align-items:center;padding:0 28px;gap:24px}
+.tile .ic{width:170px;height:170px;border-radius:50%;background:#eef3ff;overflow:hidden;flex:none}.tile .ic img{width:135%;margin:-18% 0 0 -18%}
+.tile .tx .k{font-size:28px;color:#6b7fae;font-weight:600}.tile .tx .v{font-size:46px;line-height:1.05;color:#2457c4}
+.tile .tx .s{font-size:26px;font-weight:600;color:#6b7fae;margin-top:4px}
+.bl{display:flex;gap:7px;margin-top:12px}.bl i{display:block;width:34px;height:42px;border-radius:10px;background:#e3ebff}.bl i.f{background:#2457c4}.bl i.y{background:#ffd23c}
+#sub{position:absolute;left:60px;right:60px;top:1428px;height:162px;border-radius:44px;background:#fff;box-shadow:0 10px 0 #bcd0f6;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 30px;font-size:54px;line-height:1.1;color:#1b2a4e}
+#sub .w{display:inline-block;margin:0 .12em;opacity:.35}#sub .w.on{opacity:1}#sub .w.hot.on{color:#2457c4;background:#ffd23c;border-radius:12px;padding:0 10px}
+#end{position:absolute;inset:0;background:linear-gradient(180deg,#2f6bd8,#1f4fb8);display:none;flex-direction:column;align-items:center;justify-content:center;gap:50px;text-align:center}
+#end .d{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 3px,transparent 3px);background-size:54px 54px}
+</style>
+<div id=win></div>
+<div id=logo><img src=logo_w.png></div>
+<div id=chip></div>
+<div class=tile id=t1 style="left:60px"></div><div class=tile id=t2 style="right:60px"></div>
+<div id=sub></div>
+<div id=end><div class=d></div><img src=logo_w.png style="width:640px;position:relative"><div style="font-size:68px;line-height:1.12;position:relative">Учиться можно<br><span style="color:#ffd23c">гибко</span></div></div>
+<script>
+const O=1.6,END=15.4,PH=8.6;
+const ph=[[1.6,3.95,[["Например,",1.7],["весь",2.0],["день",2.1],["делают",2.3],["только",2.6],["физику,",2.8,1]]],
+[4.0,8.2,[["а",4.0],["на",4.0],["следующий",4.1],["день",4.4],["—",4.8],["только",5.3],["литературу",5.5,1]]],
+[8.2,11.7,[["Для",8.4],["меня",8.9],["лично",9.3],["плюс",9.8],["—",10.0],["это",10.2],["гибкий",10.3,1],["график",10.7,1]]],
+[11.8,14.4,[["Можно",11.8],["сделать",12.0],["больше",12.4,1],["проектов",12.8,1],["в",13.6],["четверг,",13.7,1]]],
+[14.4,17.2,[["чтобы",14.5],["на",14.6],["пятницу",14.9],["осталось",15.3],["меньше.",15.9,1]]]];
+ph.forEach(p=>{p.html='<div>'+p[2].map(w=>`<span class="w${w[2]?' hot':''}">${w[0]}</span>`).join(' ')+'</div>'});
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);const pop=x=>x<0?0:x>1?1:ease(x)+Math.sin(x*3.14)*0.16;
+const chip=document.getElementById('chip'),sub=document.getElementById('sub'),t1=document.getElementById('t1'),t2=document.getElementById('t2');
+const blk=(n,c)=>'<div class=bl>'+Array.from({length:5},(_,i)=>`<i class="${i<n?c:''}"></i>`).join('')+'</div>';
+function setT(t){
+ const s=t+O;
+ const inEnd=t>=END;
+ document.getElementById('win').style.display=inEnd?'none':'block';
+ document.getElementById('logo').style.display=inEnd?'none':'block';
+ chip.style.display=t1.style.display=t2.style.display=sub.style.display=inEnd?'none':'';
+ const E=document.getElementById('end');E.style.display=inEnd?'flex':'none';
+ if(inEnd){E.style.opacity=ease((t-END)/0.35);E.children[1].style.transform=`scale(${.9+.1*pop((t-END-0.1)/0.4)})`;E.children[2].style.transform=`scale(${.9+.1*pop((t-END-0.25)/0.4)})`;return}
+ const B=t>=PH;
+ const ci=ease((t-0.05)/0.35);chip.style.opacity=ci;chip.style.transform=`translateY(${(1-ci)*-40}px)`;
+ const hk=ease((t-PH)/0.3);
+ chip.innerHTML=B?'ГИБКИЙ <b>ГРАФИК</b>':'ВЕСЬ ДЕНЬ — <b>ОДИН ПРЕДМЕТ</b>';
+ // tiles
+ if(!B){
+  t1.innerHTML=`<div class=ic><img src=atom.png></div><div class=tx><div class=k>ДЕНЬ 1</div><div class=v>ФИЗИКА</div><div class=s>только она</div></div>`;
+  t2.innerHTML=`<div class=ic><img src=book.png></div><div class=tx><div class=k>ДЕНЬ 2</div><div class=v>ЛИТЕРА-<br>ТУРА</div><div class=s>только она</div></div>`;
+  const a=pop((s-2.5)/0.5),b=pop((s-5.2)/0.5);
+  t1.style.transform=`scale(${a})`;t1.style.opacity=Math.min(1,a*2);t2.style.transform=`scale(${b})`;t2.style.opacity=Math.min(1,b*2);
+ }else{
+  const n1=Math.max(0,Math.min(5,Math.floor((s-12.3)/0.28)+(s>=12.3?1:0))),n2=s>=14.9?(s>=15.5?2:1):0;
+  const k=n=>`${n}`;
+  const h1=`<div class=ic><img src=cal.png></div><div class=tx><div class=k>ЧЕТВЕРГ</div><div class=v>БОЛЬШЕ</div><div class=s>проектов</div>${blk(n1,'f')}</div>`;
+  const h2=`<div class=ic style="background:#fff6d9"><img src=cal.png style="filter:hue-rotate(40deg)"></div><div class=tx><div class=k>ПЯТНИЦА</div><div class=v>МЕНЬШЕ</div><div class=s>проектов</div>${blk(n2,'y')}</div>`;
+  if(t1.dataset.s!=h1+n1){t1.dataset.s=h1+n1;t1.innerHTML=h1}
+  if(t2.dataset.s!=h2+n2){t2.dataset.s=h2+n2;t2.innerHTML=h2}
+  const a=pop((t-PH-0.1)/0.5),b=pop((t-PH-0.3)/0.5);
+  t1.style.transform=`scale(${a})`;t1.style.opacity=Math.min(1,a*2);t2.style.transform=`scale(${b})`;t2.style.opacity=Math.min(1,b*2);
+ }
+ // subs
+ let cur=null;ph.forEach((p,i)=>{if(s>=p[0])cur=i});
+ if(cur===null||s>ph[4][1]){sub.style.display='none'}else{
+  if(sub.dataset.i!=cur){sub.dataset.i=cur;sub.innerHTML=ph[cur].html}
+  const sp=sub.firstChild.children;ph[cur][2].forEach((w,j)=>sp[j].classList.toggle('on',s>=w[1]-0.02));
+  const k=pop((s-ph[cur][0])/0.3);sub.style.transform=`scale(${.92+.08*Math.min(1,k)})`}
+}
+document.fonts.ready.then(()=>{window.ready=true});
+</script>
