@@ -273,34 +273,34 @@
   {
    "type": "image",
    "file": "/tmp/claude-0/-home-user-TEST1/eab7e74d-012a-56c0-948a-a54446cc1457/scratchpad/reel/logo.png",
-   "w": 440,
+   "w": 320,
    "x": 0.5,
-   "y": 0.085,
+   "y": 0.075,
    "at": 0.0,
-   "until": 6.2
+   "until": "seg:12+0.2"
   },
   {
    "type": "image",
    "file": "/tmp/claude-0/-home-user-TEST1/eab7e74d-012a-56c0-948a-a54446cc1457/scratchpad/reel/logo.png",
-   "w": 820,
+   "w": 600,
    "x": 0.5,
-   "y": 0.4,
-   "at": "seg:11+0.2",
+   "y": 0.66,
+   "at": "seg:12+0.2",
    "until": "end+0.4"
   },
   {
    "type": "text",
    "text": "найди своих",
    "face": "serif",
-   "size": 150,
+   "size": 120,
    "x": 0.5,
-   "y": 0.53,
+   "y": 0.755,
    "color": [
     255,
     138,
     43
    ],
-   "at": "seg:12",
+   "at": "seg:13",
    "until": "end+0.4"
   },
   {
