@@ -1,0 +1,76 @@
+<!doctype html><meta charset=utf-8><style>
+@import url("node_modules/@fontsource/manrope/cyrillic-800.css");@import url("node_modules/@fontsource/manrope/latin-800.css");@import url("node_modules/@fontsource/manrope/cyrillic-600.css");
+*{box-sizing:border-box;margin:0}html,body{background:transparent}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Manrope;font-weight:800}
+#top{z-index:9;position:absolute;left:50px;right:50px;top:232px;height:196px;border-radius:44px;background:#2457c4;color:#fff;box-shadow:0 12px 0 #183d8f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+#top .a{font-size:62px;line-height:1.05;text-align:center}#top .a b{color:#ffd23c}
+#top .b{font-size:30px;font-weight:600;color:#cfe0ff;letter-spacing:.5px}
+#sub>div{max-width:100%}#sub{z-index:9;position:absolute;left:50px;right:50px;top:1325px;height:235px;border-radius:44px;background:#2457c4;box-shadow:0 12px 0 #183d8f;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 40px;font-size:64px;line-height:1.12;color:#fff}
+#sub .w{display:inline-block;margin:0 .13em;opacity:.55;transition:none}
+#sub .w.on{opacity:1}#sub .w.hot.on{color:#ffd23c}
+.badge{position:absolute;width:300px;height:300px;border-radius:50%;background:#fff;overflow:hidden;box-shadow:0 14px 0 #c3d3f5,0 20px 40px rgba(0,0,0,.25)}
+.badge img{width:130%;margin:-15% 0 0 -15%}
+#info{position:absolute;inset:0;background:linear-gradient(180deg,#2f6bd8,#1f4fb8);color:#fff}
+#info .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 3px,transparent 3px);background-size:54px 54px}
+.col{position:absolute;width:450px;background:#fff;border-radius:40px;color:#1b2a4e;padding:26px 24px;box-shadow:0 12px 0 #c3d3f5}
+.blk{height:100px;border-radius:20px;background:#e3ebff;margin-top:14px}
+.blk.f{background:#2457c4}.blk.y{background:#ffd23c}
+#end{position:absolute;inset:0;background:linear-gradient(180deg,#2f6bd8,#1f4fb8);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:50px;text-align:center}
+#end .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 3px,transparent 3px);background-size:54px 54px}
+</style>
+<div id=top><div class=a>ВЕСЬ ДЕНЬ — <b>ОДИН ПРЕДМЕТ</b></div><div class=b>как это работает в SHKOLA</div></div>
+<div class=badge id=b1 style="left:690px;top:470px"><img src=atom.png></div>
+<div class=badge id=b2 style="left:90px;top:470px"><img src=book.png></div>
+<div id=sub></div>
+<div id=info><div class=dots></div>
+ <div style="position:absolute;top:260px;left:70px;text-align:left;font-size:84px;line-height:1.05">ГИБКИЙ<br><span style="color:#ffd23c">ГРАФИК</span></div>
+ <div class=badge id=b3 style="left:740px;top:240px;width:260px;height:260px"><img src=cal.png></div>
+ <div style="position:absolute;top:470px;left:70px;font-size:36px;font-weight:600;color:#cfe0ff">сам распределяешь нагрузку по неделе</div>
+ <div class=col id=c1 style="left:60px;top:650px;bottom:auto"><div style="font-size:40px">ЧЕТВЕРГ</div><div style="font-size:28px;font-weight:600;color:#5b6d97">больше проектов</div><div id=cb1></div></div>
+ <div class=col id=c2 style="right:60px;top:650px;bottom:auto"><div style="font-size:40px">ПЯТНИЦА</div><div style="font-size:28px;font-weight:600;color:#5b6d97">меньше проектов</div><div id=cb2></div></div>
+</div>
+<div id=end><div class=dots></div><img src=logo_w.png style="width:620px;position:relative"><div style="font-size:66px;line-height:1.12;position:relative">Учиться можно<br><span style="color:#ffd23c">гибко</span></div></div>
+<script>
+const O=1.6;const INFO=[10.3,13.3],END=15.4;
+const ph=[[1.6,3.95,[["Например,",1.7],["весь",2.0],["день",2.1],["делают",2.3],["только",2.6],["физику,",2.8,1]]],
+[4.0,8.2,[["а",4.0],["на",4.0],["следующий",4.1],["день",4.4],["—",4.8],["только",5.3],["литературу",5.5,1]]],
+[8.2,11.7,[["Для",8.4],["меня",8.9],["лично",9.3],["плюс",9.8],["—",10.0],["это",10.2],["гибкий",10.3,1],["график",10.7,1]]],
+[11.8,14.4,[["Можно",11.8],["сделать",12.0],["больше",12.4,1],["проектов",12.8,1],["в",13.6],["четверг,",13.7,1]]],
+[14.4,17,[["чтобы",14.5],["на",14.6],["пятницу",14.9],["осталось",15.3],["меньше.",15.9,1]]]];
+const sub=document.getElementById('sub');
+ph.forEach(p=>{p.html=p[2].map(w=>`<span class="w${w[2]?' hot':''}">${w[0]}</span>`).join(' ')});
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);const pop=x=>x<0?0:x>1?1:(1+0.0)*(1-Math.pow(1-x,3))+Math.sin(x*3.14)*0.18;
+
+function setT(t){ // t in new timeline
+ const s=t+O;
+ const top=document.getElementById('top');
+ const topOn=ease((t-0.0)/0.4)*((t>=INFO[0]-0.05&&t<INFO[1]+0.05)||t>=END?0:1);top.style.opacity=topOn;top.style.transform=`translateY(${(1-topOn)*-50}px)`;
+ // subs
+ let cur=null;ph.forEach((p,i)=>{if(s>=p[0]&&s<p[1])cur=i});
+ if(cur===null&&s>=ph[0][0]) {ph.forEach((p,i)=>{if(s>=p[0])cur=i})}
+ if(cur===null||s>ph[4][1]+0.2||t>=END){sub.style.display='none'}else{
+  sub.style.display='flex';
+  if(sub.dataset.i!=cur){sub.dataset.i=cur;sub.innerHTML='<div>'+ph[cur].html+'</div>'}
+  const sp=sub.firstChild.children;ph[cur][2].forEach((w,j)=>{sp[j].classList.toggle('on',s>=w[1]-0.02)});
+  const k=pop((s-ph[cur][0])/0.3);sub.style.transform=`scale(${.9+.1*Math.min(1,k)})`;sub.style.opacity=Math.min(1,k*2)}
+ // badges
+ const b=(id,a,z)=>{const e=document.getElementById(id);const k=pop((s-a)/0.45),o=ease((z-s)/0.25);e.style.opacity=(s>=a&&s<z)?Math.min(1,o)*1:0;e.style.transform=`scale(${Math.max(0,k)}) rotate(${(1-Math.min(1,k))*-14}deg)`};
+ b('b1',2.7,4.6);b('b2',5.4,8.0);
+ // info
+ const info=document.getElementById('info');const ia=INFO[0],ib=INFO[1];
+ info.style.display=(t>=ia-0.05&&t<ib+0.05)?'block':'none';
+ if(info.style.display=='block'){
+  const q=t-ia;info.style.opacity=Math.min(1,ease(q/0.2),ease((ib+0.05-t)/0.12));
+  const cb1=document.getElementById('cb1'),cb2=document.getElementById('cb2');
+  const n1=Math.min(5,Math.floor(Math.max(0,(s-12.4))/0.3)+((s>=12.4)?1:0)),n2=(s>=15.0)?2:0;
+  if(cb1.dataset.n!=n1){cb1.dataset.n=n1;cb1.innerHTML=Array.from({length:5},(_,i)=>`<div class="blk${i<n1?' f':''}"></div>`).join('')}
+  if(cb2.dataset.n!=n2){cb2.dataset.n=n2;cb2.innerHTML=Array.from({length:5},(_,i)=>`<div class="blk${i<n2?' y':''}"></div>`).join('')}
+  const k3=pop((q-0.15)/0.5);document.getElementById('b3').style.transform=`scale(${k3})`;
+  document.getElementById('c1').style.transform=`translateY(${(1-ease((q-0.1)/0.4))*400}px)`;
+  document.getElementById('c2').style.transform=`translateY(${(1-ease((q-0.25)/0.4))*400}px)`;
+ }
+ const end=document.getElementById('end');const ek=ease((t-END)/0.35);end.style.display=t>=END?'flex':'none';end.style.opacity=ek;
+ if(t>=END){end.children[1].style.transform=`scale(${.9+.1*pop((t-END-0.1)/0.4)})`}
+}
+document.fonts.ready.then(()=>{window.ready=true});
+</script>
