@@ -360,9 +360,11 @@ class Renderer:
         return np.stack(ims).astype(np.float32)
 
     def seg_at(self, t):
+        cur = self.SEG[0]
         for s in self.SEG:
-            if s['o'] <= t < s['oe'] - 1e-6: return s
-        return self.SEG[-1]
+            if s['o'] <= t + 1e-6: cur = s
+            else: break
+        return cur
 
     def card_at(self, t):
         for c in self.cards:
@@ -655,7 +657,7 @@ class Renderer:
 
     def src_index(self, t):
         if t >= self.BODY: return None
-        s = self.seg_at(t); return int(round((s['a'] + (t - s['o'])) * FPS))
+        s = self.seg_at(t); return min(int(round((s['a'] + (t - s['o'])) * FPS)), int(s['b'] * FPS) - 1)
 
     def grab(self, si):
         raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{si / FPS:.4f}', '-i', self.plan['src'], '-frames:v', '1', '-vf', f'scale={FW}:{FH}',
