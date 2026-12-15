@@ -1,0 +1,69 @@
+<!doctype html><meta charset=utf-8><style>
+@import url("node_modules/@fontsource/manrope/cyrillic-800.css");@import url("node_modules/@fontsource/manrope/latin-800.css");@import url("node_modules/@fontsource/manrope/cyrillic-600.css");
+@import url("node_modules/@fontsource/caveat/cyrillic-700.css");@import url("node_modules/@fontsource/caveat/latin-700.css");
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Manrope;font-weight:800;color:#1b2a4e;background:linear-gradient(180deg,#eef3ff,#d9e5ff)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#bcd0f6 3px,transparent 3px);background-size:54px 54px;opacity:.75}
+#logo{position:absolute;top:96px;left:0;right:0;text-align:center}#logo img{height:58px}
+#hd{position:absolute;left:60px;right:60px;top:220px;height:130px;border-radius:40px;background:#2457c4;color:#fff;font-size:64px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 0 #183d8f}
+#hd b{color:#ffd23c;margin-left:16px}
+#rule{position:absolute;left:60px;right:60px;top:380px;height:110px;border-radius:34px;background:#ffd23c;color:#10285c;font-size:38px;line-height:1.15;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 30px;box-shadow:0 8px 0 #d9a900}
+#card{position:absolute;left:60px;right:60px;top:525px;height:965px;border-radius:50px;background:#fff;box-shadow:0 14px 0 #bcd0f6;background-image:repeating-linear-gradient(#fff 0,#fff 148px,#e3ebfc 148px,#e3ebfc 150px);background-position:0 30px;overflow:hidden}
+.row{position:absolute;left:0;right:0;height:150px;display:flex;align-items:center;padding-left:70px;font-family:Caveat;font-weight:700;font-size:118px;color:#2457c4}
+.row .eq{white-space:nowrap;display:flex;align-items:center}
+.g{display:inline-block;padding:0 6px;border-radius:14px;position:relative}
+.g.u{background:#ffd23c;color:#10285c}
+.ans{display:inline-block;width:2.4ch;color:#10285c;margin-left:20px;position:relative}
+.ans span{opacity:0;display:inline-block}.ans span.on{opacity:1}
+.ans.hl{background:linear-gradient(transparent 58%,#ffd23c 58%)}
+.tick{position:absolute;right:70px;width:78px;height:78px}
+.arr{position:absolute;left:0;top:-4px;width:150px;height:40px;opacity:0}
+#cta{position:absolute;left:60px;right:60px;top:1505px;height:92px;border-radius:34px;background:#2457c4;color:#fff;font-size:42px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 0 #183d8f;opacity:0}
+#cta b{color:#ffd23c;margin-left:10px}
+</style>
+<div class=dots></div><div id=logo><img src=logo.png></div>
+<div id=hd>СМОТРИ, КАК <b>ПРОСТО</b></div>
+<div id=rule><div>Вторая цифра больше первой на 1?<br>Чтобы прибавить 9 — <b style="background:#fff;padding:0 12px;border-radius:12px">переставь цифры</b></div></div>
+<div id=card></div>
+<div id=cta>Пишите ответ <b>в комментариях!</b></div>
+<script>
+const T=__T__;
+const R=[[12,21],[23,32],[45,54],[56,65],[78,87],[89,null]];
+const card=document.getElementById('card');
+R.forEach((r,i)=>{const d=document.createElement('div');d.className='row';d.style.top=(30+i*150)+'px';
+ const a=String(r[0]).split('');
+ d.innerHTML=`<div class=eq><span class=g data-p=0>${a[0]}</span><span class=g data-p=1>${a[1]}</span>&nbsp;+&nbsp;9&nbsp;=<span class=ans>${r[1]?String(r[1]).split('').map(c=>`<span>${c}</span>`).join(''):'<span style="color:#e5484d">?</span>'}</span></div>
+ <svg class=tick viewBox="0 0 78 78"><circle cx=39 cy=39 r=39 fill=#1fb26b /><path d="M20 40 L33 53 L58 24" fill=none stroke=#fff stroke-width=9 stroke-linecap=round stroke-linejoin=round /></svg>`;
+ card.appendChild(d)});
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);const pop=x=>x<0?0:x>1?1:ease(x)+Math.sin(x*3.14)*0.18;
+function setT(t){
+ const rows=[...card.children];
+ const h=document.getElementById('hd');const hk=pop(t/0.5);h.style.transform=`scale(${hk})`;h.style.opacity=Math.min(1,hk*2);
+ const ru=document.getElementById('rule');const rk=pop((t-T[1][0])/0.45);ru.style.transform=`scale(${rk})`;ru.style.opacity=Math.min(1,rk*2);
+ rows.forEach((d,i)=>{
+  const gs=d.querySelectorAll('.g'),as=d.querySelectorAll('.ans span'),ans=d.querySelector('.ans'),tk=d.querySelector('.tick');
+  if(i<5){
+   const A=T[2+2*i],B=T[3+2*i];const len=A[1]-A[0];
+   const act=t>=A[0]-0.2&&t<B[1]+0.4;
+   d.style.opacity=t<A[0]-0.2?.45:1;
+   d.style.background=act?'linear-gradient(90deg,#eef3ff,rgba(238,243,255,0))':'transparent';
+   const w1=t>=A[0]+len*0.30,w2=t>=A[0]+len*0.68;
+   as[0].classList.toggle('on',w1);as[1].classList.toggle('on',w2);
+   as[0].style.transform=`scale(${w1?0.8+0.2*pop((t-A[0]-len*.30)/0.3):1})`;as[1].style.transform=`scale(${w2?0.8+0.2*pop((t-A[0]-len*.68)/0.3):1})`;
+   // first answer digit = source digit 1, second = source digit 0
+   gs[1].classList.toggle('u',w1&&!w2);gs[0].classList.toggle('u',w2&&t<B[0]);
+   if(t>=B[0]){gs[0].classList.remove('u');gs[1].classList.remove('u')}
+   ans.classList.toggle('hl',t>=B[0]);
+   const k=pop((t-B[0])/0.35);tk.style.transform=`scale(${k})`;tk.style.opacity=k>0?1:0;
+  }else{
+   const A=T[12];const q=ease((t-A[0])/0.4);
+   d.style.opacity=t<A[0]-0.2?.45:1;
+   d.style.background=t>=A[0]-0.2?'linear-gradient(90deg,#fff3c4,rgba(255,243,196,0))':'transparent';
+   tk.style.opacity=0;
+   as[0].classList.add('on');as[0].style.transform=`scale(${1+0.12*Math.sin(t*6)*(t>=A[0]?1:0)})`;
+  }
+ });
+ const c=document.getElementById('cta');const ck=pop((t-T[13][0])/0.4);c.style.opacity=Math.min(1,ck*2);c.style.transform=`scale(${ck})`;
+}
+document.fonts.ready.then(()=>{window.ready=true});
+</script>
