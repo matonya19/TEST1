@@ -1,0 +1,67 @@
+<!doctype html><meta charset=utf-8><style>
+@import url("node_modules/@fontsource/manrope/cyrillic-800.css");@import url("node_modules/@fontsource/manrope/latin-800.css");@import url("node_modules/@fontsource/manrope/cyrillic-600.css");
+@import url("node_modules/@fontsource/caveat/cyrillic-700.css");@import url("node_modules/@fontsource/caveat/latin-700.css");
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Manrope;font-weight:800;color:#14234a;background:#f3f6fd}
+#glow{position:absolute;left:-200px;top:-250px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,#dbe6ff,rgba(219,230,255,0) 70%)}
+#glow2{position:absolute;right:-250px;bottom:-100px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,#e3ecff,rgba(227,236,255,0) 70%)}
+#logo{position:absolute;top:100px;left:90px}#logo img{height:50px}
+#hd{position:absolute;left:90px;top:230px;font-size:86px;line-height:1.02;letter-spacing:-1px}
+#hd span{color:#2457c4}
+#bar{position:absolute;left:90px;top:440px;width:140px;height:10px;border-radius:5px;background:#2457c4}
+#rule{position:absolute;left:90px;right:90px;top:490px;font-size:40px;line-height:1.3;font-weight:600;color:#4a5c88}
+#rule b{color:#14234a;font-weight:800}
+#card{position:absolute;left:60px;right:60px;top:650px;height:880px;border-radius:44px;background:#fff;box-shadow:0 30px 70px rgba(36,87,196,.14),0 2px 0 #e6edfb;overflow:hidden;
+ background-image:linear-gradient(#e9eefb 2px,transparent 2px),linear-gradient(90deg,#e9eefb 2px,transparent 2px);background-size:50px 50px;background-position:20px 10px}
+.row{position:absolute;left:0;right:0;height:150px;display:flex;align-items:center;padding-left:80px;font-family:Caveat;font-weight:700;font-size:112px;color:#14234a}
+.eq{white-space:nowrap;display:flex;align-items:center}
+.g{display:inline-block;padding:0 8px;border-radius:16px}
+.g.u{background:#dbe6ff;color:#2457c4}
+.ans{display:inline-block;width:2.3ch;color:#2457c4;margin-left:22px}
+.ans span{opacity:0;display:inline-block}.ans span.on{opacity:1}
+.ans.hl{text-decoration:underline;text-decoration-color:#9db8f2;text-decoration-thickness:6px;text-underline-offset:10px}
+.tick{position:absolute;right:70px;width:64px;height:64px}
+#cta{position:absolute;left:90px;right:90px;top:1545px;height:84px;border-radius:42px;background:#2457c4;color:#fff;font-size:38px;display:flex;align-items:center;justify-content:center;opacity:0;box-shadow:0 14px 30px rgba(36,87,196,.3)}
+</style>
+<div id=glow></div><div id=glow2></div><div id=logo><img src=logo.png></div>
+<div id=hd>Смотри,<br>как <span>просто</span></div><div id=bar></div>
+<div id=rule>Вторая цифра больше первой на 1? Чтобы прибавить 9, <b>просто переставь цифры</b></div>
+<div id=card></div>
+<div id=cta>Пишите свои решения в комментариях</div>
+<script>
+const T=__T__;
+const R=[[12,21],[23,32],[45,54],[56,65],[78,87],[89,null]];
+const card=document.getElementById('card');
+R.forEach((r,i)=>{const d=document.createElement('div');d.className='row';d.style.top=(25+i*142)+'px';
+ const a=String(r[0]).split('');
+ d.innerHTML=`<div class=eq><span class=g>${a[0]}</span><span class=g>${a[1]}</span>&nbsp;+&nbsp;9&nbsp;=<span class=ans>${r[1]?String(r[1]).split('').map(c=>`<span>${c}</span>`).join(''):'<span style="color:#14234a">?</span>'}</span></div>
+ <svg class=tick viewBox="0 0 64 64"><circle cx=32 cy=32 r=32 fill=#2457c4 /><path d="M17 33 L27 43 L47 21" fill=none stroke=#fff stroke-width=7 stroke-linecap=round stroke-linejoin=round /></svg>`;
+ card.appendChild(d)});
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);const pop=x=>x<0?0:x>1?1:ease(x)+Math.sin(x*3.14)*0.14;
+function setT(t){
+ const rows=[...card.children];
+ const h=document.getElementById('hd');const hk=ease(t/0.6);h.style.opacity=hk;h.style.transform=`translateY(${(1-hk)*30}px)`;
+ document.getElementById('bar').style.width=140*ease((t-0.3)/0.5)+'px';
+ const ru=document.getElementById('rule');const rk=ease((t-T[1][0])/0.5);ru.style.opacity=rk;ru.style.transform=`translateY(${(1-rk)*20}px)`;
+ rows.forEach((d,i)=>{
+  const gs=d.querySelectorAll('.g'),as=d.querySelectorAll('.ans span'),ans=d.querySelector('.ans'),tk=d.querySelector('.tick');
+  if(i<5){
+   const A=T[2+2*i],tickT=i<4?T[3+2*i][0]:A[1];const len=A[1]-A[0];
+   d.style.opacity=t<A[0]-0.2?.4:1;
+   const w1=t>=A[0]+len*0.30,w2=t>=A[0]+len*0.68;
+   as[0].classList.toggle('on',w1);as[1].classList.toggle('on',w2);
+   as[0].style.transform=`scale(${w1?0.85+0.15*pop((t-A[0]-len*.30)/0.3):1})`;as[1].style.transform=`scale(${w2?0.85+0.15*pop((t-A[0]-len*.68)/0.3):1})`;
+   const done=t>=tickT;
+   gs[1].classList.toggle('u',w1&&!w2&&!done);gs[0].classList.toggle('u',w2&&!done);
+   ans.classList.toggle('hl',done);
+   const k=pop((t-tickT)/0.35);tk.style.transform=`scale(${k})`;tk.style.opacity=k>0?1:0;
+  }else{
+   const A=T[11];d.style.opacity=t<A[0]-0.2?.4:1;tk.style.opacity=0;
+   as[0].classList.add('on');as[0].style.transform=`scale(${1+0.1*Math.sin(t*6)*(t>=A[0]?1:0)})`;
+   gs[0].classList.toggle('u',t>=A[0]&&Math.sin(t*5)>0);gs[1].classList.toggle('u',t>=A[0]&&Math.sin(t*5)>0);
+  }
+ });
+ const c=document.getElementById('cta');const ck=pop((t-T[12][0])/0.4);c.style.opacity=Math.min(1,ck*2);c.style.transform=`scale(${ck})`;
+}
+document.fonts.ready.then(()=>{window.ready=true});
+</script>
