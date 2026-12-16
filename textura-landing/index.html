@@ -4,140 +4,156 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Текстура диалога</title>
-<meta name="claude:search" content="Продающая страница онлайн-курса «Текстура диалога» о том, как брать интервью и уверенно отвечать в кадре. Четыре недели в Telegram, короткие видеоуроки, групповые встречи и личный разбор записанного интервью. Редакционный стиль: светлый фон, крупная антиква, терракотовый акцент. Лендинг курса для ведущих, подкастеров и экспертов.">
+<meta name="claude:search" content="Продающая страница онлайн-курса «Текстура диалога» о том, как брать интервью и уверенно отвечать в кадре. Четыре недели в Telegram, короткие видеоуроки, групповые встречи и личный разбор записанного интервью. Тёмная студия подкаста: луч прожектора, микрофон, табличка «в эфире», звуковые волны, программа в виде плейлиста выпусков.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#f2eee8,#141210);--ink:light-dark(#151311,#f1ece4);--mute:light-dark(#6d665e,#a79e93);
---line:light-dark(#d9d2c8,#3a342e);--rust:#d4573a;--rust2:light-dark(#b8452b,#e7704f);
---dark:#151311;--paper:light-dark(#fbf9f5,#1d1a17)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0d0b0a;--bg2:#15110f;--ink:#f3eadf;--mute:#a99c8f;--line:#2e2620;
+--rust:#e2643f;--warm:#ffc993;--glow:rgba(255,170,110,.16)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
-h1{font-size:clamp(44px,8vw,96px);letter-spacing:-.02em}
+h1{font-size:clamp(46px,8vw,100px);letter-spacing:-.02em}
 h2{font-size:clamp(32px,5vw,52px);margin-bottom:24px}
-h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:8px}
+h3{font-size:clamp(21px,2.4vw,27px);margin-bottom:8px}
 p{margin:0 0 12px}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.band{position:relative;padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .lead{font-size:clamp(18px,2vw,21px);max-width:34em}
 .mute{color:var(--mute)}
-.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:56px;padding:16px 28px;background:var(--rust);color:#fff;text-decoration:none;font-weight:700;font-size:17px;border:0;cursor:pointer}
-.btn:hover{background:var(--rust2)}
-.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
-.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:56px;padding:16px 28px;background:var(--rust);color:#fff;text-decoration:none;font-weight:700;font-size:17px;border-radius:40px;box-shadow:0 0 0 0 var(--rust),0 10px 40px rgba(226,100,63,.35)}
+.btn:hover{background:#f07550}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+
+/* grain over the whole page */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* header */
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:10;background:rgba(13,11,10,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px)}
-.logo{font-weight:700;letter-spacing:.3em;font-size:15px}
+.logo{font-weight:700;letter-spacing:.3em;font-size:15px;display:flex;align-items:center;gap:10px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--rust);box-shadow:0 0 10px var(--rust);animation:blink 2.4s infinite}
+@keyframes blink{50%{opacity:.35}}
 header nav{display:flex;gap:24px;font-size:15px}
 header nav a{text-decoration:none;color:var(--mute)}
 header nav a:hover{color:var(--ink)}
-header .btn{min-height:44px;padding:10px 18px;font-size:15px}
+header .btn{min-height:44px;padding:10px 20px;font-size:15px}
 @media(max-width:820px){header nav{display:none}}
 
-/* hero */
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.hero h1 em{font-style:italic;color:var(--rust)}
-.hero .lead{margin:24px 0 32px}
-.buy{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
-.price{font-family:"Playfair Display",Georgia,serif;font-size:32px;line-height:1}
+/* hero: dark studio with a spotlight */
+.hero{overflow:hidden;background:
+ radial-gradient(ellipse 45% 70% at 72% 0%,rgba(255,190,130,.22),transparent 70%),
+ radial-gradient(ellipse 60% 40% at 72% 92%,rgba(226,100,63,.18),transparent 70%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.onair{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid rgba(226,100,63,.6);border-radius:30px;color:var(--warm);font-size:14px;margin-bottom:28px;box-shadow:0 0 24px rgba(226,100,63,.25) inset}
+.hero h1 em{font-style:italic;color:var(--rust);text-shadow:0 0 40px rgba(226,100,63,.45)}
+.hero .lead{margin:24px 0 36px;color:#e3d7c9}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.price{font-family:"Playfair Display",Georgia,serif;font-size:34px;line-height:1}
 .price small{display:block;font:14px/1.4 Manrope,sans-serif;color:var(--mute);margin-top:6px}
-.art svg{width:100%;height:auto;display:block}
-@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.art{order:-1;max-width:420px;margin:0 auto}}
+.art svg{width:100%;height:auto;display:block;overflow:visible}
+.lamp{animation:blink 3s infinite}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.art{order:-1;max-width:400px;margin:0 auto}}
+
+/* waveform strip */
+.wave{display:flex;align-items:center;gap:3px;height:56px;padding-inline:max(5vw,16px);overflow:hidden}
+.wave i{flex:1 1 0;min-width:2px;max-width:6px;border-radius:3px;background:linear-gradient(var(--warm),var(--rust));opacity:.75;transform-origin:center;animation:pulse 1.8s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scaleY(.35)}}
 
 /* facts */
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
-.facts div{padding:24px max(2vw,16px);border-inline-end:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);background:var(--bg2)}
+.facts div{padding:28px max(2vw,16px);border-inline-end:1px solid var(--line)}
 .facts div:last-child{border:0}
-.facts b{display:block;font:400 clamp(40px,5vw,60px)/1 "Playfair Display",Georgia,serif;color:var(--rust)}
+.facts b{display:block;font:400 clamp(42px,5vw,62px)/1 "Playfair Display",Georgia,serif;color:var(--warm);text-shadow:0 0 30px rgba(255,190,130,.35)}
 .facts span{color:var(--mute);font-size:15px}
 @media(max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 
-/* pains */
-.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
-.pains p{font-family:"Playfair Display",Georgia,serif;font-size:clamp(20px,2.2vw,24px);line-height:1.3;border-top:2px solid var(--ink);padding-top:16px}
-.turn{margin-top:40px;font-size:clamp(20px,2.4vw,26px);max-width:32em}
-.turn strong{color:var(--rust);font-weight:500}
+/* pains as overheard lines */
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pains p{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:22px 22px 22px 4px;padding:28px 24px;font-family:"Playfair Display",Georgia,serif;font-size:clamp(19px,2vw,23px);line-height:1.32;margin:0}
+.pains p::before{content:"“";position:absolute;top:-18px;left:18px;font-size:64px;line-height:1;color:var(--rust)}
+.turn{margin-top:48px;font-size:clamp(20px,2.4vw,27px);max-width:32em;font-family:"Playfair Display",Georgia,serif;line-height:1.3}
+.turn strong{color:var(--warm);font-weight:400}
 @media(max-width:820px){.pains{grid-template-columns:1fr}}
 
-/* sides */
-.dark{background:var(--dark);color:#f1ece4}
-.dark .mute{color:#a79e93}
-.sides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#3a342e;border:1px solid #3a342e}
-.sides div{background:var(--dark);padding:clamp(24px,3vw,40px)}
-.sides h3{color:#f1ece4}
-.sides div:nth-child(2) h3{color:var(--rust)}
+/* two sides: two pools of light */
+.sides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sides div{padding:clamp(28px,3vw,44px);border-radius:24px;border:1px solid var(--line);background:radial-gradient(circle at 50% 0%,var(--glow),transparent 65%),var(--bg2)}
+.sides div:nth-child(2){background:radial-gradient(circle at 50% 0%,rgba(226,100,63,.28),transparent 65%),var(--bg2);border-color:rgba(226,100,63,.45)}
+.sides svg{display:block;margin-bottom:18px}
 @media(max-width:820px){.sides{grid-template-columns:1fr}}
 
-/* program */
-.weeks{display:grid;gap:0;border-top:1px solid var(--line)}
-.week{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,220px);gap:24px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start}
-.week .n{font:400 56px/1 "Playfair Display",Georgia,serif;color:var(--rust)}
-.week .n small{display:block;font:14px Manrope,sans-serif;color:var(--mute);margin-top:6px}
-.tag{justify-self:end;font-size:14px;padding:6px 12px;border:1px solid var(--line);color:var(--mute)}
-@media(max-width:700px){.week{grid-template-columns:72px minmax(0,1fr)}.week .n{font-size:44px}.tag{grid-column:2;justify-self:start}}
+/* program as a playlist */
+.list{border:1px solid var(--line);border-radius:24px;background:var(--bg2);overflow:hidden}
+.ep{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:20px;padding:24px clamp(16px,3vw,32px);border-bottom:1px solid var(--line);align-items:center}
+.ep:last-child{border:0}
+.play{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--rust);color:var(--rust)}
+.ep:first-child .play{background:var(--rust);color:#fff;box-shadow:0 0 30px rgba(226,100,63,.5)}
+.ep small{color:var(--warm);font-size:14px}
+.ep h3{margin:2px 0 6px}
+.ep p{margin:0;color:var(--mute)}
+.tag{font-size:14px;padding:6px 14px;border:1px solid var(--line);border-radius:20px;color:var(--mute);white-space:nowrap}
+@media(max-width:700px){.ep{grid-template-columns:48px minmax(0,1fr)}.play{width:48px;height:48px}.tag{grid-column:2;justify-self:start}}
 
-/* result */
-.result{background:var(--rust);color:#fff}
+/* result: lit stage */
+.result{background:radial-gradient(ellipse 60% 90% at 50% 0%,rgba(226,100,63,.35),transparent 70%),#120d0b;border-block:1px solid var(--line)}
 .result .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
-.result h2{color:#fff}
 .result ul{list-style:none;margin:0;padding:0}
-.result li{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.35);font-size:19px}
+.result li{padding:18px 0 18px 36px;border-bottom:1px solid var(--line);position:relative}
+.result li::before{content:"";position:absolute;left:4px;top:27px;width:12px;height:12px;border-radius:50%;background:var(--warm);box-shadow:0 0 14px var(--warm)}
 .result li b{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:24px}
-.result li span{opacity:.85;font-size:16px}
-.result .note{margin-top:24px;background:rgba(0,0,0,.14);padding:20px;font-size:16px}
+.result li span{color:var(--mute);font-size:16px}
+.note{margin-top:24px;border-left:3px solid var(--rust);padding:6px 0 6px 18px;color:#e3d7c9}
 @media(max-width:820px){.result .wrap{grid-template-columns:1fr}}
 
 /* audience */
 .who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.who div{background:var(--paper);padding:24px;border:1px solid var(--line)}
+.who div{background:var(--bg2);padding:24px;border:1px solid var(--line);border-radius:20px}
+.who div:hover{border-color:rgba(255,190,130,.4)}
 @media(max-width:900px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.who{grid-template-columns:1fr}}
 
-/* author */
+/* author under a spotlight */
+.author{background:radial-gradient(ellipse 30% 70% at 22% 0%,rgba(255,190,130,.18),transparent 70%),var(--bg)}
 .author .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.photo{aspect-ratio:4/5;background:var(--paper);border:1.5px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--mute);font-size:15px;padding:24px}
-.fill{background:color-mix(in srgb,var(--rust) 14%,transparent);padding:0 4px}
+.photo{aspect-ratio:4/5;border-radius:24px;background:radial-gradient(circle at 50% 30%,#3a2a20,#15110f 70%);border:1.5px dashed #4a3b30;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:15px;padding:24px}
+.fill{background:rgba(226,100,63,.2);padding:0 4px}
 .stats{display:flex;flex-wrap:wrap;gap:32px;margin-top:24px}
-.stats b{display:block;font:400 40px/1 "Playfair Display",Georgia,serif;color:var(--rust)}
+.stats b{display:block;font:400 40px/1 "Playfair Display",Georgia,serif;color:var(--warm)}
 .stats span{font-size:15px;color:var(--mute)}
 .draft{font-size:14px;color:var(--mute);margin-top:20px}
 @media(max-width:820px){.author .wrap{grid-template-columns:1fr}.photo{max-width:320px}}
 
 /* offer */
-.offer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(24px,5vw,80px);align-items:start}
-.card{background:var(--paper);border:1px solid var(--line);padding:clamp(24px,3vw,40px)}
-.card .price{font-size:clamp(48px,6vw,64px)}
+.offer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(24px,5vw,80px);align-items:center}
+.card{position:relative;background:linear-gradient(180deg,#221915,#15110f);border:1px solid rgba(226,100,63,.5);border-radius:28px;padding:clamp(24px,3vw,40px);box-shadow:0 0 80px rgba(226,100,63,.22)}
+.card .price{font-size:clamp(50px,6vw,66px)}
 .card ul{list-style:none;padding:0;margin:24px 0}
 .card li{padding:10px 0 10px 28px;border-bottom:1px solid var(--line);position:relative}
 .card li::before{content:"";position:absolute;left:0;top:19px;width:14px;height:2px;background:var(--rust)}
 .card .btn{width:100%}
 .fine{font-size:14px;color:var(--mute);margin-top:14px}
-.license{margin-top:20px;font-size:15px;display:flex;gap:12px;align-items:flex-start}
+.license{margin-top:18px;font-size:15px;display:flex;gap:12px;align-items:flex-start;color:#e3d7c9}
 .license svg{flex:none}
 @media(max-width:900px){.offer .wrap{grid-template-columns:1fr}}
 
 /* faq */
+.faq{max-width:900px;border-top:1px solid var(--line)}
 details{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;position:relative;font-family:"Playfair Display",Georgia,serif;font-size:clamp(19px,2vw,23px)}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:4px;top:16px;font-size:28px;color:var(--rust)}
 details[open] summary::after{content:"–"}
 details p{padding-bottom:20px;max-width:46em;color:var(--mute)}
-.faq{max-width:900px;border-top:1px solid var(--line)}
 
-/* final + footer */
-.final{text-align:center}
-.final h2{font-size:clamp(40px,7vw,80px)}
-.final h2 em{color:var(--rust)}
+/* final */
+.final{text-align:center;overflow:hidden;background:radial-gradient(ellipse 50% 80% at 50% 100%,rgba(226,100,63,.3),transparent 70%),var(--bg)}
+.final h2{font-size:clamp(40px,7vw,84px)}
+.final h2 em{color:var(--rust);text-shadow:0 0 40px rgba(226,100,63,.5)}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
 footer nav{display:flex;flex-direction:column;gap:6px}
@@ -145,20 +161,19 @@ footer nav{display:flex;flex-direction:column;gap:6px}
 /* sticky mobile bar */
 .bar{display:none}
 @media(max-width:820px){
-.bar{display:flex;position:fixed;inset:auto 0 0 0;z-index:6;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--dark);color:#f1ece4;transform:translateY(110%);transition:transform .25s}
+.bar{display:flex;position:fixed;inset:auto 0 0 0;z-index:11;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(21,17,15,.95);border-top:1px solid rgba(226,100,63,.4);transform:translateY(110%);transition:transform .25s}
 .bar.on{transform:none}
 .bar b{font:400 22px/1 "Playfair Display",Georgia,serif}
-.bar small{display:block;font-size:13px;color:#a79e93}
-.bar .btn{min-height:44px;padding:10px 18px;font-size:15px}
+.bar small{display:block;font-size:13px;color:var(--mute)}
+.bar .btn{min-height:44px;padding:10px 20px;font-size:15px}
 body{padding-bottom:72px}}
-@media(prefers-reduced-motion:reduce){.bar{transition:none}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <span class="logo">TEXTURA</span>
+    <span class="logo"><span class="dot" aria-hidden="true"></span>TEXTURA</span>
     <nav aria-label="Разделы">
       <a href="#program">Программа</a>
       <a href="#result">Результат</a>
@@ -173,31 +188,57 @@ body{padding-bottom:72px}}
 <section class="band hero">
   <div class="wrap">
     <div>
-      <p class="mute">Онлайн-курс · старт 18 января · 4 недели</p>
+      <span class="onair"><span class="dot" aria-hidden="true"></span>Запись первого потока · старт 18 января</span>
       <h1>Текстура <em>диалога</em></h1>
       <p class="lead">Научитесь вести интервью, после которого гостя хочется дослушать, и отвечать так, чтобы слушали вас. В финале вы запишете своё интервью или выпуск подкаста и получите его личный разбор.</p>
       <div class="buy">
         <a class="btn pay" href="https://textura.getcourse.ru/pl/lite/widget/widget?id=1686396">Записаться на поток <span aria-hidden="true">→</span></a>
-        <div class="price">$249<small>≈ 20 600 ₽ · ≈ 645 ₾</small></div>
+        <div class="price">$249<small>≈ 20 600 ₽ · ≈ 645 ₾ · 4 недели</small></div>
       </div>
     </div>
     <div class="art" aria-hidden="true">
-      <svg viewBox="0 0 480 440">
+      <svg viewBox="0 0 460 500">
         <defs>
-          <radialGradient id="g1" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#f4b79c"/><stop offset=".55" stop-color="#d4573a"/><stop offset="1" stop-color="#7a2a18"/></radialGradient>
-          <radialGradient id="g2" cx="60%" cy="30%" r="85%"><stop offset="0" stop-color="#5a504a"/><stop offset=".6" stop-color="#211d1a"/><stop offset="1" stop-color="#0d0b0a"/></radialGradient>
+          <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd3a6" stop-opacity=".5"/><stop offset="1" stop-color="#ffd3a6" stop-opacity="0"/></linearGradient>
+          <linearGradient id="body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1c1714"/><stop offset=".45" stop-color="#4b3f37"/><stop offset=".6" stop-color="#2a221e"/><stop offset="1" stop-color="#110e0c"/></linearGradient>
+          <radialGradient id="mesh" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#ffcf9f"/><stop offset=".35" stop-color="#e2643f"/><stop offset="1" stop-color="#3a160c"/></radialGradient>
+          <radialGradient id="pool" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb680" stop-opacity=".35"/><stop offset="1" stop-color="#ffb680" stop-opacity="0"/></radialGradient>
+          <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 4h8M4 0v8" stroke="#2a110a" stroke-opacity=".45" stroke-width="1"/></pattern>
         </defs>
-        <ellipse cx="250" cy="408" rx="170" ry="16" fill="#151311" opacity=".14"/>
-        <circle cx="300" cy="200" r="150" fill="none" stroke="var(--line)" stroke-width="1.5"/>
-        <path d="M110 250c0-95 70-170 160-170 40 0 72 14 94 36-28-8-60-6-90 8-66 30-94 104-74 170-55-6-90-24-90-44z" fill="url(#g2)"/>
-        <path d="M370 170c0 105-80 205-190 210-30 2-58-6-80-20 30 4 62-4 90-20 70-40 98-118 74-184 60 0 106 6 106 14z" fill="url(#g1)"/>
-        <path d="M190 120c40-20 100-24 150 6" fill="none" stroke="#f6d3c2" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-        <text x="96" y="120" font-family="Manrope,sans-serif" font-size="14" fill="var(--mute)">спрашивать</text>
-        <text x="352" y="330" font-family="Manrope,sans-serif" font-size="14" fill="var(--mute)">отвечать</text>
+        <!-- spotlight -->
+        <path d="M250 0 120 470h280z" fill="url(#cone)"/>
+        <rect x="226" y="-6" width="48" height="20" rx="6" fill="#2a221e"/>
+        <ellipse cx="260" cy="470" rx="170" ry="26" fill="url(#pool)"/>
+        <!-- on air sign -->
+        <g transform="translate(26 60)">
+          <rect width="128" height="46" rx="10" fill="#1a1411" stroke="#e2643f" stroke-width="2"/>
+          <rect class="lamp" width="128" height="46" rx="10" fill="#e2643f" opacity=".18"/>
+          <text x="64" y="30" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="17" fill="#ff8a63" letter-spacing="2">В ЭФИРЕ</text>
+        </g>
+        <!-- boom arm -->
+        <path d="M440 150 370 236 250 302" fill="none" stroke="#3a302a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="370" cy="236" r="9" fill="#4b3f37"/>
+        <!-- microphone -->
+        <g transform="translate(200 120) rotate(-14)">
+          <rect x="-8" y="150" width="16" height="40" fill="#2a221e"/>
+          <rect x="-48" y="0" width="96" height="170" rx="48" fill="url(#body)"/>
+          <rect x="-40" y="8" width="80" height="104" rx="40" fill="url(#mesh)"/>
+          <rect x="-40" y="8" width="80" height="104" rx="40" fill="url(#grid)"/>
+          <rect x="-48" y="112" width="96" height="10" fill="#0e0b0a"/>
+          <path d="M-26 22c8-8 22-10 32-6" fill="none" stroke="#fff3e6" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <!-- sound waves from the mic -->
+        <g fill="none" stroke="#ffc993" stroke-linecap="round">
+          <path d="M296 250c18 22 18 50 0 72" stroke-opacity=".7" stroke-width="3"/>
+          <path d="M320 232c30 36 30 84 0 120" stroke-opacity=".45" stroke-width="3"/>
+          <path d="M344 214c42 50 42 120 0 160" stroke-opacity=".22" stroke-width="3"/>
+        </g>
       </svg>
     </div>
   </div>
 </section>
+
+<div class="wave" id="wave1" aria-hidden="true"></div>
 
 <div class="facts">
   <div><b>4</b><span>недели в Telegram</span></div>
@@ -218,23 +259,29 @@ body{padding-bottom:72px}}
   </div>
 </section>
 
-<section class="band dark">
+<section class="band" style="padding-top:0">
   <div class="wrap">
     <h2>Обе стороны микрофона в одном курсе</h2>
     <p class="mute lead" style="margin-bottom:32px">Обычно учат только спрашивать. Здесь вы осваиваете разговор целиком.</p>
     <div class="sides">
-      <div><h3>Спрашивать</h3><p class="mute">Готовиться к интервью, находить точные вопросы и слышать больше заготовленного сценария.</p></div>
-      <div><h3>Отвечать</h3><p class="mute">Формулировать мысли ясно, содержательно и живо, без заученных фраз.</p></div>
-      <div><h3>Создавать</h3><p class="mute">Пройти весь путь от идеи до записи собственного интервью или выпуска подкаста.</p></div>
+      <div>
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="#ffc993" stroke-width="1.5"/><path d="M17 17a5 5 0 1 1 7 4.6c-1.4.7-2 1.6-2 3.4M22 30v.5" fill="none" stroke="#ffc993" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <h3>Спрашивать</h3><p class="mute">Готовиться к интервью, находить точные вопросы и слышать больше заготовленного сценария.</p></div>
+      <div>
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="16" y="8" width="12" height="20" rx="6" fill="none" stroke="#e2643f" stroke-width="2"/><path d="M11 22a11 11 0 0 0 22 0M22 33v4" fill="none" stroke="#e2643f" stroke-width="2" stroke-linecap="round"/></svg>
+        <h3>Отвечать</h3><p class="mute">Формулировать мысли ясно, содержательно и живо, без заученных фраз.</p></div>
+      <div>
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="#ffc993" stroke-width="1.5"/><circle cx="22" cy="22" r="7" fill="#e2643f"/></svg>
+        <h3>Записать</h3><p class="mute">Пройти весь путь от идеи до записи собственного интервью или выпуска подкаста.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="program">
+<section class="band" id="program" style="padding-top:0">
   <div class="wrap">
-    <h2>Программа: четыре недели от смысла к уверенности в кадре</h2>
+    <h2>Программа — четыре выпуска</h2>
     <p class="lead mute" style="margin-bottom:32px">Каждый день — короткий урок в Telegram, 1–5 минут. Раз в неделю — живая встреча в группе, где базу сразу закрепляем на практике.</p>
-    <div class="weeks" id="weeks"></div>
+    <div class="list" id="weeks"></div>
   </div>
 </section>
 
@@ -268,7 +315,7 @@ body{padding-bottom:72px}}
 
 <section class="band author" id="author">
   <div class="wrap">
-    <div class="photo">Фото ведущей<br>вертикальное, 4:5</div>
+    <div class="photo">Фото ведущей<br>вертикальное, 4:5<br>лучше в тёплом свете</div>
     <div>
       <p class="mute">Ведёт курс</p>
       <h2>Полина Язвенко</h2>
@@ -284,14 +331,16 @@ body{padding-bottom:72px}}
   </div>
 </section>
 
-<section class="band dark offer" id="price">
+<div class="wave" id="wave2" aria-hidden="true"></div>
+
+<section class="band offer" id="price">
   <div class="wrap">
     <div>
       <h2>Начнём диалог?</h2>
       <p class="lead mute">Первый поток стартует 18 января. После оплаты вы получите приглашение в Telegram-канал курса и расписание встреч.</p>
       <p class="mute">Около $62 в неделю за ежедневные уроки, четыре живые встречи и личный разбор вашей записи.</p>
     </div>
-    <div class="card" style="color:var(--ink)">
+    <div class="card">
       <p class="mute" style="margin:0 0 8px">Стоимость участия</p>
       <div class="price">$249<small>≈ 20 600 ₽ · ≈ 645 ₾ по курсу на 14 декабря 2026</small></div>
       <ul>
@@ -304,7 +353,7 @@ body{padding-bottom:72px}}
       <a class="btn pay" href="https://textura.getcourse.ru/pl/lite/widget/widget?id=1686396">Записаться и оплатить <span aria-hidden="true">→</span></a>
       <p class="fine">Оплата на защищённой странице GetCourse. Условия возврата — в публичной оферте.</p>
       <div class="license">
-        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z" fill="none" stroke="var(--rust)" stroke-width="2"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="var(--rust)" stroke-width="2"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z" fill="none" stroke="#e2643f" stroke-width="2"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#e2643f" stroke-width="2"/></svg>
         <span>Образовательная лицензия № Л035-01286-27/02535311</span>
       </div>
     </div>
@@ -350,12 +399,13 @@ body{padding-bottom:72px}}
 <script>
 {
 const weeks=[
- ['Знакомство и цели','Разбираем самопрезентации участников, определяем цели и смыслы: что именно важно транслировать в ближайшее время.','Встреча и разбор участников'],
+ ['Знакомство и цели','Разбираем самопрезентации участников, определяем цели и смыслы: что именно важно транслировать в ближайшее время.','Встреча и разбор'],
  ['База интервью','Контакт с собеседником, логика живого разговора, точные вопросы и внимательное слушание.','Групповая встреча'],
- ['Подготовленное интервью','Выбираем тему и героя, исследуем собеседника, выстраиваем структуру вопросов. Записываете своё интервью.','Практическая встреча'],
- ['Ответы в кадре','Учимся отвечать ясно, содержательно и живо, когда внимание направлено на вас. Получаете разбор своей записи.','Практическая встреча']
+ ['Подготовленное интервью','Выбираем тему и героя, исследуем собеседника, выстраиваем структуру вопросов. Записываете своё интервью.','Практика'],
+ ['Ответы в кадре','Учимся отвечать ясно, содержательно и живо, когда внимание направлено на вас. Получаете разбор своей записи.','Практика']
 ];
-document.getElementById('weeks').innerHTML=weeks.map((w,i)=>`<div class="week"><div class="n">${i+1}<small>неделя</small></div><div><h3>${w[0]}</h3><p class="mute">${w[1]}</p></div><span class="tag">${w[2]}</span></div>`).join('');
+const tri='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg>';
+document.getElementById('weeks').innerHTML=weeks.map((w,i)=>`<div class="ep"><span class="play">${tri}</span><div><small>Неделя ${i+1}</small><h3>${w[0]}</h3><p>${w[1]}</p></div><span class="tag">${w[2]}</span></div>`).join('');
 
 const faqs=[
  ['Нужен ли опыт?','Нет. Курс подходит тем, кто начинает: короткие уроки и практика ведут от первого шага до записи. Если опыт есть, разбор записи покажет, что улучшить именно вам.'],
@@ -367,10 +417,17 @@ const faqs=[
 ];
 document.getElementById('faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
+for(const id of ['wave1','wave2']){
+  const el=document.getElementById(id);
+  el.innerHTML=Array.from({length:120},(_,i)=>{
+    const h=12+Math.abs(Math.sin(i*.37)*Math.cos(i*.11))*88;
+    return `<i style="height:${h.toFixed(0)}%;animation-delay:-${(i%17)*.11}s"></i>`;
+  }).join('');
+}
+
 const bar=document.getElementById('bar');
-const hero=document.querySelector('.hero');
 const io=new IntersectionObserver(e=>bar.classList.toggle('on',!e[0].isIntersecting));
-io.observe(hero);
+io.observe(document.querySelector('.hero'));
 }
 </script>
 </body>
