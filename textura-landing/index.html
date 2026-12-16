@@ -129,6 +129,20 @@ header .btn{min-height:44px;padding:10px 20px;font-size:15px}
 .draft{font-size:14px;color:var(--mute);margin-top:20px}
 @media(max-width:820px){.author .wrap{grid-template-columns:1fr}.photo{max-width:320px}}
 
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rev{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,3vw,32px)}
+.rev .win{font-family:"Playfair Display",Georgia,serif;font-size:clamp(22px,2.4vw,28px);line-height:1.15;color:var(--warm);margin-bottom:16px}
+.rev blockquote{margin:0 0 20px;font-size:16px;color:#e3d7c9;flex:1}
+.who2{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.who2 .ava{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;font-size:20px;color:#fff;background:radial-gradient(circle at 35% 30%,#f29a72,#a8391d)}
+.who2 b{display:block;font-weight:700}
+.who2 span{font-size:14px;color:var(--mute)}
+.watch{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 18px;border:1px solid rgba(226,100,63,.6);border-radius:30px;text-decoration:none;color:var(--ink);font-size:15px;align-self:flex-start}
+.watch:hover{background:rgba(226,100,63,.15)}
+@media(max-width:900px){.revs{grid-template-columns:1fr}}
+
 /* offer */
 .offer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(24px,5vw,80px);align-items:center}
 .card{position:relative;background:linear-gradient(180deg,#221915,#15110f);border:1px solid rgba(226,100,63,.5);border-radius:28px;padding:clamp(24px,3vw,40px);box-shadow:0 0 80px rgba(226,100,63,.22)}
@@ -179,6 +193,7 @@ body{padding-bottom:72px}}
       <a href="#program">Программа</a>
       <a href="#result">Результат</a>
       <a href="#author">Куратор</a>
+      <a href="#reviews">Отзывы</a>
       <a href="#price">Стоимость</a>
       <a href="#faq">Вопросы</a>
     </nav>
@@ -332,6 +347,14 @@ body{padding-bottom:72px}}
   </div>
 </section>
 
+<section class="band" id="reviews">
+  <div class="wrap">
+    <h2>Что говорят выпускницы</h2>
+    <p class="lead mute" style="margin-bottom:32px">Видеоотзывы участниц курса из Instagram TEXTURA talks.</p>
+    <div class="revs" id="revs"></div>
+  </div>
+</section>
+
 <div class="wave" id="wave2" aria-hidden="true"></div>
 
 <section class="band offer" id="price">
@@ -417,6 +440,16 @@ const faqs=[
  ['Будет ли документ?','Да, сертификат об окончании курса. Обучение ведётся по образовательной лицензии.']
 ];
 document.getElementById('faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+const revs=[
+ {n:'Наталья Перепелица',r:'ведёт подкасты о молодости без возраста',w:'Пришла «просто посмотреть». Через два года — пятый собственный подкаст',
+  q:'«Когда ты приходишь на курс к Полине Язвенко, жизнь меняется. И только в лучшую сторону».',u:'https://www.instagram.com/reel/DgIg8FQNdeS/'},
+ {n:'Анна Попова',r:'психолог',w:'За полгода после курса — больше десяти подкастов в профессиональных студиях',
+  q:'«Короткие уроки, ничего лишнего, всё по делу. С каждой практикой я говорила свободнее, увереннее и структурнее».',u:'https://www.instagram.com/reel/DgKqVaXtCHo/'},
+ {n:'Лея Лачинова',r:'выпускница курса',w:'Страх камеры ушёл, а мысль больше не теряется по дороге',
+  q:'«Моя речь очень сумбурная, но даже я научилась доносить мысль до собеседника и не терять суть разговора».',u:'https://www.instagram.com/reel/DgFOeQ7NJDs/'}
+];
+document.getElementById('revs').innerHTML=revs.map(v=>`<article class="rev"><div class="who2"><span class="ava">${v.n[0]}</span><div><b>${v.n}</b><span>${v.r}</span></div></div><p class="win">${v.w}</p><blockquote>${v.q}</blockquote><a class="watch" href="${v.u}" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3l10 6-10 6z" fill="#e2643f"/></svg>Смотреть видеоотзыв</a></article>`).join('');
 
 for(const id of ['wave1','wave2']){
   const el=document.getElementById(id);
