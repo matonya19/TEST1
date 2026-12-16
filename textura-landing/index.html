@@ -120,7 +120,8 @@ header .btn{min-height:44px;padding:10px 20px;font-size:15px}
 /* author under a spotlight */
 .author{background:radial-gradient(ellipse 30% 70% at 22% 0%,rgba(255,190,130,.18),transparent 70%),var(--bg)}
 .author .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.photo{aspect-ratio:4/5;border-radius:24px;background:radial-gradient(circle at 50% 30%,#3a2a20,#15110f 70%);border:1.5px dashed #4a3b30;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:15px;padding:24px}
+.photo{margin:0;border-radius:24px;overflow:hidden;border:1px solid rgba(226,100,63,.45);box-shadow:0 0 80px rgba(226,100,63,.25)}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
 .fill{background:rgba(226,100,63,.2);padding:0 4px}
 .stats{display:flex;flex-wrap:wrap;gap:32px;margin-top:24px}
 .stats b{display:block;font:400 40px/1 "Playfair Display",Georgia,serif;color:var(--warm)}
@@ -177,7 +178,7 @@ body{padding-bottom:72px}}
     <nav aria-label="Разделы">
       <a href="#program">Программа</a>
       <a href="#result">Результат</a>
-      <a href="#author">Автор</a>
+      <a href="#author">Куратор</a>
       <a href="#price">Стоимость</a>
       <a href="#faq">Вопросы</a>
     </nav>
@@ -315,11 +316,11 @@ body{padding-bottom:72px}}
 
 <section class="band author" id="author">
   <div class="wrap">
-    <div class="photo">Фото ведущей<br>вертикальное, 4:5<br>лучше в тёплом свете</div>
+    <figure class="photo"><img src="polina.jpg" width="720" height="1080" alt="Полина Язвенко у студийного микрофона" loading="lazy"></figure>
     <div>
-      <p class="mute">Ведёт курс</p>
+      <p class="mute">Куратор курса</p>
       <h2>Полина Язвенко</h2>
-      <p class="lead"><span class="fill">Кто вы и чем занимаетесь: журналист, ведущая, продюсер подкаста.</span> <span class="fill">Почему вы учите диалогу и что видите в разговорах, чего не видят другие.</span></p>
+      <p class="lead"><span class="fill">Кто Полина и чем занимается: журналист, ведущая, продюсер подкаста.</span> <span class="fill">Почему она учит диалогу и что видит в разговорах, чего не видят другие.</span></p>
       <p><span class="fill">2–3 известных героя или проекта, с которыми вы работали.</span></p>
       <div class="stats">
         <div><b>—</b><span>лет в профессии</span></div>
