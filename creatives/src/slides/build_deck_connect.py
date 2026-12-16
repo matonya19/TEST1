@@ -1,4 +1,4 @@
-"""Презентация TEXTURA Connect · Тбилиси 10.12 — пересборка батумской «Силы сообществ»:
+"""Презентация TEXTURA Connect · Тбилиси 16.12 — пересборка батумской «Силы сообществ»:
 синий цвет TBC вместо фиолетового, фоновый мотив TX вместо Co., «TEXTURA × Co.» вместо cospace.world,
 Co.Tbilisi на слайде «Будь на связи». После Лаши — презентация TBC (русская), в конце — Муратов и EventMates."""
 import json, pathlib, re, shutil
@@ -15,7 +15,7 @@ rep = [
     ("#1C1530", "#0E1A26"), ("#17121F", "#0C1620"),
     ('<div class="brand">{LOGO if brand else ""}<span>{"Batumi" if brand else ""}</span></div>',
      '<div class="brand">' + BRAND.replace("{LOGO}", '{LOGO if brand else ""}') + '</div>'),
-    ("Сила сообществ · 30.11", "TEXTURA Connect · 10.12"),
+    ("Сила сообществ · 30.11", "TEXTURA Connect · 16.12"),
     ('<div class="meta">cospace.world</div>', '<div class="meta">TEXTURA × Co.</div>'),
     ('font-size:720px">Co.</div>', 'font-size:720px">TX</div>'),
     ('font-size:430px">Co.</div>', 'font-size:430px">TX</div>'),
@@ -58,9 +58,28 @@ def ulyana(A):
 (ALL / "90-ulyana.html").write_text(ulyana(TBC))
 by_key["ulyana"] = "90-ulyana.html"
 
+
+# спикер 16.12 — Эдгар Геворгян (тексты с афиши «Как найти свою идею в блоге»)
+def edgar(A):
+    page, CO, qr_badge = ns["page"], ns["CO"], ns["qr_badge"]
+    return page(A, f"""
+<div class="ph" style="left:96px;top:176px;width:760px;height:800px"><img src="../img/edgar.jpg" style="object-position:50% 20%"></div>
+<div class="col" style="left:920px;right:96px;top:176px;height:800px;justify-content:space-between">
+<div><div class="kick">Спикер</div>
+<div class="h" style="font-size:124px;margin-top:22px">Эдгар<br><span style="color:{A}">Геворгян</span></div>
+<div style="margin-top:28px"><span class="pill f" style="font-size:26px;padding:14px 30px">Предприниматель · основатель студии растяжки Limber Life</span></div>
+<div style="margin-top:30px"><div style="font-size:84px;font-weight:900;letter-spacing:-.03em;color:{A};line-height:1">940K</div>
+<div class="txt" style="font-size:24px;margin-top:8px;color:rgba(255,255,255,.7)">подписчиков на YouTube</div></div></div>
+<div><div class="lbl" style="font-size:20px">Тема выступления</div>
+<div class="h" style="font-size:66px;line-height:1">Как найти свою идею в&nbsp;блоге</div>
+<div class="txt" style="font-size:30px;margin-top:16px">и не сдаться по пути</div></div></div>{qr_badge("qr_edgar_ig.png", "Instagram", 600, 640, 230)}""", CO)
+
+(ALL / "91-edgar.html").write_text(edgar(TBC))
+by_key["edgar"] = "91-edgar.html"
+
 # порядок как в присланной Google-презентации
 plan = (["@cover"] + ["00b-net", "pol-1", "pol-2", "tex-1", "00c-follow", "st-2", "lasha"]
-        + ["@tbc", "@tbc-lasha", "ulyana"] + ["fg-3", "em-1", "em-2"])
+        + ["@tbc", "@tbc-lasha", "edgar", "@edgar-pdf"] + ["fg-3", "em-1", "em-2"])
 order = []
 for k in plan:
     if k.startswith("@"):

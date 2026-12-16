@@ -18,6 +18,8 @@ for k in plan:
         sl += [(f'png/tbc/{t}.png', links.get(t), BOX(t)) for t in tbc[:-1]]
     elif k == '@tbc-lasha':
         sl.append((f'png/tbc/{tbc[-1]}.png', 'https://www.instagram.com/lashachkhenkeli37/', (1012, 520, 820, 440)))
+    elif k == '@edgar-pdf':
+        sl += [(f'png/edgar/p-{i:02d}.png', None, None) for i in range(1, 41)]
     else:
         sl.append((f'png/deck_connect/{k[:-5]}.png', None, None))
 imgs = [Image.open(C / p).convert('RGB') for p, _, _ in sl]
