@@ -17,10 +17,11 @@ const tick='<svg width=34 height=34 viewBox="0 0 34 34"><path d="M7 18 L14 25 L2
 const L=(n,x,y,r,z)=>`<img class=lt src=src/l${n}.png style="left:${x}px;top:${y}px;transform:rotate(${r}deg);z-index:${z}">`;
 const S={
 1:`<div class=dots></div><div class=logo><img src=src/logo.png></div>
-<div class=h style="top:230px">До Нового года осталось <span class=hl>совсем немного</span></div>
-<div class=p style="top:455px">Дети уже пишут письма Деду Морозу, а родители потихоньку превращаются в его помощников.</div>
-${L(1,60,700,-6,1)}${L(2,590,690,5,1)}${L(3,90,1090,4,2)}${L(4,560,1080,-4,2)}
-<img class=st src=src/tree.png style="width:330px;left:375px;top:1290px;z-index:5">`,
+<div class=h style="top:250px;font-size:84px;text-align:center">До Нового года осталось <span class=hl>совсем немного</span></div>
+<img class=st src=src/tree.png style="width:820px;left:130px;top:620px">
+<img class=st src=src/gift.png style="width:360px;left:40px;top:1060px;z-index:3">
+<img class=st src=src/star.png style="width:300px;right:40px;top:1040px;z-index:3">
+<div class=p style="top:1400px;text-align:center;font-size:48px;color:#14234a">Дети уже пишут письма Деду Морозу, а родители потихоньку превращаются <span class=hl>в его помощников</span></div>`,
 2:`<div class=dots></div><div class=logo><img src=src/logo.png></div>
 <div class=h style="top:250px;font-size:74px">Кажется, у Деда Мороза в этом году будут <span class=hl>непростые переговоры</span></div>
 `,
