@@ -21,7 +21,7 @@ const S={
 <img class=st src=src/tree.png style="width:820px;left:130px;top:620px">
 <img class=st src=src/gift.png style="width:360px;left:40px;top:1060px;z-index:3">
 <img class=st src=src/star.png style="width:300px;right:40px;top:1040px;z-index:3">
-<div class=p style="top:1400px;text-align:center;font-size:48px;color:#14234a">Дети уже пишут письма Деду Морозу, а родители потихоньку превращаются <span class=hl>в его помощников</span></div>`,
+<div class=p style="top:1400px;text-align:center;font-size:48px;color:#14234a">Дети уже пишут письма Деду Морозу, а родители потихоньку превращаются <span class=hl style="white-space:nowrap">в его помощников</span></div>`,
 2:`<div class=dots></div><div class=logo><img src=src/logo.png></div>
 <div class=h style="top:250px;font-size:74px">Кажется, у Деда Мороза в этом году будут <span class=hl>непростые переговоры</span></div>
 `,
