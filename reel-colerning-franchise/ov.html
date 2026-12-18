@@ -1,0 +1,81 @@
+<!doctype html><meta charset=utf-8><style>
+@import url("node_modules/@fontsource/manrope/cyrillic-800.css");@import url("node_modules/@fontsource/manrope/latin-800.css");@import url("node_modules/@fontsource/manrope/cyrillic-600.css");
+*{box-sizing:border-box;margin:0}html,body{background:transparent}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Manrope;font-weight:800;color:#14234a}
+#shade{position:absolute;left:0;right:0;top:700px;height:820px;background:linear-gradient(180deg,rgba(14,34,90,0),rgba(14,34,90,.5) 35%,rgba(14,34,90,.5) 65%,rgba(14,34,90,0));opacity:0}
+#top{position:absolute;left:60px;right:60px;top:236px;border-radius:40px;background:#2457c4;color:#fff;box-shadow:0 10px 0 #183d8f;padding:24px 40px;opacity:0;display:flex;align-items:center;gap:24px}
+#top .t{font-size:52px;line-height:1.06;letter-spacing:.3px}#top .s{font-size:32px;font-weight:600;color:#cfe0ff;margin-top:8px;min-height:40px}
+#top .s i{display:inline-block;width:3px;height:30px;background:#ffd23c;vertical-align:-5px;margin-left:3px}
+#top .b{width:140px;height:140px;border-radius:50%;background:#fff;overflow:hidden;flex:none;margin:-10px 0}#top .b img{width:140%;margin:-20% 0 0 -20%}
+.card{position:absolute;background:#fff;border-radius:34px;box-shadow:0 10px 0 #bcd0f6,0 18px 40px rgba(10,25,70,.3);opacity:0}
+.num{font-size:44px;color:#2457c4}
+.lbl{font-size:36px;line-height:1.1}
+.pill{position:absolute;border-radius:40px;background:#2457c4;color:#fff;box-shadow:0 8px 0 #183d8f;opacity:0;display:flex;align-items:center;justify-content:center}
+.bd{position:absolute;width:260px;height:260px;border-radius:50%;background:#fff;overflow:hidden;box-shadow:0 12px 0 #bcd0f6,0 20px 40px rgba(10,25,70,.3);opacity:0}.bd img{width:130%;margin:-15% 0 0 -15%}
+.row{position:absolute;left:60px;right:60px;height:82px;border-radius:30px;background:#fff;box-shadow:0 8px 0 #bcd0f6;display:flex;align-items:center;padding:0 30px;gap:22px;font-size:38px;opacity:0}
+.row .n{font-size:34px;color:#fff;background:#2457c4;border-radius:22px;padding:6px 14px;min-width:68px;text-align:center}
+.hl{background:#ffd23c;color:#10285c;border-radius:12px;padding:0 10px}
+</style>
+<div id=shade></div>
+<div id=top><div style="flex:1"><div class=t></div><div class=s></div></div><div class=b style="display:none"><img></div></div>
+<div id=lo></div>
+<script>
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);const pop=x=>x<0?0:x>1?1:ease(x)+Math.sin(x*3.14)*0.15;
+const typed=(s,t,a,cps=22)=>s.slice(0,Math.max(0,Math.min(s.length,Math.floor((t-a)*cps))));
+const TOP=[
+[0.3,3.6,'БИЗНЕС В НОВОЙ СТРАНЕ','Какой бизнес открыть?',1.6,null],
+[3.7,11.3,'ОТ ЛАГЕРЕЙ ДО КОЛЁРНИНГА','Образовательный проект',4.6,null],
+[11.4,15.8,'КОЛЁРНИНГ','пространство для старшеклассников',12.6,null],
+[19.5,24.1,'КУРАТОР','контролирует, как ребёнок проходит учёбу',21.4,null],
+[24.1,31.9,'КУРАТОР РЯДОМ','помогает в сложных моментах',24.6,null],
+[32.0,41.3,'СОЦИАЛИЗАЦИЯ','одно из важнейших мероприятий',33.2,null],
+[41.4,49.0,'ФРАНШИЗА','для вас, уважаемые предприниматели',43.0,null],
+[49.0,56.4,'ПРИЕЗЖАЙТЕ В БАТУМИ','покажем документы, структуры, оргполитики',50.4,'pin.png'],
+[56.5,61.5,'ПОРАБОТАЙТЕ ИЗНУТРИ','в наших колёрнингах и поймите, как всё работает',57.4,null]];
+const topEl=document.getElementById('top'),tt=topEl.querySelector('.t'),ts=topEl.querySelector('.s'),tb=topEl.querySelector('.b'),tbi=tb.querySelector('img');
+const lo=document.getElementById('lo');
+function el(cls,html,style){const d=document.createElement('div');d.className=cls;d.style.cssText=style||'';d.innerHTML=html||'';lo.appendChild(d);return d}
+// lower widgets
+const W=[];
+// steps 3.7-11.3
+[['01','ЛАГЕРЯ',6.6],['02','ШКОЛЫ',7.2],['03','КОЛЁРНИНГ',10.2]].forEach((s,i)=>{const d=el('card',`<div class=num></div><div class=lbl>${s[1]}</div>`,`left:${60+i*330}px;top:1130px;width:300px;height:200px;padding:26px 30px;display:flex;flex-direction:column;justify-content:space-between`);W.push({d,a:s[2],z:11.3,num:s[0],last:i==2})});
+// offline/online
+const o1=el('pill','ОФЛАЙН','left:60px;top:1160px;width:440px;height:150px;font-size:56px');const o2=el('pill','ОНЛАЙН','left:580px;top:1160px;width:440px;height:150px;font-size:56px');const op=el('pill','+','left:500px;top:1190px;width:80px;height:90px;font-size:60px;background:#ffd23c;color:#10285c;box-shadow:none');
+// curator bar
+const cb=el('card','<div style="font-size:34px;margin-bottom:14px">Учёба под контролем</div><div style="height:30px;border-radius:15px;background:#e3ebff;overflow:hidden"><div id=cbf style="height:100%;width:0;background:#2457c4;border-radius:15px"></div></div>','left:60px;top:1150px;width:960px;height:150px;padding:26px 34px');
+// help cards
+const h1=el('card','<div class=lbl style="font-size:42px">Помогает в сложных моментах</div>','left:60px;top:1150px;width:960px;height:130px;padding:34px 36px');
+const h2=el('card','<div style="display:flex;align-items:center;gap:20px;font-size:40px"><span style="background:#ffe1e1;color:#c53030;border-radius:16px;padding:6px 18px">затык</span><span style="color:#2457c4">→</span><span class=hl>живой преподаватель</span></div>','left:60px;top:1150px;width:960px;height:130px;padding:34px 36px');
+// socialization
+const S=[['ball.png','ФИЗКУЛЬТУРА',37.5],['proj.png','ПРОЕКТЫ',39.0],['heart.png','ВОЛОНТЕРСТВО',40.1]].map((s,i)=>{const x=60+i*330;const b=el('bd',`<img src=${s[0]}>`,`left:${x+20}px;top:1020px`);const l=el('pill',s[1],`left:${x}px;top:1300px;width:300px;height:80px;font-size:30px;padding:0`);return {b,l,a:s[2]}});
+// package list
+const PK=[['01','Описали все действия',46.4],['02','Подготовили обучение',47.7],['03','Финансовые документы',52.1],['04','Структуры',53.9],['05','Оргполитики',54.8]].map((p,i)=>{const d=el('row',`<span class=n></span><span>${p[1]}</span>`,`top:${925+i*92}px`);return {d,p}});
+const pkt=el('pill','ЧТО ВНУТРИ ФРАНШИЗЫ','left:60px;top:850px;width:520px;height:64px;font-size:28px');
+// end cta
+const ec=el('pill','Хотите так же? <span style="color:#ffd23c;margin-left:12px">Пишите нам</span>','left:60px;right:60px;top:1150px;height:130px;font-size:48px');
+const SH=document.getElementById('shade');
+function setT(t){
+ // shade
+ const sh=[[3.7,11.3],[15.8,19.4],[24.1,31.9],[36.8,41.3],[45.5,56.4],[56.5,61.5]].some(r=>t>=r[0]&&t<r[1]);SH.style.opacity=sh?1:0;
+ // top
+ let cur=TOP.find(r=>t>=r[0]&&t<r[1]);
+ if(!cur){topEl.style.opacity=0}else{
+  const k=pop((t-cur[0])/0.45);topEl.style.opacity=Math.min(1,k*2);topEl.style.transform=`translateY(${(1-Math.min(1,k))*-40}px)`;
+  tt.textContent=cur[2];ts.innerHTML=typed(cur[3],t,cur[4])+(t>=cur[4]&&(Math.floor(t*2)%2==0)?'<i></i>':'<i style="opacity:0"></i>');
+  if(cur[5]){tb.style.display='block';tbi.src=cur[5]}else tb.style.display='none';}
+ // steps
+ W.forEach(w=>{const on=t>=w.a-0.1&&t<w.z;const k=pop((t-w.a)/0.45);w.d.style.opacity=on?Math.min(1,k*2):0;w.d.style.transform=`scale(${on?k:0})`;
+  w.d.querySelector('.num').textContent=typed(w.num,t,w.a+0.05,10);
+  if(w.last){w.d.style.background=t>=w.a?'#ffd23c':'#fff'}});
+ const pp=(d,a,z)=>{const on=t>=a&&t<z;const k=pop((t-a)/0.4);d.style.opacity=on?Math.min(1,k*2):0;d.style.transform=`scale(${on?k:0})`};
+ pp(o1,16.1,19.4);pp(o2,17.5,19.4);pp(op,17.1,19.4);
+ pp(cb,21.6,24.1);document.getElementById('cbf').style.width=100*ease((t-22.3)/1.7)+'%';
+ const sl=(d,a,z)=>{const on=t>=a&&t<z;const k=ease((t-a)/0.45);d.style.opacity=on?k:0;d.style.transform=`translateX(${(1-k)*-200}px)`};
+ sl(h1,24.7,29.9);sl(h2,30.0,31.9);
+ S.forEach(s=>{pp(s.b,s.a,41.3);pp(s.l,s.a+0.1,41.3)});
+ pp(pkt,45.4,56.4);
+ PK.forEach(x=>{const on=t>=x.p[2]-0.2&&t<56.4;const k=ease((t-(x.p[2]-0.2))/0.4);x.d.style.opacity=on?k:0;x.d.style.transform=`translateX(${(1-k)*200}px)`;x.d.querySelector('.n').textContent=typed(x.p[0],t,x.p[2],10)});
+ pp(ec,58.4,61.5);
+}
+document.fonts.ready.then(()=>{window.ready=true});
+</script>
