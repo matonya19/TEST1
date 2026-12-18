@@ -1,0 +1,36 @@
+<!doctype html><meta charset=utf-8><style>
+@import url("node_modules/@fontsource/manrope/cyrillic-800.css");@import url("node_modules/@fontsource/manrope/latin-800.css");@import url("node_modules/@fontsource/manrope/cyrillic-600.css");
+@import url("node_modules/@fontsource/caveat/cyrillic-700.css");@import url("node_modules/@fontsource/caveat/latin-700.css");
+*{box-sizing:border-box;margin:0}html,body{background:transparent}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Manrope;font-weight:800;color:#14234a}
+#logo{position:absolute;top:96px;left:0;right:0;text-align:center}#logo img{height:56px;filter:drop-shadow(0 2px 6px rgba(255,255,255,.7))}
+#ttl{position:absolute;left:150px;right:150px;top:972px;height:100px;border-radius:52px;background:#2457c4;color:#fff;font-size:54px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 0 #183d8f;z-index:3}
+#card{position:absolute;left:70px;right:70px;top:1038px;height:520px;border-radius:44px;background:#fff;box-shadow:0 24px 60px rgba(10,20,50,.4);
+ background-image:linear-gradient(#e6edfb 2px,transparent 2px),linear-gradient(90deg,#e6edfb 2px,transparent 2px);background-size:46px 46px;background-position:18px 8px;overflow:hidden;text-align:center;padding-top:56px}
+#l1{font-family:Caveat;font-weight:700;font-size:78px;color:#14234a}
+#eq{font-family:Caveat;font-weight:700;font-size:112px;color:#2457c4;margin-top:10px;white-space:nowrap;display:inline-flex;gap:0}
+#eq span{display:inline-block;opacity:0}
+#bdg{position:absolute;left:0;right:0;bottom:34px;display:flex;justify-content:center}
+#bdg div{background:#eef3ff;color:#2457c4;font-size:46px;padding:12px 40px;border-radius:40px}
+#cta{position:absolute;left:0;right:0;bottom:34px;display:flex;justify-content:center;opacity:0}#cta div{background:#2457c4;color:#fff;font-size:44px;padding:12px 40px;border-radius:40px}
+#cta b{color:#ffd23c;margin-left:10px}
+</style>
+<div id=logo><img src=logo.png></div>
+<div id=ttl>СМОЖЕШЬ РЕШИТЬ?</div>
+<div id=card><div id=l1>Если ты гений, реши:</div><div id=eq></div><div id=bdg><div>Многие ошибаются</div></div><div id=cta><div>Пиши ответ <b>в комментариях!</b></div></div></div>
+
+<script>
+const TOK=['2','−','2','×','3','+','3','=','?'];
+const eq=document.getElementById('eq');TOK.forEach((t,i)=>{const s=document.createElement('span');s.textContent=(i>0&&i<8)?'\u00a0'+t+'\u00a0':(i==8?'\u00a0'+t:t);eq.appendChild(s)});
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);const pop=x=>x<0?0:x>1?1:ease(x)+Math.sin(x*3.14)*0.15;
+function setT(t){
+ const tt=document.getElementById('ttl');const a=pop((t-0.15)/0.5);tt.style.opacity=Math.min(1,a*2);tt.style.transform=`scale(${a})`;
+ const c=document.getElementById('card');const b=pop((t-0.45)/0.55);c.style.opacity=Math.min(1,b*2);c.style.transform=`translateY(${(1-Math.min(1,b))*80}px) scale(${.92+.08*Math.min(1,b)})`;
+ document.getElementById('l1').style.opacity=ease((t-0.9)/0.4);
+ [...eq.children].forEach((s,i)=>{const k=ease((t-(1.5+i*0.28))/0.28);s.style.opacity=k;s.style.transform=`translateY(${(1-k)*20}px) scale(${0.8+0.2*k})`});
+ const q=eq.children[8];if(t>3.9)q.style.transform=`scale(${1+0.12*Math.sin(t*6)})`;
+ const bd=document.getElementById('bdg');const bk=pop((t-4.3)/0.4)*(t>6.5?0:1);bd.style.opacity=Math.min(1,bk*2);bd.style.transform=`scale(${bk})`;
+ const cta=document.getElementById('cta');const ck=pop((t-6.6)/0.4);cta.style.opacity=Math.min(1,ck*2);cta.style.transform=`scale(${ck})`;
+}
+document.fonts.ready.then(()=>{window.ready=true});
+</script>
