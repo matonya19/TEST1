@@ -1,0 +1,73 @@
+<!doctype html><meta charset=utf-8><style>
+@import url("node_modules/@fontsource/oswald/cyrillic-700.css");@import url("node_modules/@fontsource/oswald/latin-700.css");@import url("node_modules/@fontsource/manrope/cyrillic-500.css");@import url("node_modules/@fontsource/manrope/latin-500.css");@import url("node_modules/@fontsource/manrope/cyrillic-600.css");@import url("node_modules/@fontsource/manrope/latin-600.css");
+*{box-sizing:border-box;margin:0}html,body{background:transparent}
+:root{--g:#e3bf74}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Manrope;color:#fff}
+#tsh{position:absolute;left:0;right:0;top:0;height:620px;background:linear-gradient(180deg,rgba(8,6,4,.7) 0%,rgba(8,6,4,.5) 45%,rgba(8,6,4,0));opacity:0}
+#bot{position:absolute;left:0;right:0;top:1300px;height:620px;background:linear-gradient(180deg,rgba(8,6,4,0),rgba(8,6,4,.55))}
+#tt{position:absolute;left:60px;right:60px;top:190px;text-align:center;font-family:Oswald;font-weight:700;line-height:1.0;text-transform:uppercase;opacity:0;filter:drop-shadow(0 4px 16px rgba(0,0,0,.6))}
+#tt div{white-space:nowrap;display:block}
+
+#w{position:absolute;left:30px;width:1020px;top:1090px;opacity:0}
+#chips{display:flex;gap:14px;justify-content:center;margin-top:18px;height:110px}
+.chip.gold{background:linear-gradient(160deg,#f0d594,#d3a84f);color:#1d1508;border-color:#f6e2ae}
+.chip{width:168px;height:110px;border-radius:26px;background:rgba(22,20,18,.88);border:1px solid rgba(227,191,116,.35);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:22px;line-height:1.15;padding:0 8px;opacity:0;color:#f4ead2;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#in{height:124px;border-radius:36px;background:rgba(22,20,18,.9);border:1px solid rgba(227,191,116,.35);display:flex;align-items:center;padding:0 22px;gap:18px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+#in .plus{font-size:46px;font-weight:500;color:#9a948a;width:34px;flex:none}
+#in .tag{font-size:28px;font-weight:600;color:var(--g);white-space:nowrap}
+#in .tx{font-size:44px;font-weight:500;color:#f4ead2;flex:1;white-space:nowrap;overflow:hidden}
+#in .tx i{display:inline-block;width:3px;height:40px;background:var(--g);vertical-align:-7px;margin-left:3px}
+#in .snd{width:70px;height:70px;border-radius:50%;background:var(--g);color:#1a1409;font-size:40px;font-weight:600;display:flex;align-items:center;justify-content:center}
+#glow{position:absolute;left:-300px;top:-300px;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(circle,rgba(227,191,116,.30),rgba(227,191,116,0) 65%);mix-blend-mode:screen}
+#pt{position:absolute;inset:0}
+.p{position:absolute;border-radius:50%;background:#f3d99a;box-shadow:0 0 12px 3px rgba(243,217,154,.55)}
+#tt .l1,#tt .l2{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:300% 100%}
+#sub{position:absolute;left:70px;right:70px;top:1500px;text-align:center;font-size:42px;font-weight:500;color:#fff;line-height:1.25;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+</style>
+<div id=glow></div><div id=pt></div><div id=tsh></div><div id=bot></div><div id=tt></div>
+<div id=w><div id=in><span class=plus>+</span><span class=tx></span><span class=snd>&uarr;</span></div><div id=chips></div></div>
+<div id=sub></div>
+<script>
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);const pop=x=>x<0?0:x>1?1:ease(x)+Math.sin(x*3.14)*0.12;
+const typed=(s,t,a,cps=20)=>s.slice(0,Math.max(0,Math.min(s.length,Math.floor((t-a)*cps))));
+const win=(t,a,z,f=0.3)=>Math.min(ease((t-a)/f),ease((z-t)/f));
+const SUBS=[[0.05, 1.4, "вы переехали в другую страну"], [1.5, 3.5, "и думаете, какой бизнес открыть"], [3.7, 5.7, "мы решили открыть образовательный проект"], [6.0, 7.1, "всё началось с лагерей"], [7.15, 7.8, "потом школы"], [7.85, 9.6, "и самое интересное"], [9.65, 10.1, "что сейчас у нас есть"], [10.1, 11.0, "колёрнинг"], [11.4, 12.9, "это пространство для детей"], [12.95, 14.9, "которые учатся в старших классах"], [15.4, 16.7, "они обучаются офлайн"], [16.8, 18.6, "и при этом онлайн"], [19.0, 20.2, "это пространство"], [20.25, 21.2, "где есть куратор"], [21.25, 23.6, "который контролирует, как ребёнок проходит учёбу"], [24.0, 25.6, "помогает в сложных моментах"], [26.0, 28.1, "а если затык в предмете"], [28.15, 31.4, "соединяет с живым преподавателем"], [32.0, 33.2, "социализация это одно"], [33.25, 36.0, "из важнейших мероприятий"], [36.05, 37.2, "в наших колёрнингах"], [37.4, 38.4, "это физкультура"], [38.5, 39.9, "различные проекты"], [40.0, 41.2, "волонтёрство"], [41.4, 43.5, "мы приготовили франшизу для вас"], [43.55, 45.3, "уважаемые предприниматели"], [45.6, 46.9, "мы описали все действия"], [46.95, 48.6, "подготовили обучение"], [49.0, 50.6, "вы можете приехать к нам в батуми"], [50.75, 52.0, "мы покажем вам"], [52.05, 53.4, "финансовые документы"], [53.45, 54.4, "все структуры"], [54.45, 55.6, "все оргполитики"], [55.7, 57.9, "и вы сможете поработать"], [58.0, 59.4, "в наших колёрнингах"], [59.45, 61.3, "и понять изнутри, как всё работает"]];
+// titles: a,z,line1,line2
+const T=[[0.3,3.5,'ПЕРЕЕХАЛИ','В ДРУГУЮ СТРАНУ?'],[3.7,11.3,'ОТ ЛАГЕРЕЙ','ДО КОЛЁРНИНГА'],[11.4,15.8,'КОЛЁРНИНГ','ДЛЯ СТАРШЕКЛАССНИКОВ'],[15.8,19.0,'ОФЛАЙН','И ОНЛАЙН'],[19.4,24.0,'У КАЖДОГО','ЕСТЬ КУРАТОР'],[24.1,31.9,'КУРАТОР','РЯДОМ'],[32.0,41.3,'СОЦИАЛИЗАЦИЯ','В КОЛЁРНИНГЕ'],[41.4,49.0,'ФРАНШИЗА','ДЛЯ ПРЕДПРИНИМАТЕЛЕЙ'],[49.0,56.4,'ПРИЕЗЖАЙТЕ','В БАТУМИ'],[56.5,61.4,'ПОРАБОТАЙТЕ','ИЗНУТРИ']];
+// widget: a,z,tag,[ [time,text] ], chips [[time,label]]
+const Wd=[[1.6,3.5,'Бизнес',[[1.7,'какой бизнес открыть?']],[]],
+[6.2,11.3,'Колёрнинг',[[6.6,'лагеря'],[7.2,'лагеря → школы'],[10.2,'лагеря → школы → колёрнинг']],[]],
+[16.0,19.0,'Формат',[[16.1,'/офлайн'],[17.5,'/офлайн + /онлайн']],[]],
+[21.6,24.0,'Куратор',[[21.8,'/контроль учёбы']],[]],
+[24.7,31.9,'Куратор',[[24.8,'/помощь в сложных моментах'],[27.6,'затык в предмете'],[30.0,'затык в предмете → живой преподаватель']],[]],
+[37.2,41.2,'Колёрнинг',[[37.4,'/физкультура'],[38.9,'/проекты'],[40.0,'/волонтёрство']],[]],
+[45.4,56.4,'Франшиза',[[45.6,'/франшиза'],[53.9,'/франшиза  📎 5 разделов'.replace(' 📎','')]],[[45.7,'Описали все действия'],[47.1,'Подготовили обучение'],[52.1,'Финансовые документы'],[53.6,'Структуры'],[54.8,'Оргполитики']]],
+[58.4,61.4,'Колёрнинг',[[58.5,'Хотите так же? /пишите-нам']],[]]];
+const tt=document.getElementById('tt'),tsh=document.getElementById('tsh'),W=document.getElementById('w'),ch=document.getElementById('chips'),tx=document.querySelector('#in .tx'),sub=document.getElementById('sub');
+const chipEls={};Wd.forEach((w,wi)=>w[4].forEach((c,ci)=>{const d=document.createElement('div');d.className='chip'+(ci%2?' gold':'');d.textContent=c[1];d.style.display='none';ch.appendChild(d);chipEls[wi+'_'+ci]=d}));
+
+const PS=[];const pt=document.getElementById('pt');const rnd=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
+for(let i=0;i<46;i++){const d=document.createElement('div');d.className='p';const sz=3+rnd(i,1)*7;d.style.width=d.style.height=sz+'px';pt.appendChild(d);PS.push({d,x:rnd(i,2)*1080,y:rnd(i,3)*1920,v:18+rnd(i,4)*40,sw:20+rnd(i,5)*50,ph:rnd(i,6)*6.28,o:0.25+rnd(i,7)*0.55,per:2.5+rnd(i,8)*3})}
+const glow=document.getElementById('glow');
+function setT(t){
+ PS.forEach(p=>{const y=((p.y-p.v*t)%2100+2100)%2100-90;p.d.style.transform=`translate(${p.x+Math.sin(t*0.7+p.ph)*p.sw}px,${y}px)`;p.d.style.opacity=p.o*(0.5+0.5*Math.sin(t*6.28/p.per+p.ph))});
+ glow.style.opacity=0.55+0.25*Math.sin(t*0.9);glow.style.transform=`translate(${Math.sin(t*0.4)*90}px,${Math.cos(t*0.35)*70}px)`;
+
+ const ct=T.find(r=>t>=r[0]&&t<r[1]);
+ if(!ct){tt.style.opacity=0;tsh.style.opacity=0}else{const k=win(t,ct[0],ct[1],0.25);tt.style.opacity=Math.min(1,k*1.5);tsh.style.opacity=k;
+  tt.innerHTML='<div class=l1>'+ct[2]+'</div><div class=l2>'+ct[3]+'</div>';const sp=Math.max(0,Math.min(1,(t-ct[0]-0.2)/1.1));const bp=(1-sp)*100+'%';const L1=tt.querySelector('.l1'),L2=tt.querySelector('.l2');L1.style.backgroundImage='linear-gradient(100deg,#fff 0%,#fff 38%,#fff3cf 48%,#e3bf74 52%,#fff 62%,#fff 100%)';L2.style.backgroundImage='linear-gradient(100deg,#e3bf74 0%,#e3bf74 38%,#fffbe8 49%,#f4d58a 53%,#e3bf74 63%,#e3bf74 100%)';L1.style.backgroundPosition=L2.style.backgroundPosition=bp+' 0';
+  const fs=Math.min(150,940/Math.max(ct[2].length,ct[3].length)/0.58);
+  tt.style.fontSize=fs+'px';tt.style.transform=`scale(${0.9+0.1*pop((t-ct[0])/0.4)}) translateY(${(1-k)*-20}px)`}
+ const wi=Wd.findIndex(r=>t>=r[0]&&t<r[1]);
+ if(wi<0){W.style.opacity=0}else{const w=Wd[wi];const k=win(t,w[0],w[1],0.3);W.style.opacity=Math.min(1,k*1.5);W.style.transform=`translateY(${(1-k)*40}px)`;
+  
+  w[4].forEach((c,ci)=>{const d=chipEls[wi+'_'+ci];const on=t>=c[0];d.style.display=on?'flex':'none';d.style.opacity=on?Math.min(1,ease((t-c[0])/0.3)):0;d.style.transform=`scale(${on?0.8+0.2*pop((t-c[0])/0.4):1})`});
+  Object.keys(chipEls).forEach(k=>{if(!k.startsWith(wi+'_'))chipEls[k].style.display='none'});
+  const ml=Math.max(...w[3].map(l=>l[1].length));tx.style.fontSize=Math.min(46,830/(ml*0.54))+'px';let line=null;for(const l of w[3])if(t>=l[0])line=l;
+  if(line){const full=line[1];const prev=w[3][w[3].indexOf(line)-1];let base='';
+   if(prev&&full.indexOf(prev[1])==0)base=prev[1];
+   const typedPart=typed(full.slice(base.length),t,line[0],22);tx.innerHTML=base+typedPart+(Math.floor(t*2)%2==0?'<i></i>':'<i style="opacity:0"></i>')}else tx.innerHTML='<i></i>'}
+ const s=SUBS.find(r=>t>=r[0]&&t<r[1]);if(s){sub.style.opacity=Math.min(1,(t-s[0])/0.1);sub.textContent=s[2]}else sub.style.opacity=0;
+}
+Promise.all(['500 40px Manrope','600 26px Manrope','700 100px Oswald'].map(f=>document.fonts.load(f,'аАяЯ abc /→'))).then(()=>new Promise(r=>setTimeout(r,1200))).then(()=>Promise.all(['500 40px Manrope','600 26px Manrope'].map(f=>document.fonts.load(f,'аАяЯ abc')))).then(()=>{window.ready=true});
+</script>
