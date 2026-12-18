@@ -1,0 +1,57 @@
+<!doctype html><meta charset=utf-8><style>
+@import url("node_modules/@fontsource/manrope/cyrillic-800.css");@import url("node_modules/@fontsource/manrope/latin-800.css");@import url("node_modules/@fontsource/manrope/cyrillic-600.css");@import url("node_modules/@fontsource/manrope/latin-600.css");@import url("node_modules/@fontsource/manrope/cyrillic-500.css");@import url("node_modules/@fontsource/manrope/latin-500.css");
+*{box-sizing:border-box;margin:0}html,body{background:transparent}
+:root{--g:#e3bf74;--c:#f1e2c0}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Manrope;font-weight:800;color:var(--g);text-shadow:0 2px 16px rgba(0,0,0,.6)}
+#bot{position:absolute;left:0;right:0;top:1300px;height:620px;background:linear-gradient(180deg,rgba(8,6,4,0),rgba(8,6,4,.55))}
+#shade{position:absolute;left:0;right:0;top:620px;height:760px;background:linear-gradient(180deg,rgba(8,6,4,0),rgba(8,6,4,.55) 30%,rgba(8,6,4,.55) 70%,rgba(8,6,4,0));opacity:0}
+#sub{position:absolute;left:70px;right:70px;top:1500px;text-align:center;font-size:42px;font-weight:500;color:#fff;letter-spacing:.5px;line-height:1.25;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.C{position:absolute;left:0;right:0;text-align:center;opacity:0}
+#title{top:890px;font-size:54px;letter-spacing:5px;text-shadow:0 2px 20px rgba(0,0,0,.8);color:var(--g)}
+.num{font-size:80px;font-weight:600;color:transparent;-webkit-text-stroke:2px var(--g);text-shadow:none;line-height:1}
+.lbl{font-size:34px;letter-spacing:5px;color:var(--c);margin-top:14px}
+.col{position:absolute;top:1090px;width:300px;text-align:center;opacity:0}
+.big{font-size:56px;letter-spacing:9px;color:var(--g)}
+.row{position:absolute;left:0;right:0;text-align:center;font-size:42px;color:var(--c);opacity:0;letter-spacing:1px}
+.row .n{color:var(--g);font-weight:600;margin-right:22px;letter-spacing:3px}
+</style>
+<div id=bot></div><div id=shade></div>
+<div class=C id=title></div>
+<div id=lo></div>
+<div id=sub></div>
+<script>
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);const pop=x=>x<0?0:x>1?1:ease(x)+Math.sin(x*3.14)*0.15;
+const typed=(s,t,a,cps=22)=>s.slice(0,Math.max(0,Math.min(s.length,Math.floor((t-a)*cps))));
+const SUBS=[[0.05, 1.4, "Вы переехали в другую страну"], [1.5, 3.5, "и думаете, какой бизнес открыть?"], [3.7, 5.7, "Мы решили открыть образовательный проект"], [6.0, 7.1, "Всё началось с лагерей,"], [7.15, 7.8, "потом школы,"], [7.85, 9.6, "и самое интересное,"], [9.65, 10.1, "что сейчас у нас есть —"], [10.1, 11.0, "колёрнинг"], [11.4, 12.9, "Это пространство для детей,"], [12.95, 14.9, "которые учатся в старших классах"], [15.4, 16.7, "Они обучаются офлайн,"], [16.8, 18.6, "и при этом — онлайн"], [19.0, 20.2, "Это пространство,"], [20.25, 21.2, "где есть куратор,"], [21.25, 23.6, "который контролирует, как ребёнок проходит учёбу,"], [24.0, 25.6, "помогает в сложных моментах,"], [26.0, 28.1, "а если затык в предмете —"], [28.15, 31.4, "соединяет с живым преподавателем"], [32.0, 33.2, "Социализация — это одно"], [33.25, 36.0, "из важнейших мероприятий"], [36.05, 37.2, "в наших колёрнингах"], [37.4, 38.4, "Это физкультура,"], [38.5, 39.9, "различные проекты,"], [40.0, 41.2, "волонтёрство"], [41.4, 43.5, "Мы приготовили франшизу для вас,"], [43.55, 45.3, "уважаемые предприниматели"], [45.6, 46.9, "Мы описали все действия,"], [46.95, 48.6, "подготовили обучение"], [49.0, 50.6, "Вы можете приехать к нам в Батуми"], [50.75, 52.0, "Мы покажем вам"], [52.05, 53.4, "финансовые документы,"], [53.45, 54.4, "все структуры,"], [54.45, 55.6, "все оргполитики"], [55.7, 57.9, "И вы сможете поработать"], [58.0, 59.4, "в наших колёрнингах"], [59.45, 61.3, "и понять изнутри, как всё работает"]];
+const TOP=[[0.3,3.4,'БИЗНЕС В НОВОЙ СТРАНЕ'],[3.9,6.4,'ОТ ЛАГЕРЕЙ ДО КОЛЁРНИНГА'],[11.4,14.4,'КОЛЁРНИНГ'],[19.4,22.4,'КУРАТОР'],[24.2,27.2,'КУРАТОР РЯДОМ'],[32.0,35.0,'СОЦИАЛИЗАЦИЯ'],[41.4,44.4,'ФРАНШИЗА'],[49.0,51.5,'ПРИЕЗЖАЙТЕ В БАТУМИ'],[56.5,59.5,'ПОРАБОТАЙТЕ ИЗНУТРИ']];
+const titleEl=document.getElementById('title'),subEl=document.getElementById('sub'),lo=document.getElementById('lo'),SH=document.getElementById('shade');
+function el(cls,html,style){const d=document.createElement('div');d.className=cls;d.style.cssText=style||'';d.innerHTML=html||'';lo.appendChild(d);return d}
+const win=(t,a,z,f=0.35)=>Math.min(ease((t-a)/f),ease((z-t)/f));
+// steps 6.6 / 7.2 / 10.2
+const ST=[['01','ЛАГЕРЯ',6.6],['02','ШКОЛЫ',7.2],['03','КОЛЁРНИНГ',10.2]].map((s,i)=>({d:el('col',`<div class=num></div><div class=lbl>${s[1]}</div>`,`left:${90+i*300}px`),s}));
+const OF=el('C big','ОФЛАЙН','top:1110px;left:0;right:540px;text-align:right;padding-right:40px');
+const PL=el('C big','+','top:1110px;left:500px;right:500px');
+const ON=el('C big','ОНЛАЙН','top:1110px;left:540px;right:0;text-align:left;padding-left:40px');
+const CT=el('C big','УЧЁБА ПОД КОНТРОЛЕМ','top:1110px;font-size:46px;letter-spacing:6px');
+const H1=el('C big','ПОМОГАЕТ В СЛОЖНЫХ МОМЕНТАХ','top:1110px;font-size:40px;letter-spacing:5px');
+const H2=el('C big','<span style="color:var(--c);font-weight:600">затык</span> &rarr; живой преподаватель','top:1110px;font-size:42px;letter-spacing:2px');
+const SO=[['ФИЗКУЛЬТУРА',37.4],['ПРОЕКТЫ',38.9],['ВОЛОНТЁРСТВО',40.0]].map((s,i)=>({d:el('C big',s[0],`top:${1020+i*84}px;font-size:54px`),a:s[1]}));
+const PT=el('C big','ЧТО ВНУТРИ ФРАНШИЗЫ','top:930px;font-size:30px;letter-spacing:9px');
+const PK=[['01','Описали все действия',45.6],['02','Подготовили обучение',47.0],['03','Финансовые документы',52.0],['04','Структуры',53.5],['05','Оргполитики',54.6]].map((p,i)=>({d:el('row',`<span class=n></span><span>${p[1]}</span>`,`top:${1000+i*72}px`),p}));
+const EC=el('C big','Хотите так же? <span style="color:var(--c)">Пишите нам</span>','top:1110px;font-size:50px;letter-spacing:3px');
+function setT(t){
+ SH.style.opacity=Math.max(0,...[[3.7,11.3],[15.8,19.4],[24.1,31.9],[36.8,41.3],[45.2,56.4],[56.5,61.5]].concat(TOP).map(r=>win(t,r[0],r[1],0.5)));
+ const cur=TOP.find(r=>t>=r[0]&&t<r[1]);
+ if(!cur)titleEl.style.opacity=0;else{const k=win(t,cur[0],cur[1],0.4);titleEl.style.opacity=k;titleEl.textContent=typed(cur[2],t,cur[0]+0.1,26);titleEl.style.transform=`translateY(${(1-k)*14}px)`}
+ ST.forEach(w=>{const k=win(t,w.s[2],11.3);w.d.style.opacity=k;w.d.style.transform=`translateY(${(1-k)*30}px)`;w.d.querySelector('.num').textContent=typed(w.s[0],t,w.s[2]+0.05,10);w.d.querySelector('.lbl').style.color=(w.s[2]==10.2&&t>=10.2)?'var(--g)':'var(--c)'});
+ const up=(d,a,z)=>{const k=win(t,a,z);d.style.opacity=k;d.style.transform=`translateY(${(1-k)*30}px)`};
+ up(OF,16.1,19.4);up(PL,17.0,19.4);up(ON,17.5,19.4);
+ up(CT,21.6,24.0);up(H1,24.7,29.9);up(H2,30.0,31.9);
+ SO.forEach(s=>up(s.d,s.a,41.2));
+ up(PT,45.2,56.4);
+ PK.forEach(x=>{const k=win(t,x.p[2]-0.2,56.4,0.4);x.d.style.opacity=k;x.d.style.transform=`translateY(${(1-k)*24}px)`;x.d.querySelector('.n').textContent=x.p[0]});
+ up(EC,58.4,61.4);
+ const s=SUBS.find(r=>t>=r[0]&&t<r[1]);if(s){subEl.style.opacity=Math.min(1,(t-s[0])/0.12);subEl.textContent=s[2]}else subEl.style.opacity=0;
+}
+document.fonts.ready.then(()=>{window.ready=true});
+</script>
