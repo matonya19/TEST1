@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8><style>
+@import url("node_modules/@fontsource/oswald/cyrillic-700.css");@import url("node_modules/@fontsource/oswald/latin-700.css");@import url("node_modules/@fontsource/manrope/cyrillic-600.css");@import url("node_modules/@fontsource/manrope/latin-600.css");
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;position:relative;overflow:hidden;background:#000 url(cover_bg.png);font-family:Oswald;font-weight:700;text-transform:uppercase;text-align:center}
+.sh1{position:absolute;left:0;right:0;top:0;height:820px;background:linear-gradient(180deg,rgba(8,6,4,.78),rgba(8,6,4,.45) 55%,rgba(8,6,4,0))}
+.sh2{position:absolute;left:0;right:0;top:1040px;height:880px;background:linear-gradient(180deg,rgba(8,6,4,0),rgba(8,6,4,.78) 40%,rgba(8,6,4,.85))}
+.glow{position:absolute;left:-250px;top:-250px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(circle,rgba(227,191,116,.32),rgba(227,191,116,0) 65%);mix-blend-mode:screen}
+.t1{position:absolute;left:40px;right:40px;top:250px;font-size:106px;line-height:1.0;color:#fff;filter:drop-shadow(0 4px 16px rgba(0,0,0,.6))}
+.t2{position:absolute;left:40px;right:40px;top:1200px;font-size:150px;line-height:.98;filter:drop-shadow(0 6px 20px rgba(0,0,0,.65))}
+.t2 b{display:block;font-weight:700;background:linear-gradient(100deg,#e3bf74 0%,#e3bf74 40%,#fffbe8 50%,#f4d58a 56%,#e3bf74 66%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.t2 b.w{background:none;-webkit-text-fill-color:#fff;color:#fff}
+.sub{position:absolute;left:0;right:0;top:1030px;font-family:Manrope;font-weight:600;font-size:38px;letter-spacing:10px;color:#e3bf74;opacity:.0}
+.p{position:absolute;border-radius:50%;background:#f3d99a;box-shadow:0 0 12px 3px rgba(243,217,154,.55)}
+</style>
+<div class=sh1></div><div class=sh2></div><div class=glow></div>
+<div class=t1>Переехали<br><span style="color:#e3bf74">в другую страну?</span></div>
+<div class=t2><b class=w>Какой бизнес</b><b>открыть?</b></div>
+<script>
+const r=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
+for(let i=0;i<40;i++){const d=document.createElement('div');d.className='p';const s=3+r(i,1)*7;d.style.cssText=`width:${s}px;height:${s}px;left:${r(i,2)*1080}px;top:${r(i,3)*1920}px;opacity:${.25+r(i,4)*.5}`;document.body.appendChild(d)}
+Promise.all(['700 100px Oswald'].map(f=>document.fonts.load(f,'аАя'))).then(()=>new Promise(r=>setTimeout(r,1200))).then(()=>window.ready=true);
+</script>
