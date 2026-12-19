@@ -12,7 +12,7 @@
 ## Где всё хранится
 - Страница согласования (artifact): slug `8dfd5603-fcc4-4793-b3d0-70fef1973fa9`, https://claude.ai/artifact/JXwdRUAspYsu3hZduNdaxY
 - База страницы (tools db_list / db_write / db_get, artifacts MCP):
-  - `posts/{id}` — channel (telegram|instagram), rubric, title, text, format, visual, why, date (YYYY-MM-DD, по Москве), time (HH:MM МСК), status (proposed|revise|approved|rejected|publishing|published), threads (короткая версия для Threads), note (что переделать), sources [{title,url}], image (/_blob/… для страницы), imageAlt, imageSrc (публичный https-URL картинки для Telegram), publishedUrl, messageIds, error, createdAt, updatedAt.
+  - `posts/{id}` — channel (telegram|instagram), rubric, title, text, format, visual, why, date (YYYY-MM-DD, по Москве), time (HH:MM МСК), status (proposed|revise|approved|rejected|publishing|published), threads (короткая версия для Threads), note (что переделать), sources [{title,url}], image (/_blob/… для страницы), imageAlt, imageSrc (публичный https-URL или file_id Telegram — для бота), publishedUrl, messageIds, error, createdAt, updatedAt.
   - `news/{id}` — kind (news|deadline|olympiad), title, summary, who, action, date, deadline, url, source.
   - `config/brief` — этот текст.
 - Id постов: `w{номер недели ISO}-{tg|ig}-{слаг}`.
@@ -22,7 +22,8 @@
 - Telegram-бот «Школьный дежурный» @shkola_dezhurny_bot, аккаунт Composio `telegram_adolph-copied`.
 - Канал: @shkola_world (id -1001767463627), «Российская онлайн школа - SHKOLA».
 - Instagram @rep.shkola: аккаунт Composio `instagram_cinel-lenard` (только чтение для анализа; НЕ публиковать).
-- Картинки: Recraft (`RECRAFT_MCP_GENERATE_IMAGE`, model recraftv4_1_raster), фотореалистичный стиль (владелец отказался от иллюстраций). 4:3 для Telegram, 4:5 для Instagram. Без текста на картинке. Если кончились кредиты — пост без картинки, в visual написать, что нужно.
+- Картинки: Gemini через Composio (`GEMINI_GENERATE_IMAGE`, работает без подключения, ~5 центов за картинку, только 1:1, image_size 1K). Фотореалистичный стиль (владелец отказался от иллюстраций), без текста на картинке, лица детей не крупно. Recraft больше не используется (нет кредитов). Скачать s3url сразу (ссылка живёт 1 час), посмотреть глазами, загрузить на страницу (upload_asset → image = /_blob/…).
+- Ссылка для бота (imageSrc): отправить фото владельцу в личный чат с ботом (TELEGRAM_SEND_PHOTO, chat_id из TELEGRAM_GET_UPDATES, тип private) с подписью «Картинка к посту: <title>», взять из ответа file_id самого большого размера и записать в imageSrc. Если личного чата нет — imageSrc не заполнять и сказать об этом в отчёте.
 - Поиск новостей: Serper (`SERPER_SEARCH_NEWS`, `SERPER_SEARCH_WEB`, `SERPER_SCRAPE_WEBPAGE`), country_code ru, language_code ru.
 
 ## Каналы и рубрики
