@@ -1,0 +1,55 @@
+<!doctype html><meta charset=utf-8><style>
+@import url("node_modules/@fontsource/manrope/cyrillic-800.css");@import url("node_modules/@fontsource/manrope/latin-800.css");@import url("node_modules/@fontsource/manrope/cyrillic-600.css");@import url("node_modules/@fontsource/manrope/latin-600.css");
+*{box-sizing:border-box;margin:0}html,body{background:transparent}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Manrope;font-weight:800;color:#fff}
+#win{position:absolute;left:60px;top:610px;width:960px;height:800px;border-radius:56px;border:10px solid #fff;box-shadow:0 0 0 2400px #2a62d0}
+#dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 3px,transparent 3px);background-size:54px 54px;-webkit-mask:linear-gradient(#000,#000);}
+#logo{position:absolute;top:96px;left:0;right:0;text-align:center}#logo img{height:62px}
+#chip{position:absolute;top:196px;left:60px;right:60px;height:84px;border-radius:42px;background:#fff;color:#1b2a4e;font-size:40px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 0 #bcd0f6;white-space:nowrap}
+#chip b{color:#2457c4;margin-left:12px}
+.tile{position:absolute;top:300px;height:270px;border-radius:44px;background:#fff;color:#1b2a4e;box-shadow:0 12px 0 #bcd0f6;display:flex;align-items:center;padding:0 26px;gap:22px;opacity:0}
+.tile .ic{width:160px;height:160px;border-radius:50%;background:#eef3ff;overflow:hidden;flex:none}.tile .ic img{width:130%;margin:-12% 0 0 -15%}
+.tile .k{font-size:26px;color:#6b7fae;font-weight:600}.tile .v{font-size:40px;line-height:1.05;color:#2457c4}.tile .s{font-size:26px;font-weight:600;color:#6b7fae;margin-top:6px;line-height:1.15}
+.tile.three{flex-direction:column;justify-content:center;gap:10px;text-align:center;padding:0 10px}.tile.three .ic{width:140px;height:140px}.tile.three .v{font-size:36px}
+.tile.wide{padding:0 44px;justify-content:center;gap:34px}
+#sub{position:absolute;left:60px;right:60px;top:1428px;height:162px;border-radius:44px;background:#fff;box-shadow:0 10px 0 #bcd0f6;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 30px;font-size:52px;line-height:1.1;color:#1b2a4e}
+#sub .w{display:inline-block;margin:0 .12em;opacity:.35}#sub .w.on{opacity:1}#sub .w.hot.on{color:#2457c4;background:#ffd23c;border-radius:12px;padding:0 10px}
+.strike{position:relative;display:inline-block;font-size:68px;color:#2457c4}.strike i{position:absolute;left:-10px;top:52%;height:12px;background:#e5484d;border-radius:6px;width:0}
+.verdict{white-space:nowrap;font-size:54px;background:#ffd23c;border-radius:22px;padding:8px 24px;color:#1b2a4e}
+</style>
+<div id=win></div><div id=dots></div>
+<div id=logo><img src=logo_w.png></div><div id=chip></div>
+<div id=tiles></div><div id=sub></div>
+<script>
+const PH=[[0.03, 2.61, [["должен", 0.03, 0], ["заниматься", 0.17, 0], ["не", 0.97, 0], ["только", 1.29, 0], ["материалом,", 1.51, 1]]], [2.61, 4.27, [["но", 2.61, 0], ["еще", 2.67, 0], ["и", 2.77, 0], ["с", 2.93, 0], ["людьми", 3.05, 1], ["разговаривать,", 3.29, 0]]], [4.27, 7.47, [["с", 4.27, 0], ["учителем,", 4.31, 0], ["с", 5.01, 0], ["другими", 5.13, 0], ["одноклассниками.", 5.43, 0]]], [7.47, 9.39, [["Пожалуй,", 7.47, 0], ["это", 8.67, 0], ["сложнее,", 8.87, 1]]], [9.39, 10.83, [["чем", 9.39, 0], ["в", 9.57, 0], ["обычной", 9.67, 0], ["школе.", 10.05, 0]]], [10.83, 13.01, [["А", 10.83, 0], ["на", 10.99, 0], ["онлайн-обучении", 11.29, 0], ["ты", 12.19, 0], ["должен", 12.43, 0], ["не", 12.71, 0]]], [13.01, 14.47, [["просто", 13.01, 0], ["говорить", 13.25, 0], ["с", 13.69, 0], ["учителем,", 13.95, 0]]], [14.47, 15.81, [["ты", 14.47, 0], ["должен", 14.49, 0], ["еще", 14.67, 0], ["с", 14.83, 0], ["другими", 14.95, 0], ["учениками", 15.23, 0]]], [15.81, 18.15, [["как-то", 15.81, 0], ["общаться,", 16.13, 1], ["чтобы", 16.83, 0], ["задания", 16.87, 1], ["выполнять,", 17.55, 0]]], [18.15, 19.37, [["чтобы", 18.15, 0], ["переспрашивать.", 18.31, 1]]], [19.37, 21.85, [["Конечно,", 19.37, 0], ["мы", 20.01, 0], ["можем", 20.53, 0], ["спрашивать", 20.87, 0], ["не", 21.51, 0], ["только", 21.65, 0]]], [21.85, 23.87, [["у", 21.85, 0], ["куратора", 22.05, 1], ["и", 22.57, 0], ["учителей,", 23.01, 0]]], [23.87, 24.69, [["но", 23.87, 0], ["и", 23.87, 0], ["у", 23.99, 0], ["друга,", 24.09, 1]]], [24.69, 25.45, [["если", 24.69, 0], ["это.", 24.91, 0]]], [25.45, 26.91, [["Может,", 25.45, 0], ["это", 25.85, 0], ["отмолчаться,", 25.97, 1]]], [26.91, 27.29, [["и,", 26.91, 0], ["по", 27.05, 0], ["сути,", 27.11, 0]]], [27.29, 29.2, [["для", 27.29, 0], ["него", 27.41, 0], ["это", 27.59, 0], ["не", 27.77, 0], ["будет", 27.91, 0], ["уроком.", 28.11, 1]]]];
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);const pop=x=>x<0?0:x>1?1:ease(x)+Math.sin(x*3.14)*0.16;
+const chip=document.getElementById('chip'),sub=document.getElementById('sub'),TL=document.getElementById('tiles');
+const ic=i=>`<div class=ic><img src=${i}></div>`;
+// sections: a,z,chip html, mode, tiles [{a,k,v,s,img}]
+const SEC=[
+[0,7.4,'НЕ ТОЛЬКО <b>МАТЕРИАЛ</b>','two',[{a:0.9,k:'УЧЁБА',v:'МАТЕРИАЛ',s:'разбираться в теме',img:'boy5_cut.png'},{a:2.9,k:'ЕЩЁ И',v:'ЛЮДИ',s:'учитель, одноклассники',img:'teacher_cut.png'}]],
+[7.4,10.85,'СЛОЖНЕЕ, ЧЕМ В <b>ОБЫЧНОЙ ШКОЛЕ</b>','two',[{a:7.6,k:'СРАВНИМ',v:'ОБЫЧНАЯ ШКОЛА',s:'очный формат',img:'boy3_cut.png'},{a:8.8,k:'ОНЛАЙН-ШКОЛА',v:'СЛОЖНЕЕ',s:'нужно общаться',img:'lens_cut.png',y:1}]],
+[10.85,19.4,'ОНЛАЙН: <b>ОБЩАЙСЯ</b>','two',[{a:11.1,k:'ГОВОРИТЬ',v:'С УЧИТЕЛЕМ',s:'не просто слушать',img:'teacher_cut.png'},{a:14.6,k:'ОБЩАТЬСЯ',v:'С УЧЕНИКАМИ',s:'задания и вопросы',img:'boy3_cut.png'}]],
+[19.4,25.4,'КОМУ <b>МОЖНО ЗАДАТЬ ВОПРОС</b>','three',[{a:21.8,v:'КУРАТОР',img:'check_cut.png'},{a:22.9,v:'УЧИТЕЛЬ',img:'teacher_cut.png'},{a:23.9,v:'ДРУГ',img:'boy3_cut.png'}]],
+[25.4,30,'ОТМОЛЧАТЬСЯ — <b>НЕ УРОК</b>','wide',[{a:26,v:'ОТМОЛЧАТЬСЯ'}]]];
+// build DOM
+SEC.forEach(s=>{s.els=s[4].map((t,i)=>{const d=document.createElement('div');d.className='tile '+s[3];
+ if(s[3]=='two'){d.style.width='466px';d.style[i?'right':'left']='60px';d.innerHTML=ic(t.img)+`<div><div class=k>${t.k}</div><div class=v>${t.v}</div><div class=s>${t.s}</div></div>`;if(t.y){d.querySelector('.s').style.color='#d29b00'}}
+ else if(s[3]=='three'){d.style.width='300px';d.style.left=(60+i*330)+'px';d.innerHTML=ic(t.img)+`<div class=v>${t.v}</div>`}
+ else{d.style.left='60px';d.style.right='60px';d.innerHTML=`<span class=strike>${t.v}<i></i></span><span class=verdict style="opacity:0">= НЕ УРОК</span>`}
+ TL.appendChild(d);return d})});
+function setT(t){
+ const ci=ease((t-0.05)/0.35);chip.style.opacity=ci;chip.style.transform=`translateY(${(1-ci)*-40}px)`;
+ const sec=SEC.find(s=>t>=s[0]&&t<s[1]);
+ if(sec&&chip.dataset.h!=sec[2]){chip.dataset.h=sec[2];chip.innerHTML=sec[2]}
+ SEC.forEach(s=>s.els.forEach((d,i)=>{const on=s===sec&&t>=s[4][i].a;const k=on?pop((t-s[4][i].a)/0.5):0;d.style.opacity=on?Math.min(1,k*2):0;d.style.transform=`scale(${on?k:0})`;
+  if(s[3]=='wide'&&on){d.querySelector('i').style.width=100*ease((t-27.5)/0.35)+'%';const v=d.querySelector('.verdict');const kk=pop((t-28.05)/0.4);v.style.opacity=Math.min(1,kk*2);v.style.transform=`scale(${kk})`}
+  if(s[3]=='three'&&on){d.style.transform=`scale(${k}) translateY(${Math.sin(t*3+i)*3}px)`}}));
+ // subtitles
+ const p=PH.find(r=>t>=r[0]&&t<r[1]);
+ if(!p){sub.style.opacity=0}else{sub.style.opacity=1;
+  if(sub.dataset.k!=p[0]){sub.dataset.k=p[0];sub.innerHTML='<div>'+p[2].map(w=>`<span class="w${w[2]?' hot':''}">${w[0]}</span>`).join(' ')+'</div>'}
+  sub.querySelectorAll('.w').forEach((e,i)=>e.classList.toggle('on',t>=p[2][i][1]-0.05))}
+}
+document.fonts.load('800 60px Manrope','аАяЯ').then(()=>document.fonts.load('600 30px Manrope','аА')).then(()=>new Promise(r=>setTimeout(r,1000))).then(()=>window.ready=true);
+</script>
