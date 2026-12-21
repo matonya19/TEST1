@@ -1,0 +1,48 @@
+<!doctype html><meta charset=utf-8><style>
+@import url("node_modules/@fontsource/manrope/cyrillic-800.css");@import url("node_modules/@fontsource/manrope/latin-800.css");@import url("node_modules/@fontsource/manrope/cyrillic-600.css");@import url("node_modules/@fontsource/manrope/latin-600.css");
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Manrope;font-weight:800;color:#14234a;background:radial-gradient(circle at 50% 18%,#f6f9ff,#dbe6ff)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#b9cbf3 2.5px,transparent 3px);background-size:54px 54px;opacity:.55}
+.b1{position:absolute;width:700px;height:700px;left:-220px;top:380px;border-radius:50%;background:rgba(47,107,216,.16);filter:blur(60px)}
+.b2{position:absolute;width:600px;height:600px;right:-200px;top:1000px;border-radius:50%;background:rgba(255,210,60,.22);filter:blur(60px)}
+.logo{position:absolute;top:236px;left:0;right:0;text-align:center}.logo img{height:60px}
+.pill{position:absolute;top:326px;left:0;right:0;text-align:center}
+.pill span{display:inline-block;background:#2457c4;color:#fff;border-radius:34px;box-shadow:0 7px 0 #183d8f;padding:14px 40px;font-size:34px;letter-spacing:3px}
+.stk{position:absolute;filter:drop-shadow(0 16px 16px rgba(20,45,110,.25))}
+.t{position:absolute;left:80px;right:80px;text-align:center}
+.hl{background:linear-gradient(#ffd23c,#ffd23c) no-repeat 0 90%/100% 62%;padding:0 8px;border-radius:10px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sm{font-weight:600;color:#3a4a78}
+.card{position:absolute;left:70px;right:70px;border-radius:44px;background:#2457c4;color:#fff;box-shadow:0 12px 0 #183d8f;text-align:center;padding:40px 50px}
+.card .y{color:#ffd23c}
+.tg{position:absolute;left:0;right:0;top:1512px;display:flex;justify-content:center;align-items:center;gap:16px;font-size:30px;font-weight:600;color:#2457c4}
+.tg svg{width:52px;height:52px}
+</style>
+<div class=dots></div><div class=b1></div><div class=b2></div>
+<div class=logo><img src=logo.png></div>
+<div id=c></div>
+<script>
+const id=new URLSearchParams(location.search).get('id');
+const plane='<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#2aa3e0"/><path d="M10.5 23.6l25.6-9.9c1.2-.4 2.2.3 1.8 2l-4.4 20.6c-.3 1.5-1.2 1.8-2.4 1.1l-6.700-4.900-3.200 3.100c-.4.400-.7.700-1.300.7l.5-6.800 12.400-11.200c.5-.5-.1-.7-.8-.3L14.600 27.100l-6.600-2.100c-1.400-.4-1.400-1.400.5-1.400z" fill="#fff"/></svg>';
+const foot=(t)=>`<div class=tg>${plane}<span>${t}</span></div>`;
+const S={
+'1':`<div class=pill><span>МИФ ИЛИ ПРАВДА?</span></div>
+<img class=stk src=lost_cut.png style="left:390px;top:440px;width:260px">
+<div class=t style="top:850px;font-size:60px;line-height:1.12">«Ничего, Эйнштейн тоже был <span class=hl>двоечником</span> по математике»</div>
+<div class="t sm" style="top:1110px;font-size:38px">Слышали такое после плохой оценки?</div>
+<div class=t style="top:1180px;font-size:66px">А это вообще <span class=hl>правда?</span></div>
+${foot('Ответ — в нашем Telegram-канале')}`,
+'2':`<div class=pill><span>ПОДСКАЗКА</span></div>
+<div class="t sm" style="top:420px;font-size:38px;line-height:1.2">Пока голосуете, вот лицейская байка про Пушкина</div>
+<div class=card style="top:540px"><div style="font-size:50px;line-height:1.15">Он решал у доски уравнение и получил</div><div class=y style="font-size:120px;line-height:1.1;margin-top:10px">x = 0</div></div>
+<div class="t sm" style="top:900px;font-size:40px;line-height:1.2">По этой истории, учитель посоветовал ему сесть на место и лучше писать <span class=hl style="color:#14234a">стихи</span></div>
+<div class=t style="top:1110px;font-size:54px;line-height:1.12">А вы какой предмет в школе с радостью поменяли бы на <span class=hl>любимый?</span></div>
+${foot('Ответ про Эйнштейна — в Telegram-канале')}`,
+'3':`<div class=pill><span>РАЗВЯЗКА</span></div>
+<img class=stk src=check_cut.png style="left:340px;top:410px;width:400px">
+<div class=t style="top:860px;font-size:64px;line-height:1.1">Ну что, поставили Эйнштейну <span class=hl>двойку?</span></div>
+<div class=t style="top:1090px;font-size:44px;line-height:1.15">Ответ спрятан под спойлером в Telegram</div>
+<div class="t sm" style="top:1220px;font-size:36px;line-height:1.25">Можно сначала спросить ребёнка, а потом открыть вместе</div>
+${foot('Telegram-канал')}`};
+document.getElementById('c').innerHTML=S[id];
+document.fonts.load('800 60px Manrope','аА').then(()=>document.fonts.load('600 30px Manrope','аА')).then(()=>new Promise(r=>setTimeout(r,800))).then(()=>window.ready=true);
+</script>
