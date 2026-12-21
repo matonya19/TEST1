@@ -26,20 +26,17 @@ const S={
 '1':{bg:'url(ein.jpg)',size:'auto 1920px',pos:'-200px 0',html:`<div class=pill><span>МИФ ИЛИ ПРАВДА?</span></div>
 <div class=t style="top:340px;font-size:62px;line-height:1.1">«Ничего, Эйнштейн тоже был <span class=hl>двоечником</span> по математике»</div>
 <div class="t sm" style="top:1150px;font-size:40px">Слышали такое после плохой оценки?</div>
-<div class=t style="top:1220px;font-size:70px">А это вообще <span class=hl>правда?</span></div>
-${foot('Ответ — в нашем Telegram-канале')}`},
+<div class=t style="top:1220px;font-size:70px">А это вообще <span class=hl>правда?</span></div>`},
 '2':{bg:'url(push.jpg)',size:'cover',pos:'center',html:`<div class=pill><span>ПОДСКАЗКА</span></div>
 <div class="t sm" style="top:336px;font-size:36px;line-height:1.2;color:#fff">Пока голосуете, вот лицейская байка про Пушкина</div>
 <div class=t style="top:1000px;font-size:44px;line-height:1.12">Он решал у доски уравнение и получил</div>
 <div class="t y" style="top:1070px;font-size:128px;line-height:1.05">x = 0</div>
 <div class="t sm" style="top:1235px;font-size:32px;line-height:1.2">По этой истории, учитель посоветовал ему сесть на место и лучше писать стихи</div>
-<div class=t style="top:1335px;font-size:44px;line-height:1.1">А вы какой предмет в школе с радостью поменяли бы на <span class=hl>любимый?</span></div>
-${foot('Ответ про Эйнштейна — в Telegram-канале')}`},
+<div class=t style="top:1335px;font-size:44px;line-height:1.1">А вы какой предмет в школе с радостью поменяли бы на <span class=hl>любимый?</span></div>`},
 '3':{bg:'url(ein.jpg)',size:'auto 2200px',pos:'-390px -230px',html:`<div class=pill><span>РАЗВЯЗКА</span></div>
 <div class=t style="top:340px;font-size:66px;line-height:1.08">Ну что, поставили Эйнштейну <span class=hl>двойку?</span></div>
 <div class=t style="top:1150px;font-size:44px;line-height:1.12">Ответ спрятан под спойлером<br>в Telegram</div>
-<div class="t sm" style="top:1300px;font-size:36px;line-height:1.25">Можно сначала спросить ребёнка, а потом открыть вместе</div>
-${foot('Telegram-канал')}`}}[id];
+<div class="t sm" style="top:1300px;font-size:36px;line-height:1.25">Можно сначала спросить ребёнка, а потом открыть вместе</div>`}}[id];
 ph.style.backgroundImage=S.bg;ph.style.backgroundSize=S.size;ph.style.backgroundPosition=S.pos;
 document.getElementById('c').innerHTML=S.html;
 document.fonts.load('800 60px Manrope','аА').then(()=>document.fonts.load('600 30px Manrope','аА')).then(()=>new Promise(r=>setTimeout(r,800))).then(()=>window.ready=true);
