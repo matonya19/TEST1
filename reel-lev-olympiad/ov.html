@@ -1,0 +1,36 @@
+<!doctype html><meta charset=utf-8><style>
+@import url("node_modules/@fontsource/manrope/cyrillic-800.css");@import url("node_modules/@fontsource/manrope/latin-800.css");@import url("node_modules/@fontsource/manrope/cyrillic-600.css");
+@import url("node_modules/@fontsource/caveat/cyrillic-700.css");@import url("node_modules/@fontsource/caveat/latin-700.css");
+*{box-sizing:border-box;margin:0}html,body{background:transparent}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Manrope;font-weight:800;color:#14234a}
+#g{position:absolute;left:0;right:0;bottom:0;height:760px;background:linear-gradient(transparent,rgba(8,18,50,.75))}
+#logo{position:absolute;top:96px;left:0;right:0;text-align:center}#logo img{height:56px;filter:drop-shadow(0 2px 6px rgba(255,255,255,.7))}
+#ttl{position:absolute;left:110px;right:110px;top:1000px;height:96px;border-radius:52px;background:#2457c4;color:#fff;font-size:50px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 0 #183d8f;z-index:3}
+#card{position:absolute;left:70px;right:70px;top:1070px;height:360px;border-radius:44px;background:#fff;box-shadow:0 24px 60px rgba(10,20,50,.4);
+ background-image:linear-gradient(#e6edfb 2px,transparent 2px),linear-gradient(90deg,#e6edfb 2px,transparent 2px);background-size:46px 46px;overflow:hidden;padding:64px 70px 30px}
+table{width:100%;height:100%;border-collapse:collapse;background:rgba(255,255,255,.85)}
+td{border:4px solid #2f9fd8;text-align:center;font-family:Caveat;font-weight:700;font-size:96px;color:#14234a;width:33.3%}
+td span{display:inline-block;opacity:0}
+#q{color:#2457c4}
+#sub{position:absolute;left:150px;right:150px;top:1470px;height:130px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:600;font-size:50px;line-height:1.25;text-wrap:balance;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+#sub b{color:#ffd23c;font-weight:800}
+</style>
+<div id=g></div><div id=logo><img src=logo.png></div>
+<div id=ttl>РЕШИ БЕЗ КАЛЬКУЛЯТОРА!</div>
+<div id=card><table><tr><td><span>5</span></td><td><span>8</span></td><td><span id=q>?</span></td></tr><tr><td><span>15</span></td><td><span>24</span></td><td><span>33</span></td></tr></table></div>
+<div id=sub></div>
+<script>
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);const pop=x=>x<0?0:x>1?1:ease(x)+Math.sin(x*3.14)*0.15;
+const S=[[0.2,3.9,'А ты сможешь решить эту <b>олимпиадную задачу</b> за первый класс?'],[4.3,6.9,'Ответ пиши <b>в комментариях</b>']];
+const sp=[...document.querySelectorAll('td span')];
+function setT(t){
+ document.getElementById('g').style.opacity=ease(t/0.5);
+ const tt=document.getElementById('ttl');const a=pop((t-0.15)/0.5);tt.style.opacity=Math.min(1,a*2);tt.style.transform=`scale(${a})`;
+ const c=document.getElementById('card');const b=pop((t-0.45)/0.55);c.style.opacity=Math.min(1,b*2);c.style.transform=`translateY(${(1-Math.min(1,b))*80}px) scale(${.92+.08*Math.min(1,b)})`;
+ [0,1,3,4,5].forEach((ix,i)=>{const k=ease((t-(1.1+i*0.22))/0.28);sp[ix].style.opacity=k;sp[ix].style.transform=`scale(${.7+.3*k})`});
+ const q=sp[2];const k=pop((t-2.0)/0.4);q.style.opacity=Math.min(1,k*2);q.style.transform=`scale(${t>2.4?1+0.12*Math.sin((t-2.4)*6):k})`;
+ const s=S.find(x=>t>=x[0]&&t<x[1]);const el=document.getElementById('sub');
+ if(s){el.innerHTML='<div>'+s[2]+'</div>';const e=ease((t-s[0])/0.25),o=1-ease((t-(s[1]-0.2))/0.2);el.style.opacity=Math.min(e,o);el.style.transform=`translateY(${(1-e)*18}px)`}else el.style.opacity=0;
+}
+document.fonts.load('800 40px Manrope').then(()=>document.fonts.load('600 40px Manrope')).then(()=>document.fonts.load('700 40px Caveat')).then(()=>setTimeout(()=>{window.ready=true},800));
+</script>
