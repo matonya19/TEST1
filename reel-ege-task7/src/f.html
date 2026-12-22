@@ -1,0 +1,58 @@
+<!doctype html><meta charset=utf-8><style>
+@import url("node_modules/@fontsource/manrope/cyrillic-800.css");@import url("node_modules/@fontsource/manrope/latin-800.css");@import url("node_modules/@fontsource/manrope/cyrillic-600.css");
+@import url("node_modules/@fontsource/caveat/cyrillic-700.css");@import url("node_modules/@fontsource/caveat/latin-700.css");
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Manrope;font-weight:800;color:#14234a;
+ background:#f4f7ff radial-gradient(circle at 1px 1px,#cfdaf5 2px,transparent 2.5px) 0 0/44px 44px}
+#logo{position:absolute;top:96px;left:0;right:0;text-align:center}#logo img{height:56px}
+#ttl{position:absolute;left:0;right:0;top:200px;display:flex;justify-content:center}
+#ttl div{background:#2457c4;color:#fff;font-size:50px;padding:16px 54px;border-radius:52px;box-shadow:0 10px 0 #183d8f}
+#card{position:absolute;left:50px;right:50px;top:330px;height:1290px;border-radius:44px;background:#fff;box-shadow:0 24px 60px rgba(36,87,196,.22);padding:26px 40px;overflow:hidden;
+ background-image:linear-gradient(#e8eefc 2px,transparent 2px);background-size:100% 129px;background-position:0 26px}
+.row{position:relative;height:129px;padding:8px 20px 0;opacity:0;border-radius:22px}
+.row .ph{font-size:47px;line-height:60px;white-space:nowrap;position:relative;z-index:1}
+.row .n{color:#2457c4;margin-right:14px}
+.row .er{position:relative;display:inline-block}
+.row .mk{position:absolute;left:-6px;right:-6px;top:10px;bottom:6px;background:#ffd23c;border-radius:8px;transform-origin:left;transform:scaleX(0);z-index:-1}
+.row .st{position:absolute;left:-4px;right:-4px;top:50%;height:6px;background:#e0322b;border-radius:3px;transform-origin:left;transform:scaleX(0)}
+.row .fx{font-family:Caveat;font-weight:700;font-size:64px;line-height:56px;color:#e0322b;margin-left:62px;height:56px;white-space:nowrap;overflow:hidden;position:relative;z-index:1}
+.bg{position:absolute;inset:0;background:#e8f0ff;border-radius:22px;opacity:0}
+#end{position:absolute;left:90px;right:90px;top:560px;height:760px;border-radius:56px;background:#fff;box-shadow:0 30px 80px rgba(20,35,74,.35);opacity:0;text-align:center;padding-top:60px;z-index:5}
+#end img{height:340px}
+#end .t{font-size:84px;line-height:92px;margin-top:20px}
+#end .t b{color:#2457c4}
+#end .p{display:inline-block;margin-top:34px;background:#ffd23c;color:#14234a;font-size:48px;padding:14px 46px;border-radius:44px}
+#shade{position:absolute;inset:0;background:rgba(244,247,255,.75);opacity:0;z-index:4}
+</style>
+<div id=logo><img src=logo.png></div><div id=ttl><div>ЕГЭ · ЗАДАНИЕ 7</div></div>
+<div id=card></div><div id=shade></div>
+<div id=end><img src=check.png><div class=t>Запоминай!<br><b>Пригодится на ЕГЭ</b></div><div class=p>Сохрани, чтобы не забыть</div></div>
+<script>
+const TL={"intro": [0.4, 2.84], "a1": [3.64, 1.48], "b1": [5.24, 1.91], "a2": [7.55, 1.51], "b2": [9.18, 3.6], "a3": [13.18, 1.26], "b3": [14.56, 2.23], "a4": [17.19, 1.62], "b4": [18.93, 2.05], "a5": [21.38, 1.55], "b5": [23.05, 1.94], "a6": [25.4, 1.76], "b6": [27.28, 2.59], "a7": [30.27, 1.55], "b7": [31.94, 2.34], "a8": [34.68, 1.62], "b8": [36.42, 4.0], "a9": [40.82, 2.38], "b9": [43.31, 2.41], "a10": [46.12, 1.4], "b10": [47.65, 1.94], "end": [49.99, 2.48], "total": 54.48};
+const I=[["Пара новых","носок","носков"],["Вкусный","какао","вкусное"],["Группа","монгол","монголов"],["","Мокнул","мок"],["Нет пары","туфлей","туфель"],["В","полутора́х","полутора"],["До","триста","трёхсот"],["Забрал из","ясель","яслей"],["Читать более","выразительнее","выразительно"],["Спелых","вишень","вишен"]];
+// phrase parts: pre + error word + post
+const PH=[["пара новых ","НОСОК",""],["","ВКУСНЫЙ"," какао"],["группа ","МОНГОЛ",""],["","МОКНУЛ"," под дождём"],["нет пары ","ТУФЛЕЙ",""],["в ","ПОЛУТОРАХ"," литрах"],["до ","ТРИСТА"," километров"],["забрал из ","ЯСЕЛЬ",""],["читать более ","ВЫРАЗИТЕЛЬНЕЕ",""],["спелых ","ВИШЕНЬ",""]];
+const FX=["носков","вкусное","монголов","мок","туфель","полутора","трёхсот","яслей","выразительно","вишен"];
+const card=document.getElementById('card');const rows=[];
+PH.forEach((p,i)=>{const r=document.createElement('div');r.className='row';
+ r.innerHTML=`<div class=bg></div><div class=ph><span class=n>${i+1})</span>${p[0]}<span class=er><span class=mk></span>${p[1]}<span class=st></span></span>${p[2]}</div><div class=fx></div>`;
+ card.appendChild(r);rows.push(r)});
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);const pop=x=>x<0?0:x>1?1:ease(x)+Math.sin(x*3.14)*0.12;
+function setT(t){
+ const tt=document.getElementById('ttl');const a=pop((t-0.15)/0.5);tt.style.opacity=Math.min(1,a*2);tt.style.transform=`scale(${a})`;
+ const c=ease((t-0.3)/0.5);card.style.opacity=c;card.style.transform=`translateY(${(1-c)*60}px)`;
+ rows.forEach((r,i)=>{const A=TL['a'+(i+1)][0],B=TL['b'+(i+1)],Bs=B[0],Be=B[0]+B[1];
+  const ap=ease((t-(A-0.2))/0.35);r.style.opacity=ap;r.style.transform=`translateX(${(1-ap)*-40}px)`;
+  const act=(t>A-0.2&&t<Be+0.5)?1:0;r.querySelector('.bg').style.opacity=ease((t-(A-0.2))/0.2)*(1-ease((t-(Be+0.3))/0.3));
+  r.style.filter='none';
+  const mk=r.querySelector('.mk');mk.style.transform=`scaleX(${ease((t-(A+0.15))/0.35)*(t<Bs+0.15?1:Math.max(0,1-ease((t-(Bs+0.15))/0.2)))})`;
+  r.querySelector('.st').style.transform=`scaleX(${ease((t-(Bs+0.1))/0.25)})`;
+  const er=r.querySelector('.er');er.style.color=t>Bs+0.1?'#e0322b':'inherit';
+  const fx=r.querySelector('.fx'),s=FX[i];const k=Math.max(0,Math.min(1,(t-(Bs+0.55))/0.55));fx.textContent=k>0?'→ '+s.slice(0,Math.ceil(k*s.length)):'';
+  if(t>Be+0.5)r.style.opacity=0.55+0.45*(1-ease((t-(Be+0.5))/0.4));
+ });
+ const e=TL['end'][0];const sh=ease((t-e)/0.4);document.getElementById('shade').style.opacity=sh;
+ const en=document.getElementById('end');const ek=pop((t-(e+0.1))/0.5);en.style.opacity=Math.min(1,ek*2);en.style.transform=`scale(${.9+.1*Math.min(1,ek)})`;
+}
+document.fonts.load('800 40px Manrope').then(()=>document.fonts.load('600 40px Manrope')).then(()=>document.fonts.load('700 40px Caveat')).then(()=>setTimeout(()=>{window.ready=true},800));
+</script>
