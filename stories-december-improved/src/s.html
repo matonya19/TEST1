@@ -1,0 +1,69 @@
+<!doctype html><meta charset=utf-8><style>
+@import url("node_modules/@fontsource/manrope/cyrillic-800.css");@import url("node_modules/@fontsource/manrope/latin-800.css");@import url("node_modules/@fontsource/manrope/cyrillic-600.css");@import url("node_modules/@fontsource/manrope/latin-600.css");
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Manrope;font-weight:800;color:#fff;background:#1f5fd6}
+#ph{position:absolute;left:50%;top:0;height:1920px;transform-origin:50% 60%}
+#gt{position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(rgba(10,28,92,.85),rgba(10,28,92,.4) 60%,transparent)}
+#gb{position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(transparent,rgba(10,28,92,.55))}
+#logo{position:absolute;top:96px;left:0;right:0;text-align:center}#logo img{height:56px}
+#h{position:absolute;left:70px;right:70px;top:250px;font-size:96px;line-height:120px}
+.w{display:inline-block;opacity:0;white-space:pre;position:relative}
+.hl{color:#14234a}.hl i{position:absolute;left:-12px;right:-12px;top:10px;bottom:6px;background:#ffd23c;border-radius:14px;transform-origin:left;transform:scaleX(0);z-index:-1}
+.hl{z-index:0}
+/* promo */
+#bgp{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 10%,#4f8cff 0,transparent 55%),radial-gradient(ellipse at 90% 80%,#173f9e 0,transparent 60%),#2457d8}
+.sn{position:absolute;border-radius:50%;background:#fff}
+#plogo{position:absolute;top:150px;left:70px}#plogo img{height:64px}
+#ph2{position:absolute;left:60px;top:250px;font-size:84px;line-height:100px;right:60px}
+#card{position:absolute;left:60px;width:960px;top:590px;height:551px;border-radius:44px;overflow:hidden;box-shadow:0 30px 70px rgba(5,20,80,.55)}
+#card img{position:absolute;left:0;top:0;width:960px;height:551px;transform-origin:60% 60%}
+#sub{position:absolute;left:70px;right:70px;top:1175px;font-size:40px;line-height:54px;font-weight:600}
+#big{position:absolute;left:60px;top:1262px;font-size:190px;line-height:190px;color:#ffd23c;letter-spacing:-6px;transform-origin:left center}
+#side{position:absolute;left:600px;right:40px;top:1290px;font-size:38px;line-height:50px}
+#pills{position:absolute;left:60px;right:60px;top:1500px;display:flex;gap:14px;align-items:center}
+.pl{font-size:34px;padding:14px 28px;border-radius:44px;white-space:nowrap}
+#p1{background:#ffd23c;color:#14234a;box-shadow:0 8px 0 #c9a21a}#p2{background:#fff;color:#14234a;box-shadow:0 8px 0 #b8c6ee;display:flex;align-items:center;gap:12px}#p2 img{height:42px}
+</style>
+<div id=root></div>
+<script>
+const Q=new URLSearchParams(location.search);const S=Q.get('s');
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);const pop=x=>x<0?0:x>1?1:ease(x)+Math.sin(x*3.14)*0.14;
+const R=document.getElementById('root');
+let W=[];
+if(S==='1'||S==='2'){
+ const img=S==='1'?'boy.png':'girl.png';
+ const L=S==='1'?[[['Я','на','уроке'],0],[['в','конце декабря:'],1]]:[[['Я,','когда','слышу'],0],[['слово','«каникулы»:'],1]];
+ R.innerHTML=`<div id=ph><img src=${img} style="height:1920px;display:block;transform:translateX(${S==='1'?'-57%':'-53.7%'})" ></div><div id=gt></div><div id=gb></div><div id=logo><img src=logo_w.png></div><div id=h></div>`;
+ const h=document.getElementById('h');
+ const HL=S==='1'?['конце декабря:']:['«каникулы»:'];
+ L.forEach(([ws])=>{ws.forEach(t=>{const sp=document.createElement('span');sp.className='w'+(HL.includes(t)?' hl':'');sp.innerHTML=(HL.includes(t)?'<i></i>':'')+t;h.appendChild(sp);h.appendChild(document.createTextNode(' '));W.push(sp)});h.appendChild(document.createElement('br'))});
+ var hlw=W.filter(x=>x.classList.contains('hl'));
+ // fix: text node spaces fine
+}else{
+ R.innerHTML=`<div id=bgp></div><div id=plogo><img src=logo_w.png></div><div id=ph2></div><div id=card><img src=gift.png></div><div id=sub>Не ждите января — познакомьтесь<br>с онлайн-школой SHKOLA уже сейчас.</div><div id=big>−50%</div><div id=side>на первый месяц<br>обучения<br>в мини-группе</div><div id=pills><div class="pl" id=p1>До 31 декабря</div><div class="pl" id=p2><img src=check.png>3 бесплатных учебных дня</div></div>`;
+ const h=document.getElementById('ph2');
+ [['Подарите','себе'],['и','ребёнку'],['спокойную','учёбу']].forEach((ws,li)=>{ws.forEach(t=>{const sp=document.createElement('span');sp.className='w';sp.style.color=(li==2)?'#ffd23c':'#fff';sp.textContent=t;h.appendChild(sp);h.appendChild(document.createTextNode(' '));W.push(sp)});h.appendChild(document.createElement('br'))});
+ for(let i=0;i<26;i++){const d=document.createElement('div');d.className='sn';const s=4+Math.random()*9;d.style.width=d.style.height=s+'px';d.dataset.x=Math.random()*1080;d.dataset.p=Math.random()*1920;d.dataset.v=40+Math.random()*60;d.style.opacity=.25+Math.random()*.5;R.appendChild(d)}
+}
+function setT(t){
+ if(S==='1'||S==='2'){
+  const z=1.0+0.07*t/6;const ph=document.getElementById('ph');ph.style.transform=`scale(${z})`;
+  const im=ph.querySelector('img');
+  W.forEach((w,i)=>{const k=ease((t-(0.3+i*0.13))/0.4);w.style.opacity=k;w.style.transform=`translateY(${(1-k)*34}px)`;
+   const m=w.querySelector('i');if(m)m.style.transform=`scaleX(${ease((t-(1.1+i*0.1))/0.4)})`});
+  document.getElementById('logo').style.opacity=ease(t/0.4);
+ }else{
+  const ds=[...document.querySelectorAll('.sn')];ds.forEach(d=>{const y=((+d.dataset.p+t*d.dataset.v)%2000)-40;d.style.left=(+d.dataset.x+Math.sin(t*0.8+ +d.dataset.p)*20)+'px';d.style.top=y+'px'});
+  document.getElementById('plogo').style.opacity=ease(t/0.4);
+  W.forEach((w,i)=>{const k=ease((t-(0.3+i*0.12))/0.4);w.style.opacity=k;w.style.transform=`translateY(${(1-k)*34}px)`});
+  const c=document.getElementById('card');const ck=ease((t-1.0)/0.6);c.style.opacity=ck;c.style.transform=`translateY(${(1-ck)*80}px) scale(${.94+.06*ck})`;
+  c.querySelector('img').style.transform=`scale(${1.02+0.07*t/6})`;
+  const sb=document.getElementById('sub');const sk=ease((t-1.9)/0.5);sb.style.opacity=sk;sb.style.transform=`translateY(${(1-sk)*20}px)`;
+  const b=document.getElementById('big');const bk=pop((t-2.4)/0.6);b.style.opacity=Math.min(1,bk*2);b.style.transform=`scale(${bk})`;
+  const sd=document.getElementById('side');const dk=ease((t-2.9)/0.5);sd.style.opacity=dk;sd.style.transform=`translateX(${(1-dk)*40}px)`;
+  const p1=document.getElementById('p1'),p2=document.getElementById('p2');const a=pop((t-3.4)/0.5),b2=pop((t-3.7)/0.5);
+  p1.style.opacity=Math.min(1,a*2);p1.style.transform=`scale(${a})`;p2.style.opacity=Math.min(1,b2*2);p2.style.transform=`scale(${b2})`;
+ }
+}
+document.fonts.load('800 40px Manrope').then(()=>document.fonts.load('600 40px Manrope')).then(()=>setTimeout(()=>{window.ready=true},700));
+</script>
