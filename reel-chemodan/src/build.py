@@ -7,7 +7,7 @@ G="scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:
 V={k:dur(f'{k}.mp3') for k in ['v1','v2','v3','v4','v5','v6','v7']}
 HEAD=0.4;TAIL=0.4;XF=0.25
 # scene: (name, src, voice, extra vf)
-sc=[('s1','k1b.mp4','v1',None),('s2','kc2.mp4','v2',None),('s3','kc3.mp4','v3',None),('s4','kn4.mp4','v4',None),('s5','kc5.mp4','v5','fix5'),('s6','kn6_logo.mp4','v6','zoom'),('s7',None,'v7',None)]
+sc=[('s1','k1b.mp4','v1',None),('s2','kc2.mp4','v2',None),('s3','kc3.mp4','v3',None),('s4','kn4.mp4','v4',None),('s5','kc5.mp4','v5','fix5'),('s6','kn6_logo.mp4','v6','two'),('s7',None,'v7',None)]
 starts=[];t=0;lens=[]
 for i,(n,src,v,x) in enumerate(sc):
     L=V[v]+HEAD+TAIL
@@ -25,6 +25,12 @@ for i,(n,src,v,x) in enumerate(sc):
             base=f'setpts=1.1*PTS,tpad=stop_mode=clone:stop_duration=8,{G.split(",fps")[0]},fps=30,'
             Z=f"scale=w='1080*(1+0.05*t/{L:.2f})':h=-2:eval=frame,crop=1080:1920:'(iw-1080)/2':'(ih-1920)/2',format=yuv420p"
             vf=f'setpts=1.1*PTS,tpad=stop_mode=clone:stop_duration=8,'+G+','+Z
+        elif x=='two':
+            for nm,sr_ in (('a6a','kn6_logo.mp4'),('a6b','kn7.mp4')):
+                sh(f'ffmpeg -nostdin -v error -y -i {sr_} -an -vf "setpts=1.1*PTS,{G}" -t 5.5 -c:v libx264 -preset veryfast -crf 16 {nm}.mp4')
+            Z6=f"scale=w='1080*(1+0.04*t/{L:.2f})':h=-2:eval=frame,crop=1080:1920:'(iw-1080)/2':'(ih-1920)/2',format=yuv420p"
+            sh(f'ffmpeg -nostdin -v error -y -i a6a.mp4 -i a6b.mp4 -filter_complex "[0][1]xfade=transition=fade:duration=0.4:offset=5.1,tpad=stop_mode=clone:stop_duration=3,{Z6}" -t {L:.3f} -c:v libx264 -preset veryfast -crf 16 {out}')
+            files.append(out);continue
         elif x=='fix5':
             Z5=f"scale=w='1080*(1+0.05*t/{L:.2f})':h=-2:eval=frame,crop=1080:1920:'(iw-1080)/2':'(ih-1920)/2',format=yuv420p"
             vf='trim=0:2.0,setpts=1.6*(PTS-STARTPTS),minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc,tpad=stop_mode=clone:stop_duration=4,'+G+','+Z5
