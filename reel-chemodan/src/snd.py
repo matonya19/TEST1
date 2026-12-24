@@ -47,6 +47,6 @@ w.writeframes(b''.join(struct.pack('<h',int(x*32767)) for x in b));w.close()
 # voice mix
 cmd=['ffmpeg','-nostdin','-v','error','-y']
 for k in range(1,8): cmd+=['-i',f'v{k}.mp3']
-fc=''.join(f"[{i}:a]aresample=48000,adelay={int(tl['voice_t'][i]*1000)}|{int(tl['voice_t'][i]*1000)},apad[x{i}];" for i in range(7))
+fc=''.join(f"[{i}:a]loudnorm=I=-17:TP=-1.5,aresample=48000,adelay={int(tl['voice_t'][i]*1000)}|{int(tl['voice_t'][i]*1000)},apad[x{i}];" for i in range(7))
 fc+=''.join(f'[x{i}]' for i in range(7))+f"amix=inputs=7:normalize=0:duration=longest,atrim=0:{total},loudnorm=I=-15:TP=-1.5,aresample=48000[a]"
 subprocess.run(cmd+['-filter_complex',fc,'-map','[a]','-ar','48000','voice_chem.wav'],check=True)
