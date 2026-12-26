@@ -1,0 +1,74 @@
+<!doctype html><meta charset=utf-8><style>
+@import url("node_modules/@fontsource/manrope/cyrillic-800.css");@import url("node_modules/@fontsource/manrope/latin-800.css");
+@import url("node_modules/@fontsource/manrope/cyrillic-600.css");@import url("node_modules/@fontsource/manrope/latin-600.css");
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Manrope;font-weight:800;color:#fff}
+.a{position:absolute}
+#bg{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(900px 700px at 15% 8%,#35569a,transparent 60%),linear-gradient(170deg,#1c3d86,#14316d 60%,#0e2455)}
+#bgOn{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(900px 800px at 50% 40%,#5f9bff,transparent 70%),linear-gradient(170deg,#2f6bd8,#1f5fd6 55%,#2457c4);opacity:0}
+#warm{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(800px 700px at 50% 42%,rgba(255,214,90,.55),transparent 70%);opacity:0}
+#logo{left:0;right:0;top:96px;text-align:center}#logo img{height:46px}
+#lvl{left:0;right:0;top:230px;text-align:center}#lvl span{display:inline-block;background:#ffd23c;color:#1c3a7a;font-size:34px;padding:8px 28px;border-radius:30px}
+#h{left:50px;right:50px;top:300px;text-align:center;font-size:76px;line-height:88px;text-transform:uppercase}
+#sub{left:60px;right:60px;top:500px;text-align:center;font-size:38px;font-weight:600;opacity:.92}
+#boy{left:380px;top:1100px;height:380px}
+#res{left:60px;right:60px;top:1530px;text-align:center;font-size:58px;line-height:72px}
+#hint{left:60px;right:60px;top:1545px;text-align:center;font-size:38px;font-weight:600}
+.L{fill:#5a6b93}.on .L{fill:#ffe27a;filter:drop-shadow(0 0 12px #ffd23c)}
+.on .L:nth-child(3n+1){fill:#ff6a5c}.on .L:nth-child(3n+2){fill:#7fd0ff}
+#svg{left:0;top:0}
+</style>
+<div id=bg class=a></div><div id=bgOn class=a></div><div id=warm class=a></div>
+<div id=logo class=a><img src=logo_w.png></div>
+<svg id=svg class=a width=1080 height=1920 viewBox="0 0 1080 1920">
+<defs>
+<radialGradient id=sk cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d6f2"/></radialGradient>
+<radialGradient id=pl cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#4c5b86"/><stop offset="1" stop-color="#1a2342"/></radialGradient>
+<linearGradient id=pr x1="0" x2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#d9a21b"/></linearGradient>
+</defs>
+<g id=gar></g>
+<circle cx=540 cy=800 r=170 fill="#0e2455" opacity=".35" transform="translate(0,14)"/>
+<circle cx=540 cy=800 r=170 fill="url(#sk)"/>
+<circle cx=540 cy=800 r=128 fill="#e4ebfa"/>
+<circle cx=480 cy=800 r=17 fill="#25335e"/><circle cx=600 cy=800 r=17 fill="#25335e"/><circle cx=540 cy=860 r=9 fill="#25335e"/>
+<circle id=ring cx=540 cy=800 r=150 fill="none" stroke="#ffd23c" stroke-width="8" stroke-dasharray="22 16"/>
+<g id=cordG><path id=cord d="" stroke="#1a2342" stroke-width="14" fill="none" stroke-linecap="round"/>
+<g id=plug><circle r=96 fill="#0e1736" opacity=".35" transform="translate(0,10)"/><g id=prongs><rect x=-44 y=70 width=26 height=70 rx=8 fill="url(#pr)"/><rect x=18 y=70 width=26 height=70 rx=8 fill="url(#pr)"/></g>
+<circle r=96 fill="url(#pl)"/><circle r=58 fill="none" stroke="#6f80b3" stroke-width="6" opacity=".7"/><circle r=20 fill="#6f80b3" opacity=".7"/><rect x=-14 y=-112 width=28 height=30 rx=8 fill="#1a2342"/></g></g>
+</svg>
+<div id=lvl class=a><span>УРОВЕНЬ 1</span></div>
+<div id=h class=a>Поставь на паузу, когда <span style="color:#ffd23c">вилка</span> в розетке</div>
+<div id=sub class=a>Включи гирлянду — спаси Новый год</div>
+<img id=boy class=a src=boy3_cut.png>
+<img id=boy2 class=a src=boy5_cut.png style="left:380px;top:1100px;height:380px;display:none">
+<div id=res class=a style="display:none"></div>
+<div id=hint class=a>Нажми и удерживай экран</div>
+<script>
+const $=id=>document.getElementById(id);
+// garland across the wall
+let g='';const pts=[];for(let i=0;i<9;i++){const x=40+i*125,y=1010+Math.sin(i/8*Math.PI)*60;pts.push([x,y])}
+g+='<path d="M'+pts.map(p=>p.join(',')).join(' L')+'" stroke="#0b1a42" stroke-width="6" fill="none" stroke-linejoin="round"/>';
+g+='<g id=bulbs>'+pts.map(p=>`<ellipse class=L cx=${p[0]} cy=${p[1]+22} rx=17 ry=24 />`).join('')+'</g>';
+$('gar').innerHTML=g;
+const AX=540,AY=-200,LEN=1000,A=0.52,P=2.5,PH=0.5;
+window.setT=t=>{
+ const th=A*Math.sin(2*Math.PI*(t-PH)/P),vel=Math.cos(2*Math.PI*(t-PH)/P);
+ const hit=Math.abs(th)<0.062&&vel>0;
+ const deg=th*180/Math.PI;
+ const px=AX+LEN*Math.sin(th),py=AY+LEN*Math.cos(th);
+ const ph=hit?{x:540,y:800}:{x:px,y:py};
+ $('plug').setAttribute('transform',`translate(${ph.x},${ph.y}) rotate(${hit?0:-deg}) scale(${hit?0.96:1})`);
+ $('prongs').style.display=hit?'none':'block';
+ $('cord').setAttribute('d',`M${AX},${AY-100} L${ph.x},${ph.y-96}`);
+ $('ring').style.display=hit?'none':'block';
+ document.getElementById('gar').setAttribute('class',hit?'on':'');
+ $('bgOn').style.opacity=hit?1:0;$('warm').style.opacity=hit?1:0;
+ $('boy').style.display=hit?'none':'block';$('boy2').style.display=hit?'block':'none';
+ $('boy2').style.transform=hit?'translateY(-30px) rotate(-3deg)':'none';
+ $('lvl').firstChild.textContent='УРОВЕНЬ 1';
+ $('h').innerHTML=hit?'<span style="color:#ffd23c">Ты спас<br>Новый год!</span>':'Поставь на паузу, когда <span style="color:#ffd23c">вилка</span> в розетке';
+ $('sub').style.opacity=hit?0:.92;
+ $('res').style.display='none';$('hint').style.display=hit?'none':'block';
+};
+document.fonts.load('800 30px Manrope').then(()=>document.fonts.load('600 30px Manrope')).then(()=>setTimeout(()=>{window.ready=true},700));
+</script>
