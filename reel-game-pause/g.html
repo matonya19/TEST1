@@ -1,0 +1,54 @@
+<!doctype html><meta charset=utf-8><style>
+@import url("node_modules/@fontsource/manrope/cyrillic-800.css");@import url("node_modules/@fontsource/manrope/latin-800.css");
+@import url("node_modules/@fontsource/manrope/cyrillic-600.css");@import url("node_modules/@fontsource/manrope/latin-600.css");
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Manrope;font-weight:800;color:#fff;background:radial-gradient(900px 700px at 15% 8%,#4a86f5,transparent 60%),linear-gradient(160deg,#2f6bd8,#1f5fd6 50%,#2457c4)}
+.a{position:absolute}
+#logo{left:0;right:0;top:96px;text-align:center}#logo img{height:46px}
+#h{left:60px;right:60px;top:250px;text-align:center;font-size:76px;line-height:90px}
+#h b{color:#ffd23c;font-weight:800}
+#sub{left:60px;right:60px;top:480px;text-align:center;font-size:36px;font-weight:600;opacity:.9}
+#card{left:90px;width:900px;top:600px;height:230px;border-radius:44px;background:#fff;box-shadow:0 14px 0 #183d8f;color:#1c3a7a;display:flex;align-items:center;justify-content:center;gap:30px;font-size:130px}
+#box{width:170px;height:150px;border-radius:30px;border:8px dashed #2f6bd8;display:flex;align-items:center;justify-content:center;color:#2f6bd8;transition:none}
+#box.on{border:8px solid #22b56a;background:#d9f7e6;color:#16a05a}
+#track{left:90px;width:900px;top:900px;height:150px;border-radius:75px;background:rgba(10,30,100,.28)}
+#ball{width:140px;height:140px;border-radius:50%;top:905px;background:radial-gradient(circle at 35% 30%,#ffe98a,#ffd23c 55%,#e3a911);box-shadow:0 10px 0 #b98400;color:#1c3a7a;font-size:92px;display:flex;align-items:center;justify-content:center}
+#aim{left:0;width:110px;top:880px;height:190px;border-radius:30px;border:6px dashed rgba(255,255,255,.7)}
+#bad{left:0;right:0;top:1090px;height:420px}#bad img{position:absolute;left:50%;top:0;height:420px;transform:translateX(-50%)}
+#good{left:0;right:0;top:1090px;height:420px;display:none}#good img{position:absolute;left:50%;top:0;height:420px;transform:translateX(-50%)}
+#ok{left:0;right:0;top:1130px;text-align:center;display:none;font-size:0}
+#res{font-size:60px;left:60px;right:60px;top:1530px;text-align:center;line-height:72px;font-size:60px}
+#hint{left:60px;right:60px;top:1540px;text-align:center;font-size:38px;font-weight:600}
+#glow{left:0;right:0;top:0;bottom:0;background:radial-gradient(700px 600px at 50% 40%,rgba(255,210,60,.35),transparent 70%);display:none}
+</style>
+<div id=glow class=a></div>
+<div id=logo class=a><img src=logo_w.png></div>
+<div id=h class=a>Поставь на паузу, когда <b>5</b> попадёт в пример</div>
+<div id=sub class=a>Успеешь поймать момент?</div>
+<div id=card class=a><span>2 + 3 =</span><div id=box><span id=bq>?</span></div></div>
+<div id=track class=a></div><div id=aim class=a></div>
+<div id=ball class=a>5</div>
+<div id=bad class=a><img src=boy3_cut.png></div>
+<div id=good class=a><img src=boy5_cut.png></div>
+<div id=res class=a style="display:none"><span style="color:#ffd23c">Верно!</span> 2 + 3 = 5</div>
+<div id=hint class=a>Нажми и удерживай экран</div>
+<script>
+const $=id=>document.getElementById(id);
+const L=96,R=990-146,P=2.4;let BC=null;
+function pos(t){const p=(t%P)/P; // 0..0.5 L->R, 0.5..1 R->L
+ const u=p<.5?p*2:(1-p)*2;const e=u; return {x:L+(R-L)*e,p,u}}
+window.setT=t=>{if(BC===null){const r=$('box').getBoundingClientRect();BC=r.left+r.width/2;$('aim').style.left=(BC-55)+'px';}
+ const {x,p,u}=pos(t);
+ // hit window: moving right, u near .5
+ const hit=p<.5&&Math.abs(x+70-BC)<32;
+ $('ball').style.left=x+'px';
+ $('ball').style.display=hit?'none':'flex';
+ $('box').className=hit?'on':'';$('bq').textContent=hit?'5':'?';
+ $('bad').style.display=hit?'none':'block';$('good').style.display=hit?'block':'none';
+ $('res').style.display=hit?'block':'none';$('hint').style.display=hit?'none':'block';
+ $('glow').style.display=hit?'block':'none';
+ $('sub').textContent=hit?'Получилось!':'Успеешь поймать момент?';
+ $('h').style.opacity=1;
+};
+document.fonts.load('800 30px Manrope').then(()=>document.fonts.load('600 30px Manrope')).then(()=>setTimeout(()=>{window.ready=true},700));
+</script>
