@@ -9,8 +9,8 @@ body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Ma
 #warm{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(800px 700px at 50% 42%,rgba(255,214,90,.55),transparent 70%);opacity:0}
 #logo{left:0;right:0;top:96px;text-align:center}#logo img{height:46px}
 #lvl{left:0;right:0;top:230px;text-align:center}#lvl span{display:inline-block;background:#ffd23c;color:#1c3a7a;font-size:34px;padding:8px 28px;border-radius:30px}
-#h{left:50px;right:50px;top:300px;text-align:center;font-size:76px;line-height:88px;text-transform:uppercase}
-#sub{left:60px;right:60px;top:500px;text-align:center;font-size:38px;font-weight:600;opacity:.92}
+#h{left:50px;right:50px;top:270px;text-align:center;font-size:74px;line-height:88px;text-transform:uppercase}
+#sub{left:60px;right:60px;top:480px;text-align:center;font-size:38px;font-weight:600;opacity:.92}
 #boy{left:380px;top:1100px;height:380px}
 #res{left:60px;right:60px;top:1530px;text-align:center;font-size:58px;line-height:72px}
 #hint{left:60px;right:60px;top:1545px;text-align:center;font-size:38px;font-weight:600}
@@ -36,7 +36,7 @@ body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Ma
 <g id=plug><circle r=96 fill="#0e1736" opacity=".35" transform="translate(0,10)"/><g id=prongs><rect x=-44 y=70 width=26 height=70 rx=8 fill="url(#pr)"/><rect x=18 y=70 width=26 height=70 rx=8 fill="url(#pr)"/></g>
 <circle r=96 fill="url(#pl)"/><circle r=58 fill="none" stroke="#6f80b3" stroke-width="6" opacity=".7"/><circle r=20 fill="#6f80b3" opacity=".7"/><rect x=-14 y=-112 width=28 height=30 rx=8 fill="#1a2342"/></g></g>
 </svg>
-<div id=lvl class=a><span>УРОВЕНЬ 1</span></div>
+
 <div id=h class=a>Поставь на паузу, когда <span style="color:#ffd23c">вилка</span> в розетке</div>
 <div id=sub class=a>Включи гирлянду — спаси Новый год</div>
 <img id=boy class=a src=boy3_cut.png>
@@ -65,7 +65,7 @@ window.setT=t=>{
  $('bgOn').style.opacity=hit?1:0;$('warm').style.opacity=hit?1:0;
  $('boy').style.display=hit?'none':'block';$('boy2').style.display=hit?'block':'none';
  $('boy2').style.transform=hit?'translateY(-30px) rotate(-3deg)':'none';
- $('lvl').firstChild.textContent='УРОВЕНЬ 1';
+
  $('h').innerHTML=hit?'<span style="color:#ffd23c">Ты спас<br>Новый год!</span>':'Поставь на паузу, когда <span style="color:#ffd23c">вилка</span> в розетке';
  $('sub').style.opacity=hit?0:.92;
  $('res').style.display='none';$('hint').style.display=hit?'none':'block';
