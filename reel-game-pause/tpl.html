@@ -1,0 +1,49 @@
+<!doctype html><meta charset=utf-8><style>
+@import url("node_modules/@fontsource/manrope/cyrillic-800.css");@import url("node_modules/@fontsource/manrope/latin-800.css");
+@import url("node_modules/@fontsource/manrope/cyrillic-600.css");@import url("node_modules/@fontsource/manrope/latin-600.css");
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Manrope;font-weight:800;color:#fff;background:radial-gradient(900px 700px at 15% 8%,#3a78e8,transparent 60%),linear-gradient(170deg,#1f5fd6,#173f9c 60%,#102c75)}
+.a{position:absolute}
+#logo{left:0;right:0;top:96px;text-align:center}#logo img{height:46px}
+#h{left:50px;right:50px;top:250px;text-align:center;font-size:76px;line-height:90px}#h b{color:#ffd23c}
+#sub{left:60px;right:60px;top:470px;text-align:center;font-size:36px;font-weight:600;opacity:.9}
+#treewrap{position:absolute;left:0;top:100px;width:1080px;height:1500px}#treewrap svg{transform:scale(.88);transform-origin:540px 640px}
+.L{fill:#ffe27a;opacity:0}.on .L{opacity:1;filter:drop-shadow(0 0 10px #ffd23c)}
+#aimS,#star{width:150px;height:150px;top:560px}#aimS{left:465px}
+.sn{position:absolute;border-radius:50%;background:#fff}
+#aura{width:700px;height:700px;top:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,60,.5),transparent 65%);display:none}
+#boy{left:790px;top:1130px;height:360px}
+#drift{left:0;top:0;width:1080px;height:1920px}
+#res{left:60px;right:60px;top:1535px;text-align:center;font-size:58px;line-height:72px}
+#hint{left:60px;right:60px;top:1545px;text-align:center;font-size:38px;font-weight:600}
+</style>
+<div id=drift class=a></div>
+<div id=logo class=a><img src=logo_w.png></div>
+<div id=h class=a>Поставь на паузу, когда <b>звезда</b> окажется на ёлке</div>
+<div id=sub class=a>Успеешь поймать момент?</div>
+<div id=aura class=a></div>
+<div id=treewrap>%%SVG%%</div>
+<svg id=aimS class=a viewBox="-60 -60 120 120"><polygon id=aimP fill="none" stroke="rgba(255,255,255,.85)" stroke-width="5" stroke-dasharray="10 9" stroke-linejoin="round"/></svg>
+<svg id=star class=a viewBox="-60 -60 120 120"><defs><linearGradient id=sg x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3a8"/><stop offset=".5" stop-color="#ffd23c"/><stop offset="1" stop-color="#e3a911"/></linearGradient></defs><polygon id=starP fill="url(#sg)" stroke="#ffd23c" stroke-width="14" stroke-linejoin="round"/></svg>
+<img id=boy class=a src=boy5_cut.png>
+<div id=res class=a style="display:none"><span style="color:#ffd23c">Ёлка горит!</span> С Новым годом!</div>
+<div id=hint class=a>Нажми и удерживай экран</div>
+<script>
+const $=id=>document.getElementById(id);
+function star(r){let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,R=i%2?r*0.45:r;p.push((R*Math.cos(a)).toFixed(1)+','+(R*Math.sin(a)).toFixed(1))}return p.join(' ')}
+$('aimP').setAttribute('points',star(48));$('starP').setAttribute('points',star(46));
+const dr=$('drift');for(let i=0;i<40;i++){const d=document.createElement('div');d.className='sn';const s=4+(i*7%6);d.style.width=d.style.height=s+'px';d.style.opacity=.35+(i%4)*.15;d.dataset.x=(i*137%1080);d.dataset.y=(i*251%1920);d.dataset.v=40+(i%5)*25;dr.appendChild(d)}
+const L=60,R=870,P=2.4,BC=465;
+window.setT=t=>{const p=(t%P)/P;const u=p<.5?p*2:(1-p)*2;const x=L+(R-L)*u;
+ const hit=p<.5&&Math.abs(x-BC)<32;
+ const st=$('star');st.style.left=(hit?BC:x)+'px';
+ st.style.transform=hit?'scale(1.15)':'rotate('+(x*0.6)+'deg)';
+ $('treewrap').className=hit?'on':'';$('aura').style.display=hit?'block':'none';$('aura').style.left=(BC+75-350)+'px';
+ $('aimS').style.opacity=hit?0:1;
+ $('boy').style.transform=hit?'translateY(-34px) rotate(-4deg)':'none';
+ $('res').style.display=hit?'block':'none';$('hint').style.display=hit?'none':'block';
+ $('sub').textContent=hit?'Получилось!':'Успеешь поймать момент?';
+ document.querySelectorAll('.sn').forEach(d=>{d.style.left=d.dataset.x+'px';d.style.top=((+d.dataset.y+t*d.dataset.v)%1920)+'px'});
+};
+document.fonts.load('800 30px Manrope').then(()=>document.fonts.load('600 30px Manrope')).then(()=>setTimeout(()=>{window.ready=true},700));
+</script>
