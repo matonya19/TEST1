@@ -507,7 +507,7 @@ async def cmd_stats(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     if not only:
         lines.append("\nОткуда пришли:")
         lines += [f"• {s}: {n}" for s, n in sources]
-    lines.append("\nСписок людей: /people")
+    lines.append("\nСписок людей: /people · Кто нажал «Хочу начать»: /want")
     await update.message.reply_text("\n".join(lines))
 
 
@@ -530,6 +530,32 @@ async def cmd_people(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         where = "✅ заявка" if r["lead"] else SCREEN_LABELS.get(r["last_screen"] or "", r["last_screen"] or "—")
         out.append(f"• {when} {who} ({r['source'] or '—'}) → {where}")
     await update.message.reply_text("\n".join(out))
+
+
+async def cmd_want(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """/want [дней] — кто нажал «Хочу начать» (или «Сначала поговорить») и передал ли контакт."""
+    days = stats_days(context, 30)
+    since = time.time() - days * DAY
+    with db() as conn:
+        rows = conn.execute(
+            "SELECT u.user_id, u.username, u.first_name, u.source, MAX(e.ts) AS ts, l.status AS lead "
+            "FROM events e JOIN users u ON u.user_id = e.user_id LEFT JOIN leads l ON l.user_id = u.user_id "
+            "WHERE e.screen IN ('LEAD', 'LEAD_TALK', 'LEAD_CHILD', 'LEAD_OWN') AND e.ts > ? "
+            "GROUP BY u.user_id ORDER BY ts DESC LIMIT 50", (since,)).fetchall()
+    if not rows:
+        await update.message.reply_text(f"За {days} дн. никто не нажимал «Хочу начать».")
+        return
+    msk = ZoneInfo("Europe/Moscow")
+    out = [f"<b>Нажали «Хочу начать» за {days} дн.: {len(rows)}</b>",
+           "✅ — передал(а) контакт, заявка пришла в группу\n⏸ — нажал(а), но контакт не передал(а)\n"]
+    for r in rows:
+        name = html.escape(r["first_name"] or "без имени")
+        who = f'<a href="tg://user?id={r["user_id"]}">{name}</a>'
+        if r["username"]:
+            who += f" @{html.escape(r['username'])}"
+        when = datetime.fromtimestamp(r["ts"], msk).strftime("%d.%m %H:%M")
+        out.append(f"{'✅' if r['lead'] else '⏸'} {when} {who} ({html.escape(r['source'] or '—')})")
+    await update.message.reply_text("\n".join(out), parse_mode=ParseMode.HTML)
 
 
 # ---------- серия напоминаний ----------
@@ -1018,6 +1044,7 @@ def main() -> None:
     app.add_handler(CommandHandler("chatid", cmd_chatid))
     app.add_handler(CommandHandler("stats", cmd_stats, filters=assistant))
     app.add_handler(CommandHandler("people", cmd_people, filters=assistant))
+    app.add_handler(CommandHandler("want", cmd_want, filters=assistant))
     app.add_handler(CommandHandler("balance", cmd_balance, filters=assistant))
     app.add_handler(CommandHandler("digest", cmd_digest, filters=assistant))
     app.add_handler(CommandHandler("import", cmd_import, filters=assistant))
