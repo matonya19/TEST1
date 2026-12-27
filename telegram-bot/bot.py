@@ -11,7 +11,7 @@ import httpx
 import logging
 import os
 import sqlite3
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 import time
 from datetime import time as dtime
 from zoneinfo import ZoneInfo
@@ -396,27 +396,140 @@ async def on_error(update: object, context: ContextTypes.DEFAULT_TYPE) -> None:
               exc_info=context.error)
 
 
+IG_DB_PATH = Path(__file__).parent / "igbot.db"
+
+# Понятные названия экранов для статистики. Экраны тем объединены в одну строку.
+SCREEN_LABELS = {
+    "START": "1. Приветствие", "WHO": "2. Для кого тест",
+    "TOPIC_W": "3. Выбор темы", "TOPIC_M": "3. Выбор темы", "S_CHILD": "3. Выбор темы",
+    "FACTS": "5. Что ещё находит тест", "ABOUT_TEST": "6. Как проходит тест",
+    "CONSULT": "7. Консультация", "PRICE": "8. Цена",
+    "FAQ": "Вопросы (FAQ)", "THINK": "«Подумаю»", "END_SOFT": "«Подумаю»", "FOLLOW_YES": "«Подумаю»",
+    "LEAD": "9. Заявка начата", "LEAD_TALK": "9. Заявка начата", "LEAD_CHILD": "9. Заявка начата",
+    "LEAD_OWN": "9. Заявка начата", "CITY": "9. Заявка начата",
+    "LEAD_CONFIRM": "✅ Оставил(а) заявку", "CITY_DONE": "✅ Оставил(а) заявку",
+    "ASK_TEXT": "Начал(а) писать вопрос", "ASK_DONE": "✅ Задал(а) вопрос",
+    "STOP_FOLLOW": "Отписался от напоминаний",
+}
+for _sid in SCREENS:
+    if _sid.startswith(("W_", "M_")):
+        SCREEN_LABELS[_sid] = "4. Текст по теме"
+    elif _sid.startswith("Q_") or _sid == "OWN":
+        SCREEN_LABELS[_sid] = "Вопросы (FAQ)"
+    elif _sid.startswith("F") and _sid[1:].isdigit():
+        SCREEN_LABELS[_sid] = "Напоминание"
+
+FUNNEL = [
+    ("Открыли бота", {"START"}),
+    ("Выбрали, для кого тест", {"TOPIC_W", "TOPIC_M", "S_CHILD"}),
+    ("Прочитали текст по теме", {s for s in SCREENS if s.startswith(("W_", "M_"))} | {"S_CHILD"}),
+    ("Дошли до «Как проходит тест»", {"ABOUT_TEST"}),
+    ("Дошли до консультации", {"CONSULT"}),
+    ("Увидели цену", {"PRICE"}),
+    ("Нажали «Хочу начать»", {"LEAD", "LEAD_TALK", "LEAD_CHILD"}),
+]
+
+
+def instagram_sent(since: float) -> tuple[int, int] | None:
+    """Сколько людей получили ссылку на бота из Instagram (по комментарию, по директу)."""
+    if not IG_DB_PATH.exists():
+        return None
+    try:
+        with closing(sqlite3.connect(IG_DB_PATH)) as conn:
+            rows = dict(conn.execute(
+                "SELECT kind, COUNT(DISTINCT user_id) FROM sent WHERE ts > ? GROUP BY kind", (since,)).fetchall())
+    except sqlite3.Error:
+        return None
+    return rows.get("comment", 0), rows.get("direct", 0)
+
+
+def stats_days(context: ContextTypes.DEFAULT_TYPE, default: int) -> int:
+    try:
+        return max(1, min(365, int(context.args[0])))
+    except (IndexError, ValueError, TypeError):
+        return default
+
+
 async def cmd_stats(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    since = time.time() - 14 * DAY
+    """/stats [дней] — воронка: сколько людей пришли, до какого экрана дошли и где остановились.
+    /stats 30 instagram — только пришедшие из Instagram."""
+    days = stats_days(context, 14)
+    only = next((a.lower() for a in context.args if not a.isdigit()), None)
+    since = time.time() - days * DAY
     with db() as conn:
-        def users_on(screen: str) -> int:
-            return conn.execute(
-                "SELECT COUNT(DISTINCT user_id) FROM events WHERE screen = ? AND ts > ?", (screen, since)
-            ).fetchone()[0]
-        started = users_on("START")
-        price = users_on("PRICE")
-        lead_screen = users_on("LEAD")
-        leads = conn.execute("SELECT COUNT(*) FROM leads WHERE created > ?", (since,)).fetchone()[0]
-        questions = users_on("ASK_DONE")
+        where_src = "AND u.source = ?" if only else ""
+        params = (since, only) if only else (since,)
+        users = conn.execute(
+            f"SELECT u.user_id, u.last_screen, u.source, l.status AS lead FROM users u "
+            f"LEFT JOIN leads l ON l.user_id = u.user_id WHERE u.created > ? {where_src}", params).fetchall()
+        ids = [u["user_id"] for u in users]
+        seen: dict[int, set] = {i: set() for i in ids}
+        if ids:
+            marks = ",".join("?" * len(ids))
+            for uid, screen in conn.execute(
+                    f"SELECT DISTINCT user_id, screen FROM events WHERE user_id IN ({marks})", ids):
+                seen[uid].add(screen)
         sources = conn.execute(
-            "SELECT COALESCE(source, '—'), COUNT(*) FROM users WHERE created > ? GROUP BY 1 ORDER BY 2 DESC", (since,)
-        ).fetchall()
-    await update.message.reply_text(
-        "Статистика за 14 дней (уникальные люди):\n"
-        f"Открыли бота: {started}\nСмотрели цену: {price}\nНажали «Хочу начать»: {lead_screen}\n"
-        f"Оставили заявку: {leads}\nЗадали вопрос: {questions}\n\n"
-        "Источники новых пользователей:\n" + ("\n".join(f"• {s}: {n}" for s, n in sources) or "—")
-    )
+            "SELECT COALESCE(source, '—'), COUNT(*) FROM users WHERE created > ? GROUP BY 1 ORDER BY 2 DESC",
+            (since,)).fetchall()
+
+    total = len(users)
+    lines = [f"📊 Статистика за {days} дн." + (f" — источник «{only}»" if only else "")]
+    ig = instagram_sent(since)
+    if ig and only in (None, "instagram"):
+        lines.append(f"\n📸 Instagram: ссылку получили {ig[0] + ig[1]} чел. "
+                     f"(по комментарию {ig[0]}, по директу {ig[1]})")
+    lines.append(f"\n🚪 Новых людей в боте: {total}")
+    if not total:
+        await update.message.reply_text("\n".join(lines))
+        return
+
+    lines.append("\nДо какого шага дошли:")
+    for label, screens in FUNNEL:
+        n = sum(1 for i in ids if seen[i] & screens)
+        lines.append(f"• {label}: {n} ({round(100 * n / total)}%)")
+    leads = sum(1 for u in users if u["lead"])
+    asked = sum(1 for i in ids if "ASK_DONE" in seen[i])
+    lines.append(f"• ✅ Оставили заявку: {leads} ({round(100 * leads / total)}%)")
+    lines.append(f"• ✉️ Задали вопрос: {asked}")
+
+    stopped: dict[str, int] = {}
+    for u in users:
+        if u["lead"]:
+            continue
+        label = SCREEN_LABELS.get(u["last_screen"] or "", u["last_screen"] or "только открыли")
+        stopped[label] = stopped.get(label, 0) + 1
+    if stopped:
+        lines.append("\nНа чём остановились (без заявки):")
+        for label, n in sorted(stopped.items(), key=lambda x: -x[1])[:10]:
+            lines.append(f"• {label}: {n}")
+
+    if not only:
+        lines.append("\nОткуда пришли:")
+        lines += [f"• {s}: {n}" for s, n in sources]
+    lines.append("\nСписок людей: /people")
+    await update.message.reply_text("\n".join(lines))
+
+
+async def cmd_people(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """/people [сколько] — последние люди в боте: откуда, где остановились, есть ли заявка."""
+    limit = stats_days(context, 20)
+    with db() as conn:
+        rows = conn.execute(
+            "SELECT u.username, u.first_name, u.source, u.last_screen, u.created, l.status AS lead "
+            "FROM users u LEFT JOIN leads l ON l.user_id = u.user_id ORDER BY u.created DESC LIMIT ?",
+            (min(limit, 50),)).fetchall()
+    if not rows:
+        await update.message.reply_text("Пока никого нет.")
+        return
+    msk = ZoneInfo("Europe/Moscow")
+    out = [f"👥 Последние {len(rows)} человек:"]
+    for r in rows:
+        who = f"@{r['username']}" if r["username"] else (r["first_name"] or "без имени")
+        when = datetime.fromtimestamp(r["created"] or 0, msk).strftime("%d.%m %H:%M")
+        where = "✅ заявка" if r["lead"] else SCREEN_LABELS.get(r["last_screen"] or "", r["last_screen"] or "—")
+        out.append(f"• {when} {who} ({r['source'] or '—'}) → {where}")
+    await update.message.reply_text("\n".join(out))
 
 
 # ---------- серия напоминаний ----------
@@ -904,6 +1017,7 @@ def main() -> None:
     app.add_handler(MessageHandler(filters.UpdateType.BUSINESS_MESSAGE, on_business_message))
     app.add_handler(CommandHandler("chatid", cmd_chatid))
     app.add_handler(CommandHandler("stats", cmd_stats, filters=assistant))
+    app.add_handler(CommandHandler("people", cmd_people, filters=assistant))
     app.add_handler(CommandHandler("balance", cmd_balance, filters=assistant))
     app.add_handler(CommandHandler("digest", cmd_digest, filters=assistant))
     app.add_handler(CommandHandler("import", cmd_import, filters=assistant))

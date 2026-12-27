@@ -126,6 +126,7 @@ def _connect() -> sqlite3.Connection:
         CREATE TABLE IF NOT EXISTS handled (id TEXT PRIMARY KEY, ts REAL);
         CREATE TABLE IF NOT EXISTS replied_users (user_id TEXT PRIMARY KEY, ts REAL);
         CREATE TABLE IF NOT EXISTS media_counts (media_id TEXT PRIMARY KEY, comments INTEGER);
+        CREATE TABLE IF NOT EXISTS sent (id INTEGER PRIMARY KEY, user_id TEXT, username TEXT, kind TEXT, ts REAL);
         """
     )
     return conn
@@ -181,6 +182,13 @@ def mark_replied(user_id: str) -> None:
         conn.execute("INSERT OR REPLACE INTO replied_users VALUES (?, ?)", (user_id, time.time()))
 
 
+def log_sent(user_id: str, username: str | None, kind: str) -> None:
+    """Журнал отправленных ссылок — по нему бот в Telegram считает статистику (/stats)."""
+    with db() as conn:
+        conn.execute("INSERT INTO sent (user_id, username, kind, ts) VALUES (?, ?, ?, ?)",
+                     (user_id, username, kind, time.time()))
+
+
 # ---------- логика ----------
 
 def has_keyword(text: str | None) -> bool:
@@ -216,7 +224,9 @@ def handle_comment(api: Composio, comment: dict) -> None:
             {"recipient": {"comment_id": comment["id"]}, "message": {"text": DM_TEXT}},
         )
         dm_sent = 200 <= status < 300 and "error" not in str(payload.get("data", ""))[:200]
-        if not dm_sent:
+        if dm_sent:
+            log_sent(author, username, "comment")
+        else:
             log.warning("Ответ в личку на комментарий не ушёл (%s): %s", status, str(payload)[:300])
     else:
         dm_sent = True  # уже писали этому человеку сегодня
@@ -306,6 +316,7 @@ def check_direct(api: Composio, own_id: str, since: float) -> None:
             try:
                 api.execute("INSTAGRAM_SEND_TEXT_MESSAGE", {"recipient_id": sender["id"], "text": DM_TEXT})
                 mark_replied(sender["id"])
+                log_sent(sender["id"], sender.get("username"), "direct")
                 log.info("Директ @%s: ответ отправлен", sender.get("username"))
                 notify_assistant(f"📸 Instagram: @{sender.get('username')} написал(а) «{KEYWORD}» в директ — "
                                  "отправила ссылку на бота.")
