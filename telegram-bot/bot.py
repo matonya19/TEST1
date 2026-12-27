@@ -38,7 +38,7 @@ from telegram.ext import (
     filters,
 )
 
-from screens import FOLLOWUPS, MENU, SCREENS
+from screens import FOLLOWUPS, MENU, NATALIA_TG, SCREENS
 
 load_dotenv()
 
@@ -200,7 +200,9 @@ async def notify_assistant(context: ContextTypes.DEFAULT_TYPE, user_id: int, tit
 
 def keyboard(screen_id: str) -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(
-        [[InlineKeyboardButton(label, callback_data=target)] for label, target in SCREENS[screen_id]["buttons"]]
+        [[InlineKeyboardButton(label, url=target) if target.startswith("http")
+          else InlineKeyboardButton(label, callback_data=target)]
+         for label, target in SCREENS[screen_id]["buttons"]]
     )
 
 
@@ -220,8 +222,8 @@ async def run_actions(context: ContextTypes.DEFAULT_TYPE, user_id: int, screen_i
         fields["awaiting"] = "city"
     update_user(user_id, **fields)
 
-    if screen_id == "LEAD_CONFIRM":
-        return await create_lead(context, user_id)
+    if screen_id in LEAD_TYPES or screen_id == "LEAD_CONFIRM":
+        await create_lead(context, user_id)  # для статистики и чтобы группа видела интерес; клиент пишет Наталье сам
     if screen_id == "FOLLOW_YES":
         now = time.time()
         with db() as conn:
@@ -252,7 +254,8 @@ async def create_lead(context: ContextTypes.DEFAULT_TYPE, user_id: int) -> str:
                 (user_id, lead_type, "new", now, CONSENT_VERSION,
                  "передача Telegram-контакта ассистенту для связи по программе", now, now),
             )
-    title = "🔁 Повторное нажатие «Хочу начать»" if existing else "🆕 Новая заявка"
+    title = ("🔁 Снова нажал(а) «Хочу начать»" if existing else "🆕 Нажал(а) «Хочу начать»") + \
+        " — бот отправил его/её писать Наталье в Telegram"
     if not await notify_assistant(context, user_id, title):
         if not existing:
             with db() as conn:
@@ -341,20 +344,21 @@ async def on_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     if user["awaiting"] == "city":
         with db() as conn:
             conn.execute("UPDATE leads SET city = ?, updated = ? WHERE user_id = ?", (text[:100], time.time(), user["user_id"]))
-        ok = await notify_assistant(context, user["user_id"], "📍 Клиент указал город")
-        await show(update, context, "CITY_DONE" if ok else "ASK_FAIL")
+        await notify_assistant(context, user["user_id"], "📍 Клиент указал город")
+        await show(update, context, "CITY_DONE")
         return
 
     # Вопрос: и после кнопки «Написать вопрос», и просто текст — ничего не теряется.
     with db() as conn:
         conn.execute("UPDATE leads SET question = ?, updated = ? WHERE user_id = ?", (text[:2000], time.time(), user["user_id"]))
-    ok = await notify_assistant(context, user["user_id"], "✍️ Вопрос от клиента", f"«{html.escape(text[:3000])}»")
-    await show(update, context, "ASK_DONE" if ok else "ASK_FAIL")
+    await notify_assistant(context, user["user_id"], "✍️ Вопрос от клиента (написал в бот; бот попросил написать Наталье)",
+                           f"«{html.escape(text[:3000])}»")
+    await show(update, context, "ASK_DONE")
 
 
 async def on_media(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await update.message.reply_text(
-        "Пожалуйста, не отправляйте сюда документы и фото — напишите вопрос текстом, и я передам его ассистенту."
+        "Документы и фото сюда не нужны 🙂 Если есть вопрос — напишите мне лично: @" + NATALIA_TG
     )
 
 
@@ -547,7 +551,8 @@ async def cmd_want(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         return
     msk = ZoneInfo("Europe/Moscow")
     out = [f"<b>Нажали «Хочу начать» за {days} дн.: {len(rows)}</b>",
-           "✅ — передал(а) контакт, заявка пришла в группу\n⏸ — нажал(а), но контакт не передал(а)\n"]
+           "Бот отправил их писать Наталье в Telegram (@" + NATALIA_TG + "). "
+           "⏸ — нажимали до этой настройки, но контакт не передали.\n"]
     for r in rows:
         name = html.escape(r["first_name"] or "без имени")
         who = f'<a href="tg://user?id={r["user_id"]}">{name}</a>'
@@ -936,7 +941,7 @@ BUSINESS_REPEAT_WINDOW = 10 * 60
 BUSINESS_TEXT = (
     "Здравствуйте! Спасибо за интерес к генетике 🙂\n\n"
     "Всё о системе «ДНК-здоровье» — что показывает тест, как всё проходит и сколько стоит — я собрала в боте. "
-    "Там же можно задать вопрос или оставить заявку, мой ассистент ответит лично."
+    "Там же можно записаться. А вопросы пишите мне прямо сюда — отвечу сама."
 )
 business_replied: dict[int, float] = {}
 
