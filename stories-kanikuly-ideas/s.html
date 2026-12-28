@@ -3,29 +3,33 @@
 @import url("node_modules/@fontsource/manrope/cyrillic-600.css");@import url("node_modules/@fontsource/manrope/latin-600.css");
 @import url("node_modules/@fontsource/manrope/cyrillic-700.css");@import url("node_modules/@fontsource/manrope/latin-700.css");
 *{margin:0;box-sizing:border-box}
-body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Manrope;font-weight:700;color:#fff;background:radial-gradient(900px 700px at 15% 8%,#4a86f5,transparent 60%),linear-gradient(160deg,#2f6bd8,#1f5fd6 50%,#2457c4)}
+body{--tx:#fff;--hl:#ffd23c;--lab:#ffd23c;--labt:#1c3a7a;--sh:#183d8f;--cardt:#1c3a7a;--num:#2f6bd8;--snc:#fff;--l2:#fff;--l2t:#1c3a7a;--c2:#ffd23c;--c2t:#1c3a7a;
+width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Manrope;font-weight:700;color:var(--tx);background:var(--bg)}
+body.b{--bg:radial-gradient(900px 700px at 15% 8%,#4a86f5,transparent 60%),linear-gradient(160deg,#2f6bd8,#1f5fd6 50%,#2457c4)}
+body.y{color:#14285c;--bg:radial-gradient(900px 700px at 15% 8%,#ffe680,transparent 60%),linear-gradient(160deg,#ffd23c,#ffc61f 55%,#ffb800);--tx:#14285c;--hl:#2f6bd8;--lab:#2f6bd8;--labt:#fff;--sh:#d9a312;--snc:#fff;--l2:#2f6bd8;--l2t:#fff;--c2:#2f6bd8;--c2t:#fff}
+body.o{color:#fff;--bg:radial-gradient(900px 700px at 15% 8%,#ffa866,transparent 60%),linear-gradient(160deg,#ff8a3d,#f77a26 55%,#ee6a17);--tx:#fff;--hl:#1c3a7a;--lab:#1c3a7a;--labt:#fff;--sh:#b2480b;--snc:#fff;--l2:#fff;--l2t:#1c3a7a;--c2:#1c3a7a;--c2t:#fff}
 .a{position:absolute}
 #logo{left:0;right:0;top:96px;text-align:center}#logo img{height:46px}
-.sn{position:absolute;border-radius:50%;background:#fff;opacity:.5}
-.lab{display:inline-block;background:#ffd23c;color:#1c3a7a;font-weight:800;font-size:36px;padding:8px 28px;border-radius:30px}
+.sn{position:absolute;border-radius:50%;background:var(--snc);opacity:.5}
+.lab{display:inline-block;background:var(--lab);color:var(--labt);font-weight:800;font-size:36px;padding:8px 28px;border-radius:30px}
 h1{font-weight:800;font-size:92px;line-height:102px}
 .p{font-size:50px;line-height:66px;font-weight:600}
-b,.y{color:#ffd23c;font-weight:800}
-.card{background:#fff;color:#1c3a7a;border-radius:44px;box-shadow:0 12px 0 #183d8f;font-weight:800}
+b,.y{color:var(--hl);font-weight:800}
+.card{background:#fff;color:#1c3a7a;border-radius:44px;box-shadow:0 12px 0 var(--sh);font-weight:800}
 .q{font-size:62px;line-height:74px;padding:44px 48px}
-.li{background:#fff;color:#1c3a7a;border-radius:34px;box-shadow:0 8px 0 #183d8f;font-size:48px;line-height:58px;font-weight:800;padding:26px 36px}
-.num{display:inline-flex;width:64px;height:64px;border-radius:50%;background:#2f6bd8;color:#fff;align-items:center;justify-content:center;font-size:36px;margin-right:22px;flex:none}
+.li{background:#fff;color:#1c3a7a;border-radius:34px;box-shadow:0 8px 0 var(--sh);font-size:48px;line-height:58px;font-weight:800;padding:26px 36px}
+.num{display:inline-flex;width:64px;height:64px;border-radius:50%;background:var(--num);color:#fff;align-items:center;justify-content:center;font-size:36px;margin-right:22px;flex:none}
 </style>
 <div id=root></div>
 <script>
 const q=new URLSearchParams(location.search);const n=+q.get('n');
 const sn=Array.from({length:28},(_,i)=>`<div class=sn style="left:${(i*163)%1080}px;top:${(i*277)%1920}px;width:${4+i%5*2}px;height:${4+i%5*2}px"></div>`).join('');
-const logo='<div id=logo class=a><img src=logo_w.png></div>';
+const th=q.get('th')||'b';document.body.className=th;const lg={b:'logo_w.png',y:'logo_d.png',o:'logo_o.png'}[th];const logo='<div id=logo class=a><img src='+lg+'></div>';
 const S={
-1:`<div class=a style="left:70px;right:70px;top:290px"><div class=lab style="background:#fff;color:#1c3a7a;font-size:40px">Первые два дня каникул</div>
+1:`<div class=a style="left:70px;right:70px;top:290px"><div class=lab style="background:var(--l2);color:var(--l2t);font-size:40px">Первые два дня каникул</div>
  <div class="card q" style="margin-top:26px;width:720px;font-size:70px;line-height:82px">«Ура, в школу не надо!»</div></div>
  <img class=a src=boy5_cut.png style="right:20px;top:340px;height:440px">
- <div class=a style="left:70px;right:70px;top:850px"><div class=lab style="font-size:40px">На третий день</div>
+ <div class=a style="left:70px;right:70px;top:850px"><div class=lab style="background:var(--c2);color:var(--c2t);font-size:40px">На третий день</div>
  <div class="card q" style="margin-top:26px;width:660px;margin-left:auto;font-size:70px;line-height:82px">«Мам, мне скучно…»</div></div>
  <img class=a src=hw_cut.png style="left:10px;top:930px;height:380px">
  <div class="a p" style="left:70px;right:70px;top:1370px;text-align:center;font-size:54px;line-height:70px;font-weight:800">Подготовили идеи, чем заняться <span class=y>всей семьёй</span> на новогодних каникулах</div>`,
