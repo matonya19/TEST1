@@ -1,0 +1,56 @@
+<!doctype html><meta charset=utf-8><style>
+@import url("node_modules/@fontsource/manrope/cyrillic-800.css");@import url("node_modules/@fontsource/manrope/latin-800.css");
+@import url("node_modules/@fontsource/manrope/cyrillic-600.css");@import url("node_modules/@fontsource/manrope/latin-600.css");
+@import url("node_modules/@fontsource/manrope/cyrillic-700.css");@import url("node_modules/@fontsource/manrope/latin-700.css");
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Manrope;font-weight:700;color:#fff;background:radial-gradient(900px 700px at 15% 8%,#4a86f5,transparent 60%),linear-gradient(160deg,#2f6bd8,#1f5fd6 50%,#2457c4)}
+.a{position:absolute}
+#logo{left:0;right:0;top:96px;text-align:center}#logo img{height:46px}
+.sn{position:absolute;border-radius:50%;background:#fff;opacity:.5}
+.lab{display:inline-block;background:#ffd23c;color:#1c3a7a;font-weight:800;font-size:36px;padding:8px 28px;border-radius:30px}
+h1{font-weight:800;font-size:92px;line-height:102px}
+.p{font-size:50px;line-height:66px;font-weight:600}
+b,.y{color:#ffd23c;font-weight:800}
+.card{background:#fff;color:#1c3a7a;border-radius:44px;box-shadow:0 12px 0 #183d8f;font-weight:800}
+.q{font-size:62px;line-height:74px;padding:44px 48px}
+.li{background:#fff;color:#1c3a7a;border-radius:34px;box-shadow:0 8px 0 #183d8f;font-size:48px;line-height:58px;font-weight:800;padding:26px 36px}
+.num{display:inline-flex;width:64px;height:64px;border-radius:50%;background:#2f6bd8;color:#fff;align-items:center;justify-content:center;font-size:36px;margin-right:22px;flex:none}
+</style>
+<div id=root></div>
+<script>
+const q=new URLSearchParams(location.search);const n=+q.get('n');
+const sn=Array.from({length:28},(_,i)=>`<div class=sn style="left:${(i*163)%1080}px;top:${(i*277)%1920}px;width:${4+i%5*2}px;height:${4+i%5*2}px"></div>`).join('');
+const logo='<div id=logo class=a><img src=logo_w.png></div>';
+const S={
+1:`<div class=a style="left:70px;right:70px;top:290px"><div class=lab style="background:#fff;color:#1c3a7a;font-size:40px">Первые два дня каникул</div>
+ <div class="card q" style="margin-top:26px;width:720px;font-size:70px;line-height:82px">«Ура, в школу не надо!»</div></div>
+ <img class=a src=boy5_cut.png style="right:20px;top:340px;height:440px">
+ <div class=a style="left:70px;right:70px;top:850px"><div class=lab style="font-size:40px">На третий день</div>
+ <div class="card q" style="margin-top:26px;width:660px;margin-left:auto;font-size:70px;line-height:82px">«Мам, мне скучно…»</div></div>
+ <img class=a src=hw_cut.png style="left:10px;top:930px;height:380px">
+ <div class="a p" style="left:70px;right:70px;top:1370px;text-align:center;font-size:54px;line-height:70px;font-weight:800">Подготовили идеи, чем заняться <span class=y>всей семьёй</span> на новогодних каникулах</div>`,
+2:`<img class=a src=lens_cut.png style="right:40px;top:260px;height:420px">
+ <div class=a style="left:70px;right:300px;top:300px"><div class=lab style="font-size:40px">Идея 1</div><h1 style="margin-top:24px;font-size:100px;line-height:110px">Новогодний детектив</h1></div>
+ <div class="a p" style="left:70px;right:70px;top:790px;font-size:56px;line-height:74px">Спрячьте дома небольшой подарок и подготовьте <b>5 записок с загадками</b>, которые приведут ребёнка к нему.</div>
+ <img class=a src=gift_cut.png style="left:20px;top:1180px;height:400px">
+ <div class="a card" style="left:300px;right:70px;top:1210px;font-size:50px;line-height:66px;padding:36px 44px">А на следующий день поменяйтесь ролями — пусть ребёнок устроит квест для родителей.</div>`,
+3:`<img class=a src=croc_cut.png style="right:10px;top:250px;height:450px">
+ <div class=a style="left:70px;right:360px;top:300px"><div class=lab style="font-size:40px">Идея 2</div><h1 style="margin-top:24px;font-size:96px;line-height:106px">Новогодний «Крокодил»</h1></div>
+ <div class="a p" style="left:70px;right:70px;top:760px;font-weight:800;font-size:50px;white-space:nowrap">Попробуйте без слов изобразить:</div>
+ <div class=a style="left:70px;right:70px;top:870px;display:flex;flex-direction:column;gap:26px">
+ <div class=li style="font-size:54px;line-height:66px;padding:32px 40px">Снеговика на пляже</div><div class=li style="font-size:54px;line-height:66px;padding:32px 40px">Деда Мороза в пробке</div><div class=li style="font-size:54px;line-height:66px;padding:32px 40px">Кота, который уронил ёлку</div><div class=li style="font-size:54px;line-height:66px;padding:32px 40px">Маму, которая увидела стоимость подарков</div></div>`,
+4:`<img class=a src=letter_cut.png style="right:30px;top:270px;height:380px">
+ <div class=a style="left:70px;right:420px;top:300px"><div class=lab style="font-size:40px">Идея 3</div><h1 style="margin-top:24px;font-size:96px;line-height:106px">Письмо в будущее</h1></div>
+ <div class="a p" style="left:70px;right:70px;top:720px;font-size:52px;line-height:68px">Пусть каждый член семьи напишет письмо себе в <b>декабрь 2027 года</b>.</div>
+ <div class=a style="left:70px;right:70px;top:900px;display:flex;flex-direction:column;gap:20px">
+ <div class=li style="display:flex;align-items:center;font-size:50px;padding:24px 36px"><span class=num>1</span>О чём мечтает?</div>
+ <div class=li style="display:flex;align-items:center;font-size:50px;padding:24px 36px"><span class=num>2</span>Чему хочет научиться?</div>
+ <div class=li style="display:flex;align-items:center;font-size:50px;line-height:60px;padding:24px 36px"><span class=num>3</span>Что хочет попробовать впервые?</div></div>
+ <div class="a p" style="left:70px;right:70px;top:1360px;font-weight:800;font-size:54px;line-height:70px;text-align:center">Спрячьте письма и откройте их <span class=y>через год</span></div>`,
+5:`<img class=a src=heart_cut.png style="left:50%;margin-left:-200px;top:270px;height:400px">
+ <div class="a p" style="left:70px;right:70px;top:720px;text-align:center;font-size:60px;line-height:80px;font-weight:800">Каникулы — прекрасная возможность побыть вместе <span class=y>без расписания, будильников</span> и вечного «давай быстрее»</div>
+ <div class="a card" style="left:70px;right:70px;top:1190px;text-align:center;font-size:60px;line-height:76px;padding:38px 40px">А какие новогодние традиции есть в вашей семье?</div>`
+};
+document.getElementById('root').innerHTML=sn+logo+S[n];
+document.fonts.load('800 30px Manrope').then(()=>document.fonts.load('600 30px Manrope')).then(()=>document.fonts.load('700 30px Manrope')).then(()=>setTimeout(()=>window.ready=true,700));
+</script>
