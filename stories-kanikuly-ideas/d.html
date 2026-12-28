@@ -1,0 +1,84 @@
+<!doctype html><meta charset=utf-8><style>
+@import url("node_modules/@fontsource/manrope/cyrillic-800.css");@import url("node_modules/@fontsource/manrope/latin-800.css");
+@import url("node_modules/@fontsource/manrope/cyrillic-600.css");@import url("node_modules/@fontsource/manrope/latin-600.css");
+@import url("node_modules/@fontsource/caveat/cyrillic-700.css");@import url("node_modules/@fontsource/caveat/latin-700.css");
+@font-face{font-family:U;font-weight:900;src:url(fonts/node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U;font-weight:800;src:url(fonts/node_modules/@fontsource/unbounded/files/unbounded-cyrillic-800-normal.woff2)}
+@font-face{font-family:U;font-weight:900;unicode-range:U+0000-00FF;src:url(fonts/node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Manrope;font-weight:800;color:#fff}
+.a{position:absolute}
+.U{font-family:U;font-weight:900;text-transform:uppercase;letter-spacing:-1px}
+.C{font-family:Caveat;font-weight:700}
+.chip{display:inline-block;font-weight:800;font-size:38px;padding:8px 28px;border-radius:30px}
+.logo{left:0;right:0;top:96px;text-align:center}.logo img{height:46px}
+.paper{background:#fff8e6;color:#1c3a7a;box-shadow:0 14px 0 rgba(0,0,0,.18),0 24px 40px rgba(0,0,0,.18);border-radius:10px}
+.tape{position:absolute;width:150px;height:44px;background:rgba(255,210,60,.85);top:-22px;left:50%;margin-left:-75px;transform:rotate(-4deg)}
+.sn{position:absolute;border-radius:50%;background:#fff;opacity:.5}
+</style><div id=root></div>
+<script>
+const q=new URLSearchParams(location.search);const n=+q.get('n');
+const sn=(c)=>Array.from({length:26},(_,i)=>`<div class=sn style="background:${c};left:${(i*163)%1080}px;top:${(i*277)%1920}px;width:${4+i%5*2}px;height:${4+i%5*2}px"></div>`).join('');
+const S={
+1:`<div class=a style="inset:0;background:#10295e"></div>
+<div class=a style="inset:0;background:radial-gradient(800px 600px at 20% 10%,#5a94ff,transparent 60%),linear-gradient(160deg,#2f6bd8,#1f5fd6 55%,#2457c4);clip-path:polygon(0 0,100% 0,100% 880px,0 1080px)"></div>
+${sn('#fff')}
+<div class="a logo"><img src=logo_w.png></div>
+<div class=a style="left:430px;top:290px;width:620px;height:620px;border-radius:50%;background:#ffd23c"></div>
+<img class=a src=boy5_cut.png style="left:520px;top:280px;height:620px">
+<div class=a style="left:60px;top:300px;width:480px"><div class=chip style="background:#fff;color:#1c3a7a;font-size:34px;white-space:nowrap;padding:8px 24px">Первые два дня каникул</div>
+<div class="a" style="position:relative;margin-top:26px;background:#fff;color:#1c3a7a;border-radius:40px 40px 40px 8px;padding:36px 40px;font-size:62px;line-height:72px;box-shadow:0 12px 0 #183d8f;transform:rotate(-3deg)">«Ура, в школу не надо!»</div></div>
+<div class=a style="left:70px;top:1010px"><div class=chip style="background:#ffd23c;color:#1c3a7a">На третий день</div></div>
+<img class=a src=hw_cut.png style="left:560px;top:1010px;height:430px;filter:saturate(.55) brightness(.92)">
+<div class="a paper" style="left:60px;top:1130px;width:520px;padding:46px 40px;transform:rotate(-3deg)"><div class=tape></div><div class=C style="font-size:92px;line-height:90px">«Мам, мне скучно…»</div></div>
+<div class=a style="left:-40px;right:-40px;top:1470px;height:150px;background:#ffd23c;transform:rotate(-2deg);display:flex;align-items:center;justify-content:center"><div style="width:940px;text-align:center;color:#14285c;font-size:44px;line-height:54px;transform:rotate(0deg)">Подготовили идеи, чем заняться <span style="text-decoration:underline;text-decoration-thickness:6px">всей семьёй</span> на новогодних каникулах</div></div>`,
+2:`<div class=a style="inset:0;background:linear-gradient(160deg,#ffd23c,#ffc01f 60%,#ffb200)"></div>
+<div class=a style="right:-330px;top:-330px;width:800px;height:800px;border-radius:50%;background:#2f6bd8"></div>
+<img class=a src=lens_cut.png style="left:760px;top:240px;height:420px;transform:rotate(16deg)">
+${sn('#fff')}
+<div class="a logo"><img src=logo_d.png></div>
+<div class=a style="left:60px;top:290px"><div class=chip style="background:#14285c;color:#fff">Идея 1</div></div>
+<div class="a U" style="left:60px;top:390px;color:#14285c;font-size:60px;line-height:70px;font-weight:800">Новогодний</div>
+<div class="a U" style="left:50px;top:460px;color:#14285c;font-size:112px;line-height:124px">Детектив</div>
+<div class=a style="left:70px;top:640px;width:940px;color:#14285c;font-size:50px;line-height:66px;font-weight:600">Спрячьте дома небольшой подарок и подготовьте <b style="background:#fff;padding:0 12px;border-radius:12px;font-weight:800;white-space:nowrap">5 записок с загадками</b>, которые приведут ребёнка к нему.</div>
+<svg class=a style="left:0;top:0" width=1080 height=1920><path d="M120 1010 C300 1150, 420 920, 560 1060 S 820 1180, 930 1010" fill=none stroke="#14285c" stroke-width=6 stroke-dasharray="4 18" stroke-linecap=round /></svg>
+${[[70,930,-7],[250,1010,5],[440,930,-4],[630,1010,6],[820,930,-5]].map((p,i)=>`<div class="a paper" style="left:${p[0]}px;top:${p[1]}px;width:170px;height:170px;transform:rotate(${p[2]}deg);display:flex;align-items:center;justify-content:center;background:#fff"><span class=U style="font-size:96px;color:#2f6bd8">${i+1}</span></div>`).join('')}
+<img class=a src=gift_cut.png style="left:40px;top:1230px;height:360px">
+<div class="a" style="left:330px;top:1250px;width:700px;background:#14285c;color:#fff;border-radius:40px;padding:40px 44px;font-size:48px;line-height:62px;transform:rotate(-2deg);box-shadow:0 12px 0 #0c1a3e">А на следующий день <span style="color:#ffd23c">поменяйтесь ролями</span> — пусть ребёнок устроит квест для родителей.</div>`,
+3:`<div class=a style="inset:0;background:radial-gradient(800px 700px at 85% 20%,#ffb070,transparent 60%),linear-gradient(160deg,#ff8a3d,#f77a26 55%,#ee6a17)"></div>
+<div class=a style="left:-200px;bottom:-300px;width:900px;height:900px;border-radius:50%;background:#ee6a17;opacity:.0"></div>
+${sn('#fff')}
+<div class="a logo"><img src=logo_o.png></div>
+<img class=a src=croc_cut.png style="left:560px;top:690px;height:900px;transform:rotate(6deg)">
+<div class=a style="left:60px;top:290px"><div class=chip style="background:#14285c;color:#fff">Идея 2</div></div>
+<div class="a U" style="left:60px;top:390px;font-size:60px;line-height:70px;font-weight:800">Новогодний</div>
+<div class="a U" style="left:50px;top:460px;font-size:102px;line-height:112px;white-space:nowrap">«Крокодил»</div>
+<div class=a style="left:70px;top:640px;font-size:50px;font-weight:800;width:900px">Попробуйте <span style="background:#14285c;padding:2px 18px;border-radius:14px">без слов</span> изобразить:</div>
+<div class=a style="left:60px;top:790px;width:640px;display:flex;flex-direction:column;gap:22px">
+${['Снеговика на пляже','Деда Мороза в пробке','Кота, который уронил ёлку','Маму, которая увидела стоимость подарков'].map((t,i)=>`<div style="display:flex;align-items:center;gap:22px;background:#fff;color:#14285c;border-radius:36px;padding:24px 30px;font-size:46px;line-height:56px;box-shadow:0 10px 0 #b2480b;transform:rotate(${[-2,2,-1.5,1.5][i]}deg)"><span class=U style="flex:none;width:78px;height:78px;border-radius:50%;background:#2f6bd8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px">${i+1}</span><span>${t}</span></div>`).join('')}</div>`,
+4:`<div class=a style="inset:0;background:radial-gradient(900px 700px at 80% 10%,#4a86f5,transparent 60%),linear-gradient(170deg,#1f5fd6,#173f9c 55%,#10295e)"></div>
+<div class="a U" style="left:-30px;top:300px;font-size:420px;line-height:420px;color:transparent;-webkit-text-stroke:5px rgba(255,255,255,.28);letter-spacing:-10px">2027</div>
+${sn('#fff')}
+<div class="a logo"><img src=logo_w.png></div>
+<img class=a src=letter_cut.png style="left:640px;top:290px;height:420px;transform:rotate(9deg);filter:drop-shadow(0 20px 24px rgba(0,0,0,.3))">
+<div class=a style="left:60px;top:290px"><div class=chip style="background:#ffd23c;color:#14285c">Идея 3</div></div>
+<div class="a U" style="left:55px;top:390px;font-size:84px;line-height:92px">Письмо</div>
+<div class="a U" style="left:55px;top:488px;font-size:56px;line-height:70px;color:#ffd23c;font-weight:800">в будущее</div>
+<div class=a style="left:70px;top:760px;width:940px;font-size:50px;line-height:66px;font-weight:600">Пусть каждый член семьи напишет письмо себе в <b style="color:#ffd23c;font-weight:800">декабрь 2027 года</b>.</div>
+<div class="a paper" style="left:70px;top:960px;width:760px;padding:40px 46px 36px;transform:rotate(-2deg)"><div class=tape></div>
+${['О чём мечтает?','Чему хочет научиться?','Что хочет попробовать впервые?'].map(t=>`<div class=C style="font-size:66px;line-height:84px;border-bottom:3px solid #c9d6f2;display:flex;align-items:center;gap:20px"><span style="flex:none;width:40px;height:40px;border:5px solid #2f6bd8;border-radius:10px"></span>${t}</div>`).join('')}</div>
+<div class=a style="left:-40px;right:-40px;top:1420px;height:130px;background:#ffd23c;transform:rotate(1.5deg);display:flex;align-items:center;justify-content:center"><div style="width:980px;white-space:nowrap;text-align:center;color:#14285c;font-size:42px;line-height:56px">Спрячьте письма и откройте их <u style="text-decoration-thickness:6px">через год</u></div></div>`,
+5:`<div class=a style="inset:0;background:linear-gradient(160deg,#ffd23c,#ffc01f 60%,#ffb200)"></div>
+<div class=a style="left:-300px;bottom:-330px;width:800px;height:800px;border-radius:50%;background:#2f6bd8"></div>
+<div class=a style="right:-300px;bottom:100px;width:700px;height:700px;border-radius:50%;background:#fff;opacity:.35"></div>
+${sn('#fff')}
+<div class="a logo"><img src=logo_d.png></div>
+<img class=a src=heart_cut.png style="left:660px;top:250px;height:400px;transform:rotate(8deg);filter:drop-shadow(0 20px 24px rgba(0,0,0,.2))">
+<div class="a U" style="left:60px;top:300px;color:#14285c;font-size:70px;line-height:80px">Каникулы</div>
+<div class=a style="left:60px;top:400px;width:560px;color:#14285c;font-size:44px;line-height:56px;font-weight:600">— прекрасная возможность побыть вместе</div>
+<div class=a style="left:60px;top:640px;width:960px;color:#14285c;font-size:64px;line-height:84px;font-weight:800"><span style="background:#fff;padding:2px 20px;border-radius:16px">без расписания,</span><br><span style="background:#fff;padding:2px 20px;border-radius:16px;line-height:84px">будильников</span><br>и вечного<br><span class=U style="color:#2f6bd8;font-size:58px;letter-spacing:0;white-space:nowrap">«давай быстрее»</span></div>
+<div class="a" style="left:60px;top:1100px;width:960px;background:#2f6bd8;color:#fff;border-radius:44px;padding:44px 50px;font-size:60px;line-height:74px;box-shadow:0 12px 0 #183d8f;transform:rotate(-1.5deg)">А какие <span style="color:#ffd23c">новогодние традиции</span> есть в вашей семье?</div>`
+};
+document.getElementById('root').innerHTML=S[n];
+document.fonts.load('900 40px U').then(()=>document.fonts.load('800 40px U')).then(()=>document.fonts.load('800 30px Manrope')).then(()=>document.fonts.load('700 40px Caveat')).then(()=>setTimeout(()=>window.ready=true,700));
+</script>
