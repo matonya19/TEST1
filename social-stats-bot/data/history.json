@@ -878,6 +878,48 @@
      }
     }
    }
+  },
+  {
+   "date": "2026-12-28T16:14:05+00:00",
+   "platforms": {
+    "youtube": {
+     "followers": 75,
+     "total_views": 113647,
+     "total_likes": null,
+     "videos": {
+      "IlJ0H4PFvdw": 188,
+      "ze6wOPhF1kQ": 133,
+      "SNdv14lXeDU": 29,
+      "haO8Q8fKBN4": 1309,
+      "SFsdLoOLpKo": 25,
+      "o26NrepEQOU": 172,
+      "t0qz0YT-eTA": 1276,
+      "BSiDx1b5euA": 1257,
+      "5k7Bewj3leM": 599,
+      "IXHTo0eQptI": 1309,
+      "fUfVgwMedLs": 1154,
+      "vvlslYSkWjE": 130,
+      "1RHGa7CVWMs": 289,
+      "D-DkdH1kuZw": 134,
+      "J5nnk9wqRVw": 187,
+      "9Zx7_jO7wgg": 1009,
+      "7o2AZN7FbDo": 124,
+      "R5tTOxJAeQI": 1140,
+      "2byKcscn6ec": 853,
+      "Ukxh8DH56H4": 344,
+      "jFviR4M1Vd0": 185,
+      "Ag6iNx0qSig": 496,
+      "q5hjo_VqjwA": 618,
+      "cqTlaA5_JbI": 262,
+      "KhsR5CNoN1w": 5977,
+      "1OUq1gpUxU4": 1206,
+      "4oOS8kOqxIo": 1421,
+      "Z9NP2DsjjfY": 1258,
+      "Y5KNmJmveDQ": 1183,
+      "ohIFVF7MLXc": 270
+     }
+    }
+   }
   }
  ]
 }
