@@ -92,6 +92,7 @@ def _connect() -> sqlite3.Connection:
             id INTEGER PRIMARY KEY, user_id INTEGER, screen TEXT, due REAL, done INTEGER DEFAULT 0);
         CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY, user_id INTEGER, screen TEXT, ts REAL);
         CREATE TABLE IF NOT EXISTS relay (assistant_msg_id INTEGER PRIMARY KEY, user_id INTEGER);
+        CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
         CREATE TABLE IF NOT EXISTS channel_posts (
             chat_id INTEGER, message_id INTEGER, username TEXT, title TEXT, media_group TEXT, ts REAL,
             PRIMARY KEY (chat_id, message_id));
@@ -783,7 +784,25 @@ def digest_channels() -> list[int]:
         return [r["chat_id"] for r in rows]
 
 
+DIGEST_MIN_GAP = 7 * DAY  # если итоги выложили вручную (/postdigest), ближайший плановый выпуск пропускаем
+
+
+def last_digest_at() -> float:
+    with db() as conn:
+        row = conn.execute("SELECT value FROM meta WHERE key = 'last_digest'").fetchone()
+    return float(row[0]) if row else 0.0
+
+
 async def send_weekly_digest(context: ContextTypes.DEFAULT_TYPE) -> None:
+    if time.time() - last_digest_at() < DIGEST_MIN_GAP:
+        log.info("Плановый дайджест пропущен: итоги уже выходили меньше недели назад")
+        return
+    await publish_digest(context)
+
+
+async def publish_digest(context: ContextTypes.DEFAULT_TYPE) -> int:
+    """Публикует итоги во все каналы. Возвращает, в сколько каналов ушло."""
+    posted = 0
     for chat_id in digest_channels():
         await refresh_views(chat_id)
         chunks = build_digest(chat_id)
@@ -793,8 +812,21 @@ async def send_weekly_digest(context: ContextTypes.DEFAULT_TYPE) -> None:
             for text in chunks:
                 await context.bot.send_message(chat_id, text, parse_mode=ParseMode.HTML, disable_web_page_preview=True)
             log.info("Дайджест опубликован в канале %s", chat_id)
+            posted += 1
         except TelegramError as e:
             log.error("Не удалось опубликовать дайджест в канале %s: %s", chat_id, e)
+    if posted:
+        with db() as conn:
+            conn.execute("INSERT OR REPLACE INTO meta VALUES ('last_digest', ?)", (str(time.time()),))
+    return posted
+
+
+async def cmd_postdigest(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """/postdigest — выложить итоги в канал прямо сейчас; ближайший плановый выпуск (если он через неделю или раньше) пропустится."""
+    posted = await publish_digest(context)
+    await update.message.reply_text(
+        "✅ Итоги опубликованы в канале. Ближайший плановый выпуск пропущу, следующий выйдет по расписанию."
+        if posted else "Не получилось: нет постов с текстом за две недели или бот не может писать в канал.")
 
 
 async def cmd_digest(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -812,7 +844,8 @@ async def cmd_digest(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
             continue
         for text in chunks:
             await update.message.reply_text(text, parse_mode=ParseMode.HTML, disable_web_page_preview=True)
-        await update.message.reply_text("Это черновик, в канал ничего не ушло. Дайджест выходит сам 1-го и 15-го числа в 19:00 по Москве.")
+        await update.message.reply_text("Это черновик, в канал ничего не ушло. Дайджест выходит сам 1-го и 15-го числа в 19:00 по Москве. "
+                                        "Выложить сейчас: /postdigest")
 
 
 class ChannelPageParser(HTMLParser):
@@ -1054,6 +1087,7 @@ def main() -> None:
     app.add_handler(CommandHandler("digest", cmd_digest, filters=assistant))
     app.add_handler(CommandHandler("import", cmd_import, filters=assistant))
     app.add_handler(CommandHandler("postall", cmd_postall, filters=assistant))
+    app.add_handler(CommandHandler("postdigest", cmd_postdigest, filters=assistant))
     app.add_handler(MessageHandler(filters.UpdateType.CHANNEL_POST, on_channel_post))
     app.add_handler(MessageReactionHandler(on_reaction_count,
                                            message_reaction_types=MessageReactionHandler.MESSAGE_REACTION_COUNT_UPDATED))
